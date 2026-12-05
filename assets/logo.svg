@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="qg-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7F5AF0"/>
+      <stop offset="52%" stop-color="#6750A4"/>
+      <stop offset="100%" stop-color="#381E72"/>
+    </linearGradient>
+    <linearGradient id="qg-ring" x1="128" y1="108" x2="384" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#EADDFF"/>
+      <stop offset="100%" stop-color="#B6EAFF"/>
+    </linearGradient>
+    <linearGradient id="qg-tail" x1="286" y1="292" x2="408" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#72EFDD"/>
+      <stop offset="100%" stop-color="#48BFE3"/>
+    </linearGradient>
+    <radialGradient id="qg-glow" cx="0.28" cy="0.22" r="0.72">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Material 3 Expressive Squircle Container -->
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#qg-bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#qg-glow)"/>
+  <rect x="26" y="26" width="460" height="460" rx="114" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4"/>
+
+  <!-- Subtle Quantum Orbital Arc -->
+  <ellipse cx="256" cy="248" rx="158" ry="64" transform="rotate(-32 256 248)" stroke="#72EFDD" stroke-opacity="0.32" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Precision Geometric Q Ring -->
+  <circle cx="252" cy="248" r="118" stroke="url(#qg-ring)" stroke-width="44"/>
+
+  <!-- Inner Core Dot (Reactive State / GPU Kernel) -->
+  <circle cx="252" cy="248" r="24" fill="#72EFDD"/>
+
+  <!-- Q Diagonal Tail (Clean Rounded Pill Cutting Outward) -->
+  <path d="M294 290 L388 384" stroke="url(#qg-tail)" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- Orbiting Quantum Spark Node -->
+  <circle cx="384" cy="158" r="18" fill="#72EFDD"/>
+  <circle cx="384" cy="158" r="8" fill="#FFFFFF"/>
+</svg>

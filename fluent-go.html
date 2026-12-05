@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="fluent2">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumGUI Fluent 2 (Go) — Próximamente · Pure Go GPU GUI</title>
+  <meta name="description" content="QuantumGUI Fluent 2 para Go (Pure Go, CGO_ENABLED=0): Microsoft Fluent 2 / WinUI 3 nativo en GPU con Windows 11 Mica, 90+ controles, 18 gráficos BI y Suite Enterprise. Próximamente." />
+  <link rel="canonical" href="https://quantumgui.dev/fluent-go.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script src="app.js?v=9" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot m3"></span> Material 3 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+            <span data-i18n="nav.m3_docs_sub">122 controles · 100% M3 Expressive</span>
+          </a>
+          <a href="tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot fl"></span> Fluent 2 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub">116 controles · 100% WinUI 3 + Enterprise</span>
+          </a>
+          <a href="fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub">40 capítulos paso a paso Win11</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn active"><span class="prod-dot go"></span> Fluent 2 (Go) ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent-go.html" class="nav-drop-item">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Próximamente · Pure Go · Cero CGO</span>
+          </a>
+          <a href="fluent-go-docs.html" class="nav-drop-item">
+            <strong>Documentación API (Go)</strong>
+            <span>90+ controles + Enterprise Pure Go</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot sdk"></span> Quantum-SDK ▾</button>
+        <div class="nav-drop-menu">
+          <a href="sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK (Beta)</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · Próximamente en PyPI</span>
+          </a>
+          <a href="sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub">22 módulos + funciones de 1 línea</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="product-tag fluent"><span class="prod-dot go"></span> <span>Próximamente · Pure Go · CGO_ENABLED=0 · Apache-2.0</span></span>
+        <h1>Apps <span>Fluent 2 / Windows 11</span> nativas en GPU con Go</h1>
+        <p>
+          <strong>Próximamente (en fase de pruebas QA).</strong> Todo el ecosistema Microsoft Fluent 2 / WinUI 3 en Go puro
+          sin CGO y sin GCC: densidad de escritorio 32dp, Mica DWM nativo de Windows 11, 90+ controles, 18 gráficos BI en GPU
+          y Suite Enterprise con PDF 1.4 y Excel <code>.xlsx</code>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="fluent-go-docs.html" class="btn btn-filled">Documentación API (Go)</a>
+          <a href="fluent.html" class="btn btn-outlined">Ver Fluent 2 (Python)</a>
+        </div>
+
+        <div class="install-box">
+          <span>Próximamente · Compilación Pure Go (CGO_ENABLED=0)</span>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span>main.go</span>
+          <span>Pure Go · Win11 Mica · Cero CGO</span>
+        </div>
+        <pre><code>package main
+
+import (
+    "gioui.org/unit"
+    "github.com/pablometal1/quantumgui-fluent-go/theme"
+    "github.com/pablometal1/quantumgui-fluent-go/ui"
+)
+
+func main() {
+    win := ui.NewWindow(ui.WindowOptions{
+        Title:    "Quantum ERP — Fluent 2 (Go)",
+        Width:    1120,
+        Height:   720,
+        Theme:    theme.Light(),
+        Backdrop: theme.BackdropMica,
+    })
+
+    btn := ui.NewButton("Publicar", ui.ButtonAccent, func() {
+        win.ShowToast("Fluent 2 (Go)", "Compilado sin CGO.", ui.SeveritySuccess, 0)
+    }).WithIcon("bolt")
+
+    win.Run(func() ui.Widget {
+        return ui.Padding(unit.Dp(24), ui.Card(btn))
+    })
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Qué incluirá el lanzamiento</h2>
+      <p class="section-sub">Actualmente en fase de pruebas integrales junto a su documentación API y tutoriales paso a paso en Go.</p>
+      <div class="grid-4">
+        <div class="m3-card">
+          <h3>Cero CGO (~2s Build)</h3>
+          <p>Compilación directa con <code>CGO_ENABLED=0</code> a un único ejecutable <code>.exe</code> nativo sin MinGW, sin Qt y sin Electron.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Win11 Mica + 41 WinUI 3</h3>
+          <p>Llamadas directas a <code>dwmapi.dll</code>, popups flotantes reales (<code>op.Defer</code>), animaciones Fluent 2 y modales bloqueantes.</p>
+        </div>
+        <div class="m3-card">
+          <h3>DataGrid + 18 Gráficos BI</h3>
+          <p>Tabla virtualizada en GPU con filtro/ordenamiento, Docking IDE, KanbanBoard y 18 gráficos vectoriales.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Enterprise Pure Go</h3>
+          <p>Router SPA, Form + validadores, RBAC, i18n, Preferences JSON, RuleEngine, AuditLog, TaskRunner, PDF 1.4 y Excel <code>.xlsx</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    QuantumGUI Fluent 2 (Go) · Próximamente · Pure Go + Windows 11 Mica · Apache-2.0 ·
+    <a href="fluent-go-docs.html">Documentación API (Go)</a> ·
+    <a href="fluent.html">Fluent 2 (Python)</a> ·
+    <a href="docs.html">Material 3</a>
+  </footer>
+</body>
+</html>
