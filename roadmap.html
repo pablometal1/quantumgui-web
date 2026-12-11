@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="hub" data-title-key="rm.title">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap — QuantumGUI</title>
+  <meta name="description" content="Hoja de ruta pública de QuantumGUI: Material Design 3 Expressive, Microsoft Fluent 2 / WinUI 3, Docking IDE, Django Web GUI y Diseñador de Reportes." />
+  <link rel="canonical" href="https://quantumgui.dev/roadmap.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script src="app.js?v=9" defer></script>
+  <script src="i18n.js?v=16" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot m3"></span> Material 3 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+            <span data-i18n="nav.m3_docs_sub">122 controles · 100% M3 Expressive</span>
+          </a>
+          <a href="tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot fl"></span> Fluent 2 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub">116 controles · 100% WinUI 3 + Enterprise</span>
+          </a>
+          <a href="fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub">40 capítulos paso a paso Win11</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot go"></span> Fluent 2 (Go) ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent-go.html" class="nav-drop-item">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Próximamente · Pure Go · Cero CGO</span>
+          </a>
+          <a href="fluent-go-docs.html" class="nav-drop-item">
+            <strong>Documentación API (Go)</strong>
+            <span>90+ controles + Enterprise Pure Go</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot sdk"></span> Quantum-SDK ▾</button>
+        <div class="nav-drop-menu">
+          <a href="sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub">22 módulos + funciones de 1 línea</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="roadmap.html" class="nav-link active" data-i18n="nav.roadmap">Roadmap</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="roadmap-hero">
+      <span class="pill-tag" data-i18n="rm.pill">Hoja de ruta pública · v0.1 → v2.0</span>
+      <h1 data-i18n="rm.h1">Roadmap de QuantumGUI</h1>
+      <p data-i18n-html="rm.lead">
+        Seguimiento transparente de la evolución de <strong>QuantumGUI</strong> hacia la librería GUI
+        <strong>Material Design 3</strong> más completa y potente en GPU para escritorio.
+      </p>
+
+      <div class="roadmap-progress-card">
+        <div class="progress-meta">
+          <span data-i18n="rm.prog_label">Progreso actual de la plataforma</span>
+          <span data-i18n-html="rm.prog_detail">14 de 22 fases completadas (64%) · v1.3.1 · Próximo: SDK v0.2 (Alertas/Bóveda/Watcher), QuantumRAD Studio y Arquitectura Enterprise Scale</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 64%;"></div>
+        </div>
+      </div>
+
+      <div class="roadmap-filters">
+        <button class="chip selected" data-filter="all" data-i18n="rm.f_all">Todas las fases (22)</button>
+        <button class="chip" data-filter="done" data-i18n="rm.f_done">✓ Completadas (14)</button>
+        <button class="chip" data-filter="planned" data-i18n="rm.f_planned">⏳ Planificadas (8)</button>
+      </div>
+    </section>
+
+    <section class="roadmap-timeline">
+      <!-- Fase 1 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p1_h">Fase 1 — Núcleo GPU (Skia) y Motor de Temas M3</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p1_1"><strong>Ventana nativa GPU:</strong> GLFW + OpenGL + Skia con soporte HiDPI y scroll.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p1_2"><strong>Color Dinámico HCT:</strong> 6 paletas tonales y 30+ roles M3 en claro/oscuro.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p1_3"><strong>Tokens Oficiales:</strong> Escala tipográfica, Shape, Elevation y State Layers + Ripple.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p1_4"><strong>API Pythónica:</strong> Bloques <code>with</code>, modificadores encadenables y <code>ui.state()</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p1_5"><strong>Widgets base:</strong> <code>Column</code>, <code>Row</code>, <code>Card</code>, <code>Text</code>, <code>Button</code> (5 variantes), <code>Switch</code> y <code>TextField</code>.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 2 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p2_h">Fase 2 — Controles de Formulario Material Design 3</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p2_1"><strong>Checkbox:</strong> Animado con estado indeterminado <code>tristate</code> y error.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p2_2"><strong>RadioGroup:</strong> Selección exclusiva vertical u horizontal.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p2_3"><strong>Slider:</strong> Arrastrable continuo o discreto (<code>step</code>) con burbuja flotante.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p2_4"><strong>Select:</strong> Desplegable expuesto M3 con menú flotante en capa <em>overlay</em>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p2_5"><strong>Chip:</strong> Variantes <code>filter</code>, <code>assist</code>, <code>input</code> y <code>suggestion</code> con Ripple.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 3 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p3_h">Fase 3 — Navegación, AppBar, FAB y Overlays</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p3_1"><strong>TopAppBar:</strong> Barra superior M3 de 64dp con acciones a la derecha vía <code>with</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p3_2"><strong>NavigationRail, NavigationBar &amp; NavigationDrawer:</strong> Navegación lateral, inferior y cajón modal.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p3_3"><strong>FAB &amp; IconButton:</strong> Tamaños <code>small</code>, <code>medium</code>, <code>large</code> y Extended FAB.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p3_4"><strong>Dialog &amp; Snackbar:</strong> Diálogo modal con <em>scrim</em> (28dp) y notificaciones no modales.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p3_5"><strong>ProgressIndicator &amp; Divider:</strong> Progreso lineal y circular (determinado e indeterminado).</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 4 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p4_h">Fase 4 — UX de Escritorio y Componentes de Datos</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p4_1"><strong>Cursores nativos y teclado:</strong> <code>pointer</code>, <code>ibeam</code>, <code>ew_resize</code>, <code>Tab</code>/<code>Shift+Tab</code> y focus trapping.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p4_2"><strong>TextField pro &amp; Fuentes:</strong> Selección por mouse/Shift y <code>ui.load_font(.ttf/.otf)</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p4_3"><strong>Tabs &amp; Tooltips:</strong> Pestañas animadas y <code>.tooltip()</code> en cualquier widget.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p4_4"><strong>DatePicker &amp; TimePicker:</strong> Calendario M3 y dial analógico 24h/12h AM-PM.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p4_5"><strong>DataTable &amp; Lists:</strong> 12 tipos de datos (incluyendo imágenes/avatares) y <code>ListView</code> de 1/2/3 líneas.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 5 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p5_h">Fase 5 — Componentes M3 Avanzados</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p5_1"><strong>BottomSheet:</strong> Panel deslizante inferior modal con esquinas 28dp y <em>drag handle</em>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p5_2"><strong>Menu contextual:</strong> Menú desplegable M3 con íconos, atajos y <code>.open_at(x, y)</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p5_3"><strong>SegmentedButton &amp; Badge:</strong> Botones segmentados (simple/múltiple) y badges de punto/contador.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p5_4"><strong>SearchBar:</strong> Barra de búsqueda M3 en forma <em>pill</em> con escritura en vivo y limpieza rápida.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p5_5"><strong>Image &amp; ScrollView:</strong> Imagen GPU (<code>cover</code> / <code>contain</code> / <code>fill</code>) y contenedor scrollable con scrollbar M3.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 6 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p6_h">Fase 6 — Datos, Gráficos GPU (13 tipos) y Entradas Avanzadas</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p6_1"><strong>Gráficos nativos GPU (12 tipos):</strong> <code>Line</code>, <code>Bar</code>, <code>HorizontalBar</code>, <code>Donut</code>, <code>Gauge</code>, <code>MultiLine</code>, <code>Heatmap</code>, <code>Radar</code>, <code>Scatter</code>, <code>Funnel</code>, <code>Candlestick</code> y <code>Gantt</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p6_2"><strong>KPICard:</strong> Tarjetas de métricas con variación porcentual y mini <em>sparkline</em>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p6_3"><strong>TreeView, Pagination &amp; ExpansionPanel:</strong> Árbol jerárquico, paginador M3 y acordeones de datos.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p6_4"><strong>Skeleton:</strong> Placeholders animados de carga para dashboards y tablas.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p6_5"><strong>Entradas avanzadas:</strong> <code>TextArea</code>, <code>RangeSlider</code>, <code>NumberInput</code>, <code>ColorPicker</code> y <code>FilePicker</code> nativo.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p6_6"><strong>Layout pro:</strong> <code>Grid</code> responsivo y <code>SplitView</code> redimensionable maestro-detalle.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 7 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p7_h">Fase 7 — Motor Universal de Estilos, QA Visual y Documentación Viva</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p7_1"><strong>Motor Universal de Estilos:</strong> <code>.bg()</code>, <code>.fg()</code>, <code>.accent()</code>, <code>.border()</code>, <code>.radius()</code>, <code>.elevation()</code>, <code>.opacity()</code> y <code>.min_size()</code>/<code>.max_size()</code> en los 59 controles.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p7_2"><strong>Animaciones Spring (M3 Expressive):</strong> Físicas de resorte reales (<code>SpringValue</code>) y <em>corner morphing</em> en botones.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p7_3"><strong>Contraste Medio y Alto M3:</strong> Esquemas oficiales <code>contrast="standard" | "medium" | "high"</code> en claro y oscuro.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p7_4"><strong>Multi-ventana nativa:</strong> Contextos OpenGL/Skia independientes con <code>win.open()</code>, <code>win.close()</code> y <code>ui.run(w1, w2)</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p7_5"><strong>Tests visuales de píxeles (Skia):</strong> Verificación automática de bordes, hover, ripple y opacidad píxel a píxel.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p7_6"><strong>Documentación API con 118 capturas reales:</strong> Referencia parámetro por parámetro con renders <code>@2x</code> Light &amp; Dark.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 8 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p8_h">Fase 8 — Formularios Pro y Selección Avanzada</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_1"><strong>Autocomplete / ComboBox:</strong> <code>ui.autocomplete()</code> con búsqueda, filtrado instantáneo y navegación con teclado.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_2"><strong>TagInput / MultiSelect:</strong> <code>ui.tag_input()</code> con chips removibles inline, Enter/coma y Backspace.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_3"><strong>DateRangePicker:</strong> <code>ui.date_range_picker()</code> con calendario M3 y banda continua <em>Desde → Hasta</em>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_4"><strong>OTPInput / PinInput:</strong> <code>ui.otp_input()</code> con casillas 2FA/PIN, auto-avance, pegado <code>Ctrl+V</code> y <code>on_complete</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_5"><strong>Rating:</strong> <code>ui.rating()</code> vectorial con estrellas, hover preview y soporte de medias estrellas.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_6"><strong>DropZone:</strong> <code>ui.drop_zone()</code> con borde punteado Skia, selector nativo multi-archivo y lista de adjuntos.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p8_7"><strong>SignaturePad:</strong> <code>ui.signature_pad()</code> vectorial GPU para firma manuscrita con exportación a PNG.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 9 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p9_h">Fase 9 — Productividad, Flujos y Apps de Escritorio</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_1"><strong>Breadcrumbs:</strong> <code>ui.breadcrumbs()</code> jerárquico clickeable (<code>Inicio › Ventas › Facturas</code>).</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_2"><strong>Stepper / Wizard:</strong> <code>ui.stepper()</code> multi-paso con checks automáticos, error y navegación reactiva.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_3"><strong>Timeline:</strong> <code>ui.timeline()</code> vertical con nodos coloreados, íconos, descripción y timestamps.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_4"><strong>CommandPalette (Ctrl+K):</strong> <code>ui.command_palette()</code> flotante estilo VS Code con búsqueda en vivo y atajos.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_5"><strong>CalendarView:</strong> <code>ui.calendar_view()</code> mensual completo con navegación de meses y píldoras de eventos.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_6"><strong>KanbanBoard:</strong> <code>ui.kanban_board()</code> con tarjetas arrastrables (<em>drag &amp; drop</em>) en GPU.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p9_7"><strong>PropertyGrid / Inspector:</strong> <code>ui.property_grid()</code> clave-valor editable para herramientas creativas e IDEs.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 10 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p10_h">Fase 10 — Display, Feedback, Media y M3 Expressive</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p10_1"><strong>Alert / Banner:</strong> <code>ui.alert()</code> embebido con variantes <code>info</code>, <code>success</code>, <code>warning</code> y <code>error</code>, acción y cierre.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p10_2"><strong>Avatar &amp; AvatarGroup:</strong> <code>ui.avatar()</code> con presencia (<code>online/away/busy/offline</code>) y pila <code>+N</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p10_3"><strong>Carousel (oficial M3):</strong> <code>ui.carousel()</code> horizontal <em>Hero + Peek</em> con flechas e indicadores de puntos.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p10_4"><strong>EmptyState:</strong> <code>ui.empty_state()</code> elegante para vistas vacías con ícono grande y botón CTA.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p10_5"><strong>MarkdownView &amp; CodeBlock:</strong> <code>ui.markdown_view()</code> nativo en Skia y <code>ui.code_block()</code> con números de línea y Copiar.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p10_6"><strong>StatusBar &amp; VectorCanvas:</strong> <code>ui.status_bar()</code> desktop y <code>ui.vector_canvas()</code> para dibujo Skia directo en GPU.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 11 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p11_h">Fase 11 — Gráficos BI Avanzados (18 tipos nativos GPU)</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p11_1"><strong>TreemapChart:</strong> <code>ui.treemap_chart()</code> con bloques proporcionales jerárquicos, porcentajes y hover.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p11_2"><strong>SankeyChart:</strong> <code>ui.sankey_chart()</code> con bandas cúbicas de Bézier proporcionales al flujo.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p11_3"><strong>WaterfallChart:</strong> <code>ui.waterfall_chart()</code> financiero (positivos, negativos y saldo acumulado).</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p11_4"><strong>BoxPlotChart:</strong> <code>ui.box_plot_chart()</code> estadístico con min, Q1, mediana, Q3 y max.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p11_5"><strong>Sparkline inline:</strong> <code>ui.sparkline()</code> compacto para incrustar en tablas, listas o tarjetas.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 12 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p12_h">Fase 12 — Suite Empresarial (ERP, DataGrid Pro, Async y PDF Nativo)</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p12_1"><strong>DataGrid Enterprise:</strong> <code>ui.data_grid()</code> virtualizado en <code>O(1)</code> para +100.000 filas, edición inline (doble clic / <code>F2</code>), filtro en vivo, totales (<code>SUM/AVG/COUNT/MIN/MAX</code>) y exportación CSV/PDF.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p12_2"><strong>Motor de Formularios &amp; Máscaras:</strong> Validación declarativa grupal (<code>ui.form()</code>, <code>ui.validators</code>, <code>is_dirty</code>) y <code>ui.masked_input()</code> (CUIT, teléfono, tarjeta, CBU, custom).</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p12_3"><strong>Concurrencia sin freeze:</strong> <code>ui.background()</code> y <code>ui.call_later()</code> con cola thread-safe al hilo GPU.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p12_4"><strong>Reportes e Impresión PDF Vectorial:</strong> <code>win.export_pdf()</code> y <code>ui.export_pdf()</code> usando el backend <code>skia.PDF</code> nativo (cero dependencias externas).</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p12_5"><strong>Atajos globales &amp; Error Guard:</strong> <code>win.shortcut("Ctrl+S", ...)</code> y <code>win.on_error</code> para evitar cierres abruptos.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p12_6"><strong>RBAC, i18n, Router &amp; Persistencia:</strong> <code>ui.auth()</code> + <code>.require_role()</code>/<code>.require_permission()</code>, <code>ui.i18n()</code> con formatos regionales, <code>ui.router()</code> con historial/guards y <code>ui.preferences()</code>.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 13 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p13_h">Fase 13 — Ecosistema, CLI, Distribución y v1.0.0</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p13_1"><strong>Preparación PyPI v1.0.0:</strong> <code>pyproject.toml</code> completo con metadatos, entry-point <code>quantumgui</code> y versión <code>1.0.0</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p13_2"><strong>Empaquetado standalone (.exe):</strong> CLI <code>quantumgui build app.py</code> para compilar a ejecutable único con PyInstaller o Nuitka (colección automática de Skia, GLFW y OpenGL).</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p13_3"><strong>Hot-Reload y Plantillas:</strong> <code>quantumgui run app.py --watch</code> con recarga automática al guardar, <code>quantumgui new --template erp</code> y <code>quantumgui info</code>.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p13_4"><strong>Blueprint QuantumGUI-Go (v2.0):</strong> Arquitectura detallada en <code>docs/QUANTUMGUI_GO_BLUEPRINT.md</code> para replicar la librería 1:1 en Go como proyecto independiente.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 14 -->
+      <article class="phase-card" data-status="done">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p14_h">Fase 14 — 100% Material Design 3 + M3 Expressive, Íconos Variables y Transiciones GPU (v1.2.4)</h2>
+          <span class="status-pill status-done" data-i18n="rm.status_done">✓ Completado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p14_1"><strong>Color 100% M3:</strong> Las 7 variantes oficiales de Dynamic Scheme (<code>tonal_spot</code>, <code>vibrant</code>, <code>expressive</code>, <code>neutral</code>, <code>monochrome</code>, <code>fidelity</code>, <code>content</code>) y los 12 roles <code>*_fixed</code> constantes en Light/Dark.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p14_2"><strong>Tipografía &amp; Formas M3 Expressive:</strong> 30 roles tipográficos (15 Baseline + 15 Emphasized) con <code>brand_font</code>/<code>plain_font</code>, y escala de 10 formas hasta <code>extra_extra_large</code> (48dp) + esquinas asimétricas.</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p14_3"><strong>Material Symbols Variables:</strong> +4,304 íconos embebidos con soporte real en Skia GPU para los 4 ejes oficiales (<code>fill</code>, <code>weight</code>, <code>grade</code>, <code>optical_size</code>).</span></li>
+          <li><span class="check-dot done">✓</span><span data-i18n-html="rm.p14_4"><strong>Motion &amp; Transiciones GPU:</strong> <code>MotionScheme</code> Expressive/Standard, solver exacto <code>cubic-bezier</code> (10 curvas + 16 duraciones), <code>ui.window(..., transition=...)</code> y <code>ui.animated_switcher()</code>.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 15 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p15_h">Fase 15 — <code>quantumgui-django</code>: Interfaces GUI en Python para páginas de Django (0% JavaScript)</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p15_1"><strong>Decorador <code>@page</code> en <code>views.py</code>:</strong> Escribí páginas web completas de Django usando la misma sintaxis declarativa <code>with</code> de QuantumGUI (<code>ui.column</code>, <code>ui.card</code>, <code>ui.text_field</code>, <code>ui.button</code>, <code>ui.data_grid</code>), sin escribir HTML, CSS ni JavaScript.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p15_2"><strong>Motor <code>Theme</code> HCT → CSS Material Design 3:</strong> Reutilización directa del motor perceptual HCT para inyectar automáticamente variables CSS M3 (Light/Dark, 7 Dynamic Schemes, 12 roles Fixed, Tipografía y Formas).</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p15_3"><strong>Eventos Python en el servidor:</strong> Callbacks <code>on_click</code>, <code>on_change</code> y <code>on_submit</code> ejecutados directamente en Python dentro de Django con acceso nativo al ORM (<code>Model.objects</code>), <code>request.user</code>, sesiones y <code>@login_required</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p15_4"><strong>Parches DOM en vivo sin recargar:</strong> Micro-runtime automático (~2 KB, invisible para el desarrollador) sobre HTTP/HTMX o WebSockets (Django Channels) para actualizar estados <code>ui.state</code>, grillas y snackbars al instante.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 16 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n="rm.p16_h">Fase 16 — Diseñador Visual de Reportes, Facturas y Etiquetas (PDF, Térmica, QR &amp; Códigos de Barras)</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p16_1"><strong>Diseñador Visual Drag &amp; Drop en GPU:</strong> <code>ui.report_designer()</code> con bandas (<em>Encabezado, Detalle, Pie y Resumen</em>), reglas en milímetros, grilla magnética (<em>snap-to-grid</em>), guías de alineación e inspector de propiedades en vivo.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p16_2"><strong>Facturas, Remitos y Reportes Personalizados:</strong> Campos dinámicos vinculados a datos (<code>{{cliente.nombre}}</code>, <code>{{factura.total}}</code>), tablas de ítems con paginación automática, subtotales/impuestos y logos vectoriales.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p16_3"><strong>Etiquetas y Tickets Térmicos:</strong> Tamaños de papel predefinidos y a medida en <code>mm</code> (A4, Carta, Ticket POS 80mm/58mm, Etiquetas 100×50mm, 50×25mm, planchas multi-etiqueta por hoja).</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p16_4"><strong>Códigos de Barras y QR Vectoriales Nativos:</strong> Generación nítida en Skia GPU (<code>QR</code>, <code>Code128</code>, <code>EAN-13</code>, <code>DataMatrix</code>) para facturación electrónica, logística, stock y retail.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p16_5"><strong>Plantillas Reutilizables y Motor Headless:</strong> Guardado/carga en formato <code>.qreport.json</code> para que el usuario final diseñe sus propias facturas y etiquetas, con renderizado por lotes a <strong>PDF vectorial</strong> (<code>skia.PDF</code>) o impresión directa.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 17 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p17_h">Fase 17 — <code>Quantum-SDK Pro</code>: Oficina, POS Térmico, Multi-DB, Automatización y Seguridad (1 línea)</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p17_1"><strong>Documentos y Oficina sin dependencias:</strong> <code>from_excel()</code> (lectura nativa de <code>.xlsx</code> sin pandas/openpyxl), <code>docx_fill()</code> (relleno de plantillas Word <code>.docx</code> en 1 línea) e <code>invoice_pdf()</code> con logo, IVA y QR fiscal.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p17_2"><strong>Punto de Venta (POS) e Impresoras Térmicas:</strong> <code>ticket_pos()</code> ESC/POS de 58mm/80mm con columnas alineadas, código de barras, QR, corte automático de papel y helpers de caja (<code>vuelto()</code>, <code>arqueo()</code>).</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p17_3"><strong>Base de Datos Multi-Motor Unificada (1 línea):</strong> Misma API simple (<code>db_use</code>, <code>db_create</code>, <code>db_add</code>, <code>db_list</code>, <code>db_find</code>, <code>db_sql</code>) para <strong>SQLite, MySQL / MariaDB, PostgreSQL y Microsoft SQL Server</strong> con traducción automática de dialectos SQL, <code>db_sync_schema()</code>, <em>soft delete</em> y búsqueda Full-Text.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p17_4"><strong>Automatización de Escritorio y Red:</strong> <code>notify_os()</code> (notificaciones nativas Win11/macOS/Linux), <code>watch_folder()</code> en tiempo real, <code>check_update()</code> para ejecutables, <code>ftp_upload()</code>/<code>ftp_download()</code>, <code>whatsapp_link()</code> y <code>mini_api()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p17_5"><strong>Seguridad Empresarial en 1 línea:</strong> <code>jwt_encode()</code> / <code>jwt_decode()</code> (HMAC-SHA256), <code>encrypt_file()</code> / <code>decrypt_file()</code> para backups cifrados y <code>audit_event()</code> de trazabilidad.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 18 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p18_h">Fase 18 — <code>Quantum-SDK AI &amp; ML</code>: Machine Learning (<code>scikit-learn</code>) e IA (<code>LangChain</code>) en 1 línea</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p18_1"><strong>Predicción y Clasificación con <code>scikit-learn</code> en 1 línea:</strong> <code>ml_predict(filas, target="ventas")</code> y <code>ml_classify(filas, target="riesgo")</code> con preprocesamiento automático de columnas numéricas/texto, validación y guardado <code>ml_save()</code> / <code>ml_load()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p18_2"><strong>Segmentación, Anomalías y Pronósticos:</strong> <code>ml_cluster(clientes, k=4)</code> para agrupar clientes automáticamente, <code>ml_anomalies(movimientos)</code> para detectar outliers/fraudes y <code>ml_forecast(serie, periods=6)</code> para proyectar ventas.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p18_3"><strong>IA Generativa simplificada con <code>LangChain</code>:</strong> <code>ai_ask(prompt)</code> y <code>ai_extract(texto, schema={...})</code> para convertir facturas, correos o PDFs en diccionarios Python listos para guardar en <code>db_add()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p18_4"><strong>Chat con Documentos (RAG) y Consultas SQL Naturales:</strong> <code>ai_chat_pdf("contrato.pdf", pregunta)</code> y <code>ai_sql("erp.db", "¿Cuánto vendimos este mes?")</code> con respuestas directas en 1 línea.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p18_5"><strong>Agentes con Herramientas del SDK:</strong> <code>ai_agent(tools=[db_list, to_excel, send_email])</code> con extras opcionales (<code>pip install quantumgui-sdk[ml,ai]</code>) para mantener el core con 0 dependencias obligatorias.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 19 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p19_h">Fase 19 — <code>Quantum-SDK OS &amp; Hardware</code>: Control Nativo del Sistema Operativo en 1 línea (0 dependencias)</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p19_1"><strong>Energía, Tema del SO y Diagnóstico:</strong> <code>is_dark_mode()</code> (sincronización automática con Windows 11/macOS), <code>prevent_sleep()</code> / <code>allow_sleep()</code>, <code>battery_info()</code>, <code>uptime()</code>, <code>is_admin()</code> y <code>lock_screen()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p19_2"><strong>Instancia Única, Procesos y Servicios:</strong> <code>single_instance()</code> (evita abrir el <code>.exe</code> dos veces), <code>run_cmd()</code>, <code>launch_app()</code>, <code>is_running()</code>, <code>kill_process()</code>, <code>list_processes()</code> y <code>service_status()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p19_3"><strong>Red Local y Diagnóstico de Servidores:</strong> <code>ping()</code>, <code>port_open()</code> (verificar servidores SQL/API/impresoras), <code>free_port()</code>, <code>mac_address()</code>, <code>public_ip()</code>, <code>dns_lookup()</code> y <code>wifi_name()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p19_4"><strong>Archivos Pro, Backups y Papelera:</strong> <code>move_to_trash()</code> (Papelera de Reciclaje real), <code>sync_folders()</code> (espejo incremental), <code>clean_old_files()</code>, <code>folder_size()</code>, <code>file_hash()</code> (SHA-256 en streaming), <code>temp_file()</code> y <code>rename_bulk()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p19_5"><strong>Integración Nativa de Escritorio:</strong> <code>startup_enable()</code> / <code>startup_disable()</code>, <code>create_shortcut()</code>, <code>reg_get()</code> / <code>reg_set()</code> (Registro de Windows), <code>list_printers()</code>, <code>default_printer()</code>, <code>list_drives()</code>, <code>disk_space()</code>, <code>ram_info()</code>, <code>screen_size()</code>, <code>beep()</code> y <code>speak()</code>.</span></li>
+        </ul>
+      </article>
+      <!-- Fase 20 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p20_h">Fase 20 — <code>Quantum-SDK v0.2</code>: Alertas Móviles, Bóveda Cifrada, Watcher, <code>data_ops</code> y <code>pdf_kit</code></h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p20_1"><strong>Notificaciones a Celular y Webhooks (0 deps):</strong> <code>send_telegram()</code>, <code>send_slack()</code>, <code>send_discord()</code> y <code>send_webhook(url, payload, secret)</code> en 1 línea para alertas de stock crítico, ventas o errores.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p20_2"><strong>Bóveda y Cifrado Reversible (<code>vault</code>):</strong> <code>vault_set()</code> / <code>vault_get()</code>, <code>encrypt_text()</code> / <code>decrypt_text()</code> y <code>encrypt_file()</code> / <code>decrypt_file()</code> (DPAPI en Windows / clave maestra) para credenciales SMTP, tokens y backups cifrados.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p20_3"><strong>Monitor de Carpetas y Auto-Actualizador (0 deps):</strong> <code>watch_folder(ruta, on_created, pattern)</code> en hilo secundario para ingesta automática de facturas/XML/CSV + <code>check_update()</code> / <code>download_update()</code> con verificación SHA-256 para apps <code>.exe</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p20_4"><strong>Operaciones Avanzadas de Datos (<code>data_ops</code>):</strong> <code>diff_records(antes, despues)</code> para auditoría campo por campo, <code>validate_rows(rows, rules)</code> con reporte de errores por fila, <code>merge_rows()</code> y <code>pivot_rows()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p20_5"><strong>Lectura/Edición de PDFs y Voz (<code>pdf_kit</code> + <code>desk_media</code>):</strong> <code>pdf_text()</code>, <code>pdf_pages()</code>, <code>pdf_merge()</code>, <code>pdf_split()</code>, más <code>speak()</code> (TTS nativo), <code>beep()</code> y <code>screenshot()</code>.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p20_6"><strong>Query Builder Empresarial (<code>db_query()</code>):</strong> consultas fluidas y parametrizadas (0 SQL injection) con <code>join()</code> / <code>left_join()</code>, <code>where()</code> / <code>or_where()</code> / <code>where_in()</code> / <code>where_between()</code>, <code>group_by()</code>, <code>having()</code>, <code>paginate()</code>, <em>Window Functions</em> (saldos acumulados / rankings), <code>with db_transaction():</code>, <code>upsert()</code> y <code>bulk_insert()</code>.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 21 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p21_h">Fase 21 — <code>QuantumRAD Studio</code>: Constructor Visual Web (ERD, Vistas 12 cols, Panel Admin y API REST)</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p21_1"><strong>Análisis Visual de Base de Datos (ERD GPU):</strong> diagrama arrastrable en Skia con tarjetas de entidades, relaciones <code>ForeignKey</code> y generación automática de modelos y migraciones.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p21_2"><strong>Diseñador Visual de Vistas y Formularios (12 columnas):</strong> paleta de controles, lienzo WYSIWYG e inspector de propiedades con salida seleccionable en <strong>Fluent 2</strong> o <strong>Material 3</strong> (HTML + CSS Design Tokens + HTMX, cero npm).</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p21_3"><strong>Maestro-Detalle, Panel Admin Profesional y Auth/RBAC:</strong> <code>TabularInline</code> + formsets dinámicos, edición inline (<code>list_editable</code>), badges de color, acciones en lote, Login/Registro y matriz de permisos por rol.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p21_4"><strong>API REST + Swagger UI + Regeneración Segura:</strong> endpoints JSON <code>/api/v1/</code> con OpenAPI 3.0 automático, blueprints (ERP, CRM, Clínica) y <code>core/hooks.py</code> protegido para código custom sin pisar cambios al regenerar.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p21_5"><strong>Constructor Visual de Consultas (Query Builder):</strong> diseño sin SQL con <code>JOIN</code> automático desde el ERD, filtros, <code>GROUP BY</code> / <code>SUM</code> / <code>HAVING</code>, consultas guardadas con parámetros (<code>:fecha_desde</code>) y conexión directa a tablas, gráficos BI, reportes y API.</span></li>
+        </ul>
+      </article>
+
+      <!-- Fase 22 -->
+      <article class="phase-card" data-status="planned">
+        <div class="phase-header">
+          <h2 data-i18n-html="rm.p22_h">Fase 22 — Arquitectura para Sistemas Empresariales Complejos (Enterprise Scale)</h2>
+          <span class="status-pill status-planned" data-i18n="rm.status_planned">⏳ Planificado</span>
+        </div>
+        <ul class="milestone-list">
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p22_1"><strong>Motor de Workflows y Aprobaciones:</strong> máquinas de estado declarativas (<em>Borrador → Revisión → Aprobado → Facturado</em>) con permisos por rol, comentarios obligatorios y trazabilidad inmutable de transiciones.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p22_2"><strong>Sincronización Offline-First para Sucursales:</strong> operación continua en SQLite local con cola de sincronización hacia PostgreSQL / API central y resolución automática de conflictos al volver la conexión.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p22_3"><strong>Multi-Empresa / Multi-Sucursal (Multi-Tenant) y Multi-Moneda:</strong> aislamiento automático por <code>tenant_id</code>, libros contables multimoneda y tabla de tipos de cambio históricos.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p22_4"><strong>Conectores Fiscales y Hardware Industrial:</strong> hooks enchufables para Facturación Electrónica (XML/QR fiscal), lectores de código de barras HID/Serial, balanzas electrónicas y cajones de dinero POS.</span></li>
+          <li><span class="check-dot planned">○</span><span data-i18n-html="rm.p22_5"><strong>Observabilidad y Jobs Distribuidos en Producción:</strong> colas de procesos pesados (reportes masivos, facturación en lote), telemetría de rendimiento, alertas de caída y reportes automáticos de errores.</span></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer" data-i18n-html="footer.roadmap">
+    QuantumGUI · Librería GUI nativa Material Design 3 para Python · <a href="index.html">Inicio</a> · <a href="docs.html">Documentación API</a> · <a href="https://pypi.org/project/quantumgui/" target="_blank" rel="noopener noreferrer">PyPI</a> · <a href="https://www.facebook.com/Quantum.CORP.1788" target="_blank" rel="noopener noreferrer">Contacto y consultas</a>
+  </footer>
+</body>
+</html>

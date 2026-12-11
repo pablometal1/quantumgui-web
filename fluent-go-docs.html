@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="fluent2">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentación API Fluent 2 (Go) — QuantumGUI-Fluent-Go</title>
+  <meta name="description" content="Referencia completa de la API de QuantumGUI Fluent 2 para Go (Pure Go, CGO_ENABLED=0): 41 controles WinUI 3, 31 controles Pro, 18 gráficos BI en GPU y Suite Enterprise con PDF y Excel." />
+  <link rel="canonical" href="https://quantumgui.dev/fluent-go-docs.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script src="app.js?v=9" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot m3"></span> Material 3 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+            <span data-i18n="nav.m3_docs_sub">122 controles · 100% M3 Expressive</span>
+          </a>
+          <a href="tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot fl"></span> Fluent 2 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub">116 controles · 100% WinUI 3 + Enterprise</span>
+          </a>
+          <a href="fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub">40 capítulos paso a paso Win11</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn active"><span class="prod-dot go"></span> Fluent 2 (Go) ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent-go.html" class="nav-drop-item">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Próximamente · Pure Go · Cero CGO</span>
+          </a>
+          <a href="fluent-go-docs.html" class="nav-drop-item">
+            <strong>Documentación API (Go)</strong>
+            <span>90+ controles + Enterprise Pure Go</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot sdk"></span> Quantum-SDK ▾</button>
+        <div class="nav-drop-menu">
+          <a href="sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub">22 módulos + funciones de 1 línea</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <input id="apiSearch" class="search-input" type="search" placeholder="Buscar control Go, paquete o parámetro..." />
+      <div class="sidebar-actions">
+        <button type="button" id="expandAllGroups" class="sidebar-action-btn" data-i18n="docs.expand_all">Expandir todo</button>
+        <button type="button" id="collapseAllGroups" class="sidebar-action-btn" data-i18n="docs.collapse_all">Contraer todo</button>
+      </div>
+      <details class="sidebar-group" open data-category="Fundamentos, Tema y Win11 Mica">
+        <summary class="sidebar-heading"><span>Fundamentos, Tema y Win11 Mica</span><span class="sidebar-count">4</span></summary>
+        <div class="sidebar-links">
+          <a href="#theme" class="sidebar-link">theme.New</a>
+          <a href="#platform_dwm" class="sidebar-link">platform.ApplyWindowStyle</a>
+          <a href="#motion_engine" class="sidebar-link">motion.NewAnim</a>
+          <a href="#state_signal" class="sidebar-link">ui.NewSignal[T]</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open data-category="Ventana, Layout e IDE">
+        <summary class="sidebar-heading"><span>Ventana, Layout e IDE</span><span class="sidebar-count">3</span></summary>
+        <div class="sidebar-links">
+          <a href="#window" class="sidebar-link">ui.NewWindow</a>
+          <a href="#layouts" class="sidebar-link">ui.Column</a>
+          <a href="#dock_split_master" class="sidebar-link">ui.NewDockManager</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open data-category="Botones WinUI 3 (32px)">
+        <summary class="sidebar-heading"><span>Botones WinUI 3 (32px)</span><span class="sidebar-count">1</span></summary>
+        <div class="sidebar-links">
+          <a href="#buttons" class="sidebar-link">ui.NewButton</a>
+        </div>
+      </details>
+      <details class="sidebar-group" data-category="Navegación Windows 11">
+        <summary class="sidebar-heading"><span>Navegación Windows 11</span><span class="sidebar-count">1</span></summary>
+        <div class="sidebar-links">
+          <a href="#navigation" class="sidebar-link">ui.NewNavigationView</a>
+        </div>
+      </details>
+      <details class="sidebar-group" data-category="Entradas, Selección y Pickers">
+        <summary class="sidebar-heading"><span>Entradas, Selección y Pickers</span><span class="sidebar-count">3</span></summary>
+        <div class="sidebar-links">
+          <a href="#inputs_core" class="sidebar-link">ui.NewTextBox</a>
+          <a href="#toggles_pickers" class="sidebar-link">ui.NewToggleSwitch</a>
+          <a href="#inputs_pro" class="sidebar-link">ui.NewCurrencyInput</a>
+        </div>
+      </details>
+      <details class="sidebar-group" data-category="Tablas, Árbol y Productividad">
+        <summary class="sidebar-heading"><span>Tablas, Árbol y Productividad</span><span class="sidebar-count">2</span></summary>
+        <div class="sidebar-links">
+          <a href="#datagrid_lists" class="sidebar-link">ui.NewDataGrid</a>
+          <a href="#productivity" class="sidebar-link">ui.NewStepper</a>
+        </div>
+      </details>
+      <details class="sidebar-group" data-category="Overlays, Superficies y Media">
+        <summary class="sidebar-heading"><span>Overlays, Superficies y Media</span><span class="sidebar-count">2</span></summary>
+        <div class="sidebar-links">
+          <a href="#overlays" class="sidebar-link">ui.NewContentDialog</a>
+          <a href="#surfaces_media" class="sidebar-link">ui.Card</a>
+        </div>
+      </details>
+      <details class="sidebar-group" data-category="18 Gráficos BI en GPU">
+        <summary class="sidebar-heading"><span>18 Gráficos BI en GPU</span><span class="sidebar-count">1</span></summary>
+        <div class="sidebar-links">
+          <a href="#bi_charts" class="sidebar-link">18 Gráficos Vectoriales GPU (Bar, Line, Donut, Gauge, Radar, Gantt, Candlestick, Heatmap, Treemap...)</a>
+        </div>
+      </details>
+      <details class="sidebar-group" data-category="Paquete enterprise/ (Pure Go)">
+        <summary class="sidebar-heading"><span>Paquete enterprise/ (Pure Go)</span><span class="sidebar-count">3</span></summary>
+        <div class="sidebar-links">
+          <a href="#enterprise_core" class="sidebar-link">enterprise.NewRouter</a>
+          <a href="#enterprise_engine" class="sidebar-link">enterprise.NewRuleEngine</a>
+          <a href="#enterprise_export" class="sidebar-link">enterprise.LoadCSV</a>
+        </div>
+      </details>
+    </aside>
+
+    <main class="docs-main">
+      <h1>Referencia API — QuantumGUI Fluent 2 (Go)</h1>
+      <p class="docs-lead">
+        <strong>Próximamente (en fase de pruebas QA).</strong> Documentación completa de todos los paquetes y controles
+        Pure Go (<code>CGO_ENABLED=0</code>) de <strong>QuantumGUI Fluent 2 para Go</strong>: 41 controles WinUI 3,
+        31 controles Pro/IDE, 18 gráficos BI en GPU y Suite Enterprise con PDF 1.4 y Excel <code>.xlsx</code>.
+      </p>
+
+      <div class="docs-stats">
+        <span class="docs-stat-pill"><strong>6</strong> paquetes Go</span>
+        <span class="docs-stat-pill"><strong>90+</strong> controles y gráficos GPU</span>
+        <span class="docs-stat-pill"><strong>10</strong> módulos Enterprise</span>
+        <span class="docs-stat-pill"><strong>47</strong> parámetros clave</span>
+      </div>
+
+      <div class="api-cat-filters">
+        <button type="button" class="api-cat-chip active" data-cat="ALL">Todos (20)</button>
+        <button type="button" class="api-cat-chip" data-cat="Fundamentos, Tema y Win11 Mica">Fundamentos, Tema y Win11 Mica (4)</button>
+        <button type="button" class="api-cat-chip" data-cat="Ventana, Layout e IDE">Ventana, Layout e IDE (3)</button>
+        <button type="button" class="api-cat-chip" data-cat="Botones WinUI 3 (32px)">Botones WinUI 3 (32px) (1)</button>
+        <button type="button" class="api-cat-chip" data-cat="Navegación Windows 11">Navegación Windows 11 (1)</button>
+        <button type="button" class="api-cat-chip" data-cat="Entradas, Selección y Pickers">Entradas, Selección y Pickers (3)</button>
+        <button type="button" class="api-cat-chip" data-cat="Tablas, Árbol y Productividad">Tablas, Árbol y Productividad (2)</button>
+        <button type="button" class="api-cat-chip" data-cat="Overlays, Superficies y Media">Overlays, Superficies y Media (2)</button>
+        <button type="button" class="api-cat-chip" data-cat="18 Gráficos BI en GPU">18 Gráficos BI en GPU (1)</button>
+        <button type="button" class="api-cat-chip" data-cat="Paquete enterprise/ (Pure Go)">Paquete enterprise/ (Pure Go) (3)</button>
+      </div>
+
+      <div class="api-category-banner" data-category="Fundamentos, Tema y Win11 Mica">
+        <h2>Fundamentos, Tema y Win11 Mica</h2>
+        <span class="api-category-count">4 módulos</span>
+      </div>
+      <section id="theme" class="api-section" data-category="Fundamentos, Tema y Win11 Mica">
+        <div class="api-section-header">
+          <h2>theme.New / theme.Light / theme.Dark</h2>
+          <span class="api-badge">theme · Fluent 2</span>
+        </div>
+        <p>Motor de tokens oficiales Microsoft Fluent 2: modos Claro (alto contraste) y Oscuro, 7 paletas de acento Windows 11, densidad desktop 32dp y escala tipográfica Fluent.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Centraliza toda la apariencia de tu aplicación Go sin archivos CSS externos. Al invocar <code>win.SetDark(true)</code> o <code>win.SetAccent(theme.AccentEmerald)</code>, todos los controles y la barra de título DWM de Windows 11 se actualizan en vivo en el siguiente frame GPU.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">ERP</span>
+              <span class="api-sector-chip">Desktop Win11</span>
+              <span class="api-sector-chip">Sistemas Corporativos</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">theme.New(dark bool, accent theme.AccentPreset) *theme.Theme</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>dark</code></td><td><code>bool</code></td><td class="param-default">false</td><td>Activa el modo oscuro Fluent 2 y sincroniza el DWM Dark TitleBar.</td></tr>
+            <tr><td><code>accent</code></td><td><code>AccentPreset</code></td><td class="param-default">AccentWindowsBlue</td><td>Paleta de acento: WindowsBlue, Teal, Violet, Emerald, Amber, Rose o Slate.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="th := theme.New(false, theme.AccentWindowsBlue)
+th.SetDark(true)
+th.SetAccent(theme.AccentTeal)">Copiar</button>
+          <div class="code-card"><pre><code>th := theme.New(false, theme.AccentWindowsBlue)
+th.SetDark(true)
+th.SetAccent(theme.AccentTeal)</code></pre></div>
+        </div>
+      </section>
+      <section id="platform_dwm" class="api-section" data-category="Fundamentos, Tema y Win11 Mica">
+        <div class="api-section-header">
+          <h2>platform.ApplyWindowStyle</h2>
+          <span class="api-badge">platform · Cero CGO</span>
+        </div>
+        <p>Integración Pure Go directa con <code>dwmapi.dll</code> (vía <code>golang.org/x/sys/windows</code>) para habilitar Mica, Acrylic, esquinas redondeadas Win11 y barra de título oscura.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Se ejecuta automáticamente cuando <code>ui.Window</code> recibe el <code>HWND</code> nativo de Windows, sin necesidad de GCC ni CGO. En Linux y macOS compila mediante un stub seguro sin errores.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Windows 11</span>
+              <span class="api-sector-chip">Utilidades de Sistema</span>
+              <span class="api-sector-chip">Apps Nativas</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">platform.ApplyWindowStyle(hwnd uintptr, dark bool, backdrop theme.BackdropType)</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>hwnd</code></td><td><code>uintptr</code></td><td class="param-default">Requerido</td><td>Handle nativo de la ventana Windows (Win32 HWND).</td></tr>
+            <tr><td><code>dark</code></td><td><code>bool</code></td><td class="param-default">false</td><td>Habilita DWMWA_USE_IMMERSIVE_DARK_MODE en la barra de título.</td></tr>
+            <tr><td><code>backdrop</code></td><td><code>BackdropType</code></td><td class="param-default">BackdropMica</td><td>BackdropNone, BackdropMica, BackdropAcrylic o BackdropMicaAlt.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="platform.ApplyWindowStyle(hwnd, true, theme.BackdropMica)">Copiar</button>
+          <div class="code-card"><pre><code>platform.ApplyWindowStyle(hwnd, true, theme.BackdropMica)</code></pre></div>
+        </div>
+      </section>
+      <section id="motion_engine" class="api-section" data-category="Fundamentos, Tema y Win11 Mica">
+        <div class="api-section-header">
+          <h2>motion.NewAnim / motion.NewSpring / motion.LerpColor</h2>
+          <span class="api-badge">motion · Fluent 2</span>
+        </div>
+        <p>Motor de animaciones oficial Microsoft Fluent 2 con duraciones WinUI 3 (167ms, 187ms, 250ms, 333ms), curvas cubic-bezier exactas, física Spring e interpolación de color.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Impulsa las transiciones suaves de botones, switches, checkboxes, barras de foco, expanders y diálogos consumiendo 0% CPU en reposo: solo solicita repintado GPU mientras la animación está activa.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">UI Interactiva</span>
+              <span class="api-sector-chip">Micro-interacciones</span>
+              <span class="api-sector-chip">60-120 FPS</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">motion.NewAnim(initial float64, dur time.Duration, curve motion.CubicBezier) *motion.Anim</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>initial</code></td><td><code>float64</code></td><td class="param-default">0.0</td><td>Valor inicial de la animación.</td></tr>
+            <tr><td><code>dur</code></td><td><code>time.Duration</code></td><td class="param-default">187ms</td><td>DurationFastInvoke (167ms), DurationControl (187ms), DurationNormal (250ms), DurationSlow (333ms).</td></tr>
+            <tr><td><code>curve</code></td><td><code>CubicBezier</code></td><td class="param-default">EaseStandard</td><td>EaseStandard, EaseDecelerate, EaseAccelerate o EaseLinear.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="a := motion.NewAnim(0, motion.DurationControl, motion.EaseStandard)
+a.SetTarget(1, gtx.Now)
+val, active := a.Step(gtx.Now)">Copiar</button>
+          <div class="code-card"><pre><code>a := motion.NewAnim(0, motion.DurationControl, motion.EaseStandard)
+a.SetTarget(1, gtx.Now)
+val, active := a.Step(gtx.Now)</code></pre></div>
+        </div>
+      </section>
+      <section id="state_signal" class="api-section" data-category="Fundamentos, Tema y Win11 Mica">
+        <div class="api-section-header">
+          <h2>ui.NewSignal[T] / ui.NewComputed[T]</h2>
+          <span class="api-badge">ui · Generics</span>
+        </div>
+        <p>Estado reactivo tipado con generics de Go y thread-safe (<code>sync.RWMutex</code>) con valores derivados calculados al vuelo.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Permite desacoplar tu lógica de negocio de los widgets. Cada vez que <code>Set</code> o <code>Update</code> modifica el valor, notifica automáticamente a todos los suscriptores registrados.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Arquitectura Reactiva</span>
+              <span class="api-sector-chip">POS</span>
+              <span class="api-sector-chip">Dashboards</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewSignal[T comparable](initial T) *ui.Signal[T]</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>initial</code></td><td><code>T</code></td><td class="param-default">Requerido</td><td>Valor inicial tipado (int, string, bool, structs comparables).</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="qty := ui.NewSignal(2)
+total := ui.NewComputed(func() int { return qty.Get() * 50 })
+qty.Update(func(v int) int { return v + 1 })">Copiar</button>
+          <div class="code-card"><pre><code>qty := ui.NewSignal(2)
+total := ui.NewComputed(func() int { return qty.Get() * 50 })
+qty.Update(func(v int) int { return v + 1 })</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Ventana, Layout e IDE">
+        <h2>Ventana, Layout e IDE</h2>
+        <span class="api-category-count">3 módulos</span>
+      </div>
+      <section id="window" class="api-section" data-category="Ventana, Layout e IDE">
+        <div class="api-section-header">
+          <h2>ui.NewWindow / win.Run / win.ShowToast</h2>
+          <span class="api-badge">ui · Ventana GPU</span>
+        </div>
+        <p>Ventana nativa GPU con soporte automático de Windows 11 Mica, capa de modales bloqueantes, cierre por tecla Escape y notificaciones Toast.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Es el punto de entrada de toda aplicación QuantumGUI-Fluent-Go. Gestiona el loop de eventos Gio, el cambio de tema Claro/Oscuro en vivo y la pila de overlays modales.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Apps Desktop</span>
+              <span class="api-sector-chip">Herramientas Internas</span>
+              <span class="api-sector-chip">ERP</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewWindow(opts ui.WindowOptions) *ui.Window</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>Title</code></td><td><code>string</code></td><td class="param-default">&quot;QuantumGUI Fluent 2&quot;</td><td>Título nativo de la ventana.</td></tr>
+            <tr><td><code>Width / Height</code></td><td><code>float32</code></td><td class="param-default">1120 / 720</td><td>Dimensiones iniciales en dp.</td></tr>
+            <tr><td><code>Theme</code></td><td><code>*theme.Theme</code></td><td class="param-default">theme.Light()</td><td>Tema inicial Claro u Oscuro.</td></tr>
+            <tr><td><code>Backdrop</code></td><td><code>BackdropType</code></td><td class="param-default">BackdropMica</td><td>Material de fondo DWM en Windows 11.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="win := ui.NewWindow(ui.WindowOptions{
+    Title: &quot;Mi App Win11&quot;, Width: 1080, Height: 700,
+    Theme: theme.Light(), Backdrop: theme.BackdropMica,
+})
+win.Run(func() ui.Widget { return ui.Padding(24, ui.Card(btn)) })">Copiar</button>
+          <div class="code-card"><pre><code>win := ui.NewWindow(ui.WindowOptions{
+    Title: &quot;Mi App Win11&quot;, Width: 1080, Height: 700,
+    Theme: theme.Light(), Backdrop: theme.BackdropMica,
+})
+win.Run(func() ui.Widget { return ui.Padding(24, ui.Card(btn)) })</code></pre></div>
+        </div>
+      </section>
+      <section id="layouts" class="api-section" data-category="Ventana, Layout e IDE">
+        <div class="api-section-header">
+          <h2>ui.Column / ui.Row / ui.Grid / ui.Padding / ui.ScrollContainer</h2>
+          <span class="api-badge">ui · Layout</span>
+        </div>
+        <p>Primitivas declarativas de composición vertical, horizontal, grilla responsiva de N columnas, espaciado uniforme y viewport con scroll GPU.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Combinables en cualquier profundidad para construir formularios complejos, tableros de KPIs y pantallas responsivas sin calcular píxeles manualmente.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Layouts</span>
+              <span class="api-sector-chip">Dashboards</span>
+              <span class="api-sector-chip">Formularios</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.Grid(columns int, gap unit.Dp, children ...ui.Widget) ui.Widget</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>columns</code></td><td><code>int</code></td><td class="param-default">2</td><td>Cantidad de columnas iguales por fila en ui.Grid.</td></tr>
+            <tr><td><code>gap</code></td><td><code>unit.Dp</code></td><td class="param-default">8</td><td>Separación uniforme entre widgets hijos.</td></tr>
+            <tr><td><code>children</code></td><td><code>...Widget</code></td><td class="param-default">Requerido</td><td>Widgets hijos a distribuir.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="ui.Column(12,
+    ui.Row(8, btnSave, btnCancel),
+    ui.Grid(3, 10, kpi1, kpi2, kpi3),
+)">Copiar</button>
+          <div class="code-card"><pre><code>ui.Column(12,
+    ui.Row(8, btnSave, btnCancel),
+    ui.Grid(3, 10, kpi1, kpi2, kpi3),
+)</code></pre></div>
+        </div>
+      </section>
+      <section id="dock_split_master" class="api-section" data-category="Ventana, Layout e IDE">
+        <div class="api-section-header">
+          <h2>ui.NewDockManager / ui.SplitView / ui.NewMasterDetail / ui.StatusBar</h2>
+          <span class="api-badge">ui · IDE &amp; ERP</span>
+        </div>
+        <p>Contenedores avanzados de productividad: Docking IDE de 4 zonas (Explorer, Editor, Inspector, Terminal), vista dividida, Maestro-Detalle ERP y barra de estado inferior.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Ideales para software de gestión, clientes SQL, editores técnicos y consolas operativas que necesitan múltiples paneles simultáneos.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">IDE</span>
+              <span class="api-sector-chip">ERP</span>
+              <span class="api-sector-chip">CRM</span>
+              <span class="api-sector-chip">Backoffice</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewDockManager(center ui.Widget) *ui.DockManager</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>center</code></td><td><code>Widget</code></td><td class="param-default">Requerido</td><td>Widget principal del área central del workspace.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="dock := ui.NewDockManager(ui.CodeBlock(&quot;Go&quot;, &quot;fmt.Println(42)&quot;))
+md := ui.NewMasterDetail(items)
+bar := ui.StatusBar([]string{&quot;main*&quot;, &quot;Go 1.27&quot;}, []string{&quot;UTF-8&quot;, &quot;120 FPS&quot;})">Copiar</button>
+          <div class="code-card"><pre><code>dock := ui.NewDockManager(ui.CodeBlock(&quot;Go&quot;, &quot;fmt.Println(42)&quot;))
+md := ui.NewMasterDetail(items)
+bar := ui.StatusBar([]string{&quot;main*&quot;, &quot;Go 1.27&quot;}, []string{&quot;UTF-8&quot;, &quot;120 FPS&quot;})</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Botones WinUI 3 (32px)">
+        <h2>Botones WinUI 3 (32px)</h2>
+        <span class="api-category-count">1 módulos</span>
+      </div>
+      <section id="buttons" class="api-section" data-category="Botones WinUI 3 (32px)">
+        <div class="api-section-header">
+          <h2>ui.NewButton / CompoundButton / SplitButton / DropDownButton</h2>
+          <span class="api-badge">ui · 32dp</span>
+        </div>
+        <p>Familia completa de botones Fluent 2 con altura 32dp, radios 4dp, bisel especular Win11, animaciones suaves de hover/press y menús flotantes con op.Defer.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Usa <code>ButtonAccent</code> para la acción principal, <code>ButtonStandard</code> para acciones secundarias, <code>CompoundButton</code> cuando requieras subtítulo explicativo y <code>SplitButton</code>/<code>DropDownButton</code> para acciones desplegables.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Acciones</span>
+              <span class="api-sector-chip">Toolbars</span>
+              <span class="api-sector-chip">Formularios</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewButton(label string, variant ui.ButtonVariant, onClick func()) *ui.Button</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>label</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Texto visible del botón.</td></tr>
+            <tr><td><code>variant</code></td><td><code>ButtonVariant</code></td><td class="param-default">ButtonStandard</td><td>ButtonStandard, ButtonAccent, ButtonSubtle o ButtonHyperlink.</td></tr>
+            <tr><td><code>onClick</code></td><td><code>func()</code></td><td class="param-default">nil</td><td>Callback ejecutado al hacer clic.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="btn := ui.NewButton(&quot;Guardar&quot;, ui.ButtonAccent, onSave).WithIcon(&quot;check&quot;)
+split := ui.NewSplitButton(&quot;Publicar&quot;, &quot;export&quot;, true, onPub, ui.MenuItem{Label: &quot;Borrador&quot;})">Copiar</button>
+          <div class="code-card"><pre><code>btn := ui.NewButton(&quot;Guardar&quot;, ui.ButtonAccent, onSave).WithIcon(&quot;check&quot;)
+split := ui.NewSplitButton(&quot;Publicar&quot;, &quot;export&quot;, true, onPub, ui.MenuItem{Label: &quot;Borrador&quot;})</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Navegación Windows 11">
+        <h2>Navegación Windows 11</h2>
+        <span class="api-category-count">1 módulos</span>
+      </div>
+      <section id="navigation" class="api-section" data-category="Navegación Windows 11">
+        <div class="api-section-header">
+          <h2>ui.NewNavigationView / CommandBar / MenuBar / TabView / Pivot / BreadcrumbBar / TitleBar</h2>
+          <span class="api-badge">ui · Navegación</span>
+        </div>
+        <p>Suite completa de navegación Windows 11: panel lateral colapsable animado con píldora vertical de 3px, barra de comandos de 40dp, barra de menú desktop, pestañas cerrables y migas de pan.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Replica la ergonomía exacta de Configuración de Windows 11 y WinUI 3 Gallery: contenido redondeado descansando sobre MicaTint y menús flotantes que no empujan el layout.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Apps Multi-pantalla</span>
+              <span class="api-sector-chip">ERP</span>
+              <span class="api-sector-chip">Herramientas Desktop</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewNavigationView(header string, items []ui.NavItem, onSelect func(int, ui.NavItem)) *ui.NavigationView</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>header</code></td><td><code>string</code></td><td class="param-default">&quot;&quot;</td><td>Título superior del panel lateral.</td></tr>
+            <tr><td><code>items</code></td><td><code>[]NavItem</code></td><td class="param-default">Requerido</td><td>Lista de destinos con ID, Label e Icon.</td></tr>
+            <tr><td><code>onSelect</code></td><td><code>func(int, NavItem)</code></td><td class="param-default">nil</td><td>Callback al seleccionar una sección.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="nav := ui.NewNavigationView(&quot;Mi App&quot;, []ui.NavItem{
+    {ID: &quot;home&quot;, Label: &quot;Inicio&quot;, Icon: &quot;home&quot;},
+    {ID: &quot;grid&quot;, Label: &quot;Clientes&quot;, Icon: &quot;table&quot;},
+}, nil)">Copiar</button>
+          <div class="code-card"><pre><code>nav := ui.NewNavigationView(&quot;Mi App&quot;, []ui.NavItem{
+    {ID: &quot;home&quot;, Label: &quot;Inicio&quot;, Icon: &quot;home&quot;},
+    {ID: &quot;grid&quot;, Label: &quot;Clientes&quot;, Icon: &quot;table&quot;},
+}, nil)</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Entradas, Selección y Pickers">
+        <h2>Entradas, Selección y Pickers</h2>
+        <span class="api-category-count">3 módulos</span>
+      </div>
+      <section id="inputs_core" class="api-section" data-category="Entradas, Selección y Pickers">
+        <div class="api-section-header">
+          <h2>ui.NewTextBox / NewTextArea / NewNumberBox / NewAutoSuggestBox / NewComboBox</h2>
+          <span class="api-badge">ui · Formularios</span>
+        </div>
+        <p>Campos de entrada de 32dp con barra inferior de foco WinUI 3 animada desde el centro, stepper numérico, búsqueda con sugerencias flotantes y selector desplegable.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Todos los desplegables (<code>ComboBox</code> y <code>AutoSuggestBox</code>) flotan por encima del formulario usando <code>op.Defer</code> con cierre automático al clic exterior o tecla Escape.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Formularios</span>
+              <span class="api-sector-chip">Facturación</span>
+              <span class="api-sector-chip">CRM</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewTextBox(label, placeholder, initial string) *ui.TextBox</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>label</code></td><td><code>string</code></td><td class="param-default">&quot;&quot;</td><td>Etiqueta superior en tipografía Caption.</td></tr>
+            <tr><td><code>placeholder</code></td><td><code>string</code></td><td class="param-default">&quot;&quot;</td><td>Texto guía cuando el campo está vacío.</td></tr>
+            <tr><td><code>initial</code></td><td><code>string</code></td><td class="param-default">&quot;&quot;</td><td>Valor inicial del editor.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="tb := ui.NewTextBox(&quot;Cliente&quot;, &quot;Razón social...&quot;, &quot;Acme Corp&quot;)
+cb := ui.NewComboBox(&quot;Plan&quot;, []string{&quot;Pro&quot;, &quot;Enterprise&quot;}, 0, nil)">Copiar</button>
+          <div class="code-card"><pre><code>tb := ui.NewTextBox(&quot;Cliente&quot;, &quot;Razón social...&quot;, &quot;Acme Corp&quot;)
+cb := ui.NewComboBox(&quot;Plan&quot;, []string{&quot;Pro&quot;, &quot;Enterprise&quot;}, 0, nil)</code></pre></div>
+        </div>
+      </section>
+      <section id="toggles_pickers" class="api-section" data-category="Entradas, Selección y Pickers">
+        <div class="api-section-header">
+          <h2>ui.NewToggleSwitch / CheckBox / RadioGroup / Slider / Rating / CalendarDatePicker / TimePicker / ColorPicker</h2>
+          <span class="api-badge">ui · Selección</span>
+        </div>
+        <p>Controles de selección y pickers nativos Fluent 2: ToggleSwitch con thumb elástico Win11, CheckBox animado, RadioGroup, Slider continuo, Rating de 5 estrellas y pickers de fecha, hora y color.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p><code>CalendarDatePicker</code> despliega un calendario mensual flotante, <code>TimePicker</code> ofrece 3 columnas interactivas (HH|MM|AM/PM) y <code>ColorPicker</code> presenta swatches oficiales de Windows 11 con lectura HEX.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Configuración</span>
+              <span class="api-sector-chip">Reservas</span>
+              <span class="api-sector-chip">Agendas</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewToggleSwitch(label string, checked bool, onChange func(bool)) *ui.ToggleSwitch</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>label</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Descripción del interruptor.</td></tr>
+            <tr><td><code>checked</code></td><td><code>bool</code></td><td class="param-default">false</td><td>Estado inicial encendido/apagado.</td></tr>
+            <tr><td><code>onChange</code></td><td><code>func(bool)</code></td><td class="param-default">nil</td><td>Callback al alternar el estado.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="sw := ui.NewToggleSwitch(&quot;Modo oscuro&quot;, false, func(on bool) { win.SetDark(on) })
+dp := ui.NewCalendarDatePicker(&quot;Fecha&quot;, 2026, 12, 4, nil)">Copiar</button>
+          <div class="code-card"><pre><code>sw := ui.NewToggleSwitch(&quot;Modo oscuro&quot;, false, func(on bool) { win.SetDark(on) })
+dp := ui.NewCalendarDatePicker(&quot;Fecha&quot;, 2026, 12, 4, nil)</code></pre></div>
+        </div>
+      </section>
+      <section id="inputs_pro" class="api-section" data-category="Entradas, Selección y Pickers">
+        <div class="api-section-header">
+          <h2>ui.NewCurrencyInput / MaskedInput / OTPInput / TagInput / RangeSlider / DateRangePicker / DropZone / SignaturePad</h2>
+          <span class="api-badge">ui · Pro</span>
+        </div>
+        <p>Controles especializados de alta productividad: moneda regional, máscaras automáticas (teléfono/fecha), verificación OTP de 6 dígitos, etiquetas dinámicas, rango doble, zona de adjuntos y firma táctil en GPU.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p><code>SignaturePad</code> captura trazos vectoriales libres en tiempo real directamente sobre GPU, mientras <code>MaskedInput</code> formatea dígitos al escribir sin expresiones regulares lentas.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Fintech</span>
+              <span class="api-sector-chip">Logística</span>
+              <span class="api-sector-chip">Salud</span>
+              <span class="api-sector-chip">Firma Digital</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewCurrencyInput(label, initial string) *ui.CurrencyInput</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>label</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Título del campo monetario.</td></tr>
+            <tr><td><code>initial</code></td><td><code>string</code></td><td class="param-default">&quot;0.00&quot;</td><td>Monto inicial.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="ci := ui.NewCurrencyInput(&quot;Importe&quot;, &quot;1450.00&quot;)
+mi := ui.NewMaskedInput(&quot;Teléfono&quot;, &quot;phone&quot;, &quot;01145551234&quot;)
+sig := ui.NewSignaturePad()">Copiar</button>
+          <div class="code-card"><pre><code>ci := ui.NewCurrencyInput(&quot;Importe&quot;, &quot;1450.00&quot;)
+mi := ui.NewMaskedInput(&quot;Teléfono&quot;, &quot;phone&quot;, &quot;01145551234&quot;)
+sig := ui.NewSignaturePad()</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Tablas, Árbol y Productividad">
+        <h2>Tablas, Árbol y Productividad</h2>
+        <span class="api-category-count">2 módulos</span>
+      </div>
+      <section id="datagrid_lists" class="api-section" data-category="Tablas, Árbol y Productividad">
+        <div class="api-section-header">
+          <h2>ui.NewDataGrid / NewTreeView / NewListView / NewCalendarView</h2>
+          <span class="api-badge">ui · Datos GPU</span>
+        </div>
+        <p>DataGrid virtualizado en GPU con buscador en vivo y ordenamiento por columna, TreeView jerárquico colapsable, ListView con badges y CalendarView mensual con eventos.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p><code>DataGrid</code> utiliza virtualización de viewport de Gio para renderizar solo las filas visibles en pantalla, manteniendo 120 FPS incluso con decenas de miles de registros.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">ERP</span>
+              <span class="api-sector-chip">Inventario</span>
+              <span class="api-sector-chip">Contabilidad</span>
+              <span class="api-sector-chip">BI</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewDataGrid(columns []string, rows [][]string) *ui.DataGrid</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>columns</code></td><td><code>[]string</code></td><td class="param-default">Requerido</td><td>Encabezados clickeables para ordenar asc/desc.</td></tr>
+            <tr><td><code>rows</code></td><td><code>[][]string</code></td><td class="param-default">Requerido</td><td>Matriz de datos filtrable en tiempo real.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="grid := ui.NewDataGrid([]string{&quot;ID&quot;, &quot;Cliente&quot;, &quot;Total&quot;}, rows)
+tree := ui.NewTreeView(roots, onSelectNode)">Copiar</button>
+          <div class="code-card"><pre><code>grid := ui.NewDataGrid([]string{&quot;ID&quot;, &quot;Cliente&quot;, &quot;Total&quot;}, rows)
+tree := ui.NewTreeView(roots, onSelectNode)</code></pre></div>
+        </div>
+      </section>
+      <section id="productivity" class="api-section" data-category="Tablas, Árbol y Productividad">
+        <div class="api-section-header">
+          <h2>ui.NewStepper / Pagination / Timeline / KanbanBoard / PropertyGrid / FilterBar / CommandPalette / NotificationCenter</h2>
+          <span class="api-badge">ui · Flujo</span>
+        </div>
+        <p>Controles desktop de flujo de trabajo: asistente multipaso, paginador numérico, línea de tiempo vertical, tablero Kanban interactivo, inspector de propiedades, barra de filtros y paleta Ctrl+K.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Permiten armar módulos completos de gestión de proyectos, mesas de ayuda y paneles administrativos sin dependencias externas.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Gestión de Proyectos</span>
+              <span class="api-sector-chip">Helpdesk</span>
+              <span class="api-sector-chip">Admin</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewKanbanBoard(cards []*ui.KanbanCard) *ui.KanbanBoard</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>cards</code></td><td><code>[]*KanbanCard</code></td><td class="param-default">Requerido</td><td>Tarjetas distribuidas en 3 columnas (Por hacer, En curso, Hecho).</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="kb := ui.NewKanbanBoard([]*ui.KanbanCard{{Title: &quot;QA Go&quot;, Column: 1}})
+st := ui.NewStepper([]string{&quot;Datos&quot;, &quot;Pago&quot;, &quot;Confirmar&quot;})">Copiar</button>
+          <div class="code-card"><pre><code>kb := ui.NewKanbanBoard([]*ui.KanbanCard{{Title: &quot;QA Go&quot;, Column: 1}})
+st := ui.NewStepper([]string{&quot;Datos&quot;, &quot;Pago&quot;, &quot;Confirmar&quot;})</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Overlays, Superficies y Media">
+        <h2>Overlays, Superficies y Media</h2>
+        <span class="api-category-count">2 módulos</span>
+      </div>
+      <section id="overlays" class="api-section" data-category="Overlays, Superficies y Media">
+        <div class="api-section-header">
+          <h2>ui.NewContentDialog / DetailDrawer / BottomSheet / TeachingTip / Flyout / MenuFlyout / RichTooltip / InfoBar</h2>
+          <span class="api-badge">ui · Overlays</span>
+        </div>
+        <p>Diálogos modales bloqueantes con sombra Fluent 2 y entrada animada, paneles laterales y hojas inferiores deslizables, callouts contextuales, menús flotantes y banners InfoBar.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Los overlays modales (<code>ContentDialog</code>, <code>DetailDrawer</code>, <code>BottomSheet</code>) deshabilitan automáticamente la interacción de fondo y se cierran con la tecla <code>Esc</code>.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Confirmaciones</span>
+              <span class="api-sector-chip">Edición Rápida</span>
+              <span class="api-sector-chip">Onboarding</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewContentDialog(title, msg, primary, close string, onPrimary, onClose func()) *ui.ContentDialog</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>title / msg</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Encabezado y mensaje descriptivo del diálogo.</td></tr>
+            <tr><td><code>primary / close</code></td><td><code>string</code></td><td class="param-default">&quot;&quot; / &quot;Cerrar&quot;</td><td>Textos de los botones de acción.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="win.PushOverlay(ui.NewContentDialog(&quot;Confirmar&quot;, &quot;¿Guardar cambios?&quot;, &quot;Sí&quot;, &quot;Cancelar&quot;, onOK, nil))
+win.PushOverlay(ui.NewDetailDrawer(&quot;Detalle&quot;, 340, body))">Copiar</button>
+          <div class="code-card"><pre><code>win.PushOverlay(ui.NewContentDialog(&quot;Confirmar&quot;, &quot;¿Guardar cambios?&quot;, &quot;Sí&quot;, &quot;Cancelar&quot;, onOK, nil))
+win.PushOverlay(ui.NewDetailDrawer(&quot;Detalle&quot;, 340, body))</code></pre></div>
+        </div>
+      </section>
+      <section id="surfaces_media" class="api-section" data-category="Overlays, Superficies y Media">
+        <div class="api-section-header">
+          <h2>ui.Card / Expander / Persona / AvatarGroup / Badge / Tag / Skeleton / ProgressBar / ProgressRing / Image / Carousel / CodeBlock / MarkdownView / VectorCanvas / EmptyState</h2>
+          <span class="api-badge">ui · Superficies</span>
+        </div>
+        <p>Tarjetas elevadas, acordeón animado, perfiles y grupos de avatares con +N, spinners GPU, decodificador de imágenes PNG/JPEG, carrusel, bloques de código, Markdown y lienzo vectorial.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p><code>Card</code> aplica sombra ambiental suave WinUI 3 automáticamente, y <code>Image</code> renderiza cualquier <code>image.Image</code> o bytes PNG/JPG directamente en GPU.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Media</span>
+              <span class="api-sector-chip">Feedback</span>
+              <span class="api-sector-chip">Documentación</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.NewImageFromBytes(data []byte, w, h, radius unit.Dp) (*ui.Image, error)</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>data</code></td><td><code>[]byte</code></td><td class="param-default">Requerido</td><td>Bytes PNG o JPEG (compatible con //go:embed).</td></tr>
+            <tr><td><code>w / h / radius</code></td><td><code>unit.Dp</code></td><td class="param-default">180 / 100 / 8</td><td>Tamaño y radio de esquina en dp.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="img, _ := ui.NewImageFromBytes(pngBytes, 220, 120, 8)
+exp := ui.NewExpander(&quot;Avanzado&quot;, &quot;Opciones GPU&quot;, false, content)">Copiar</button>
+          <div class="code-card"><pre><code>img, _ := ui.NewImageFromBytes(pngBytes, 220, 120, 8)
+exp := ui.NewExpander(&quot;Avanzado&quot;, &quot;Opciones GPU&quot;, false, content)</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="18 Gráficos BI en GPU">
+        <h2>18 Gráficos BI en GPU</h2>
+        <span class="api-category-count">1 módulos</span>
+      </div>
+      <section id="bi_charts" class="api-section" data-category="18 Gráficos BI en GPU">
+        <div class="api-section-header">
+          <h2>18 Gráficos Vectoriales GPU (Bar, Line, Donut, Gauge, Radar, Gantt, Candlestick, Heatmap, Treemap...)</h2>
+          <span class="api-badge">ui · 18 Charts</span>
+        </div>
+        <p>Suite completa de 18 visualizaciones BI renderizadas en GPU sin librerías externas: KpiCard, BarChart, LineChart, GaugeChart, DonutChart, MultiLineChart, HorizontalBarChart, FunnelChart, HeatmapChart, RadarChart, ScatterChart, CandlestickChart, GanttChart, TreemapChart, SankeyChart, WaterfallChart, BoxPlotChart y Sparkline.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Todos los gráficos adoptan automáticamente los colores del tema Fluent 2 activo (Claro/Oscuro y cualquiera de las 7 paletas de acento) y se escalan nítidamente a cualquier DPI.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Business Intelligence</span>
+              <span class="api-sector-chip">Finanzas</span>
+              <span class="api-sector-chip">Telemetría</span>
+              <span class="api-sector-chip">KPIs</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">ui.BarChart(title string, data []ui.ChartPoint, height unit.Dp) ui.Widget</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>title</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Título superior de la tarjeta del gráfico.</td></tr>
+            <tr><td><code>data</code></td><td><code>[]ChartPoint</code></td><td class="param-default">Requerido</td><td>Puntos etiquetados {Label, Value}.</td></tr>
+            <tr><td><code>height</code></td><td><code>unit.Dp</code></td><td class="param-default">170</td><td>Altura del área de trazado.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="ui.Grid(2, 12,
+    ui.BarChart(&quot;Ventas&quot;, data, 160),
+    ui.CandlestickChart(&quot;OHLC&quot;, candles),
+)">Copiar</button>
+          <div class="code-card"><pre><code>ui.Grid(2, 12,
+    ui.BarChart(&quot;Ventas&quot;, data, 160),
+    ui.CandlestickChart(&quot;OHLC&quot;, candles),
+)</code></pre></div>
+        </div>
+      </section>
+      <div class="api-category-banner" data-category="Paquete enterprise/ (Pure Go)">
+        <h2>Paquete enterprise/ (Pure Go)</h2>
+        <span class="api-category-count">3 módulos</span>
+      </div>
+      <section id="enterprise_core" class="api-section" data-category="Paquete enterprise/ (Pure Go)">
+        <div class="api-section-header">
+          <h2>enterprise.NewRouter / NewForm / NewAuthManager / NewI18n / NewPreferences</h2>
+          <span class="api-badge">enterprise · Core</span>
+        </div>
+        <p>Arquitectura empresarial completa sin dependencias: enrutador SPA con parámetros y guards, validadores de formularios, control de acceso RBAC por roles/permisos, internacionalización y preferencias persistentes en JSON.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Diseñado para separar limpiamente la lógica de negocio de la vista GPU y facilitar pruebas unitarias con <code>go test ./...</code>.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Arquitectura</span>
+              <span class="api-sector-chip">Seguridad</span>
+              <span class="api-sector-chip">Multi-idioma</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">enterprise.NewRouter(initialPath string) *enterprise.Router</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>initialPath</code></td><td><code>string</code></td><td class="param-default">&quot;/&quot;</td><td>Ruta inicial del historial SPA.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="r := enterprise.NewRouter(&quot;/&quot;)
+r.Register(&quot;/clients/:id&quot;)
+r.Navigate(&quot;/clients/42&quot;)
+
+auth := enterprise.NewAuthManager()
+auth.DefineRole(&quot;admin&quot;, &quot;reports.export&quot;)">Copiar</button>
+          <div class="code-card"><pre><code>r := enterprise.NewRouter(&quot;/&quot;)
+r.Register(&quot;/clients/:id&quot;)
+r.Navigate(&quot;/clients/42&quot;)
+
+auth := enterprise.NewAuthManager()
+auth.DefineRole(&quot;admin&quot;, &quot;reports.export&quot;)</code></pre></div>
+        </div>
+      </section>
+      <section id="enterprise_engine" class="api-section" data-category="Paquete enterprise/ (Pure Go)">
+        <div class="api-section-header">
+          <h2>enterprise.NewRuleEngine / NewAuditLog / NewHistory[T] / NewTaskRunner</h2>
+          <span class="api-badge">enterprise · Motor</span>
+        </div>
+        <p>Motor declarativo de reglas de negocio priorizadas, bitácora de auditoría exportable a JSON, historial genérico Undo/Redo y cola de tareas concurrentes con goroutines y cancelación por context.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p><code>TaskRunner</code> ejecuta procesos pesados (importaciones, reportes, sincronizaciones) en goroutines sin bloquear jamás el renderizado de la ventana.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Reglas de Negocio</span>
+              <span class="api-sector-chip">Auditoría</span>
+              <span class="api-sector-chip">Concurrencia</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">enterprise.NewTaskRunner() *enterprise.TaskRunner</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>id / name</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Identificador único y nombre visible de la tarea.</td></tr>
+            <tr><td><code>fn</code></td><td><code>func(context.Context, func(float64)) error</code></td><td class="param-default">Requerido</td><td>Función de trabajo con reporte de progreso 0..1.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="tr := enterprise.NewTaskRunner()
+tr.Submit(&quot;sync&quot;, &quot;Sincronizar&quot;, func(ctx context.Context, report func(float64)) error {
+    report(0.5)
+    return nil
+})">Copiar</button>
+          <div class="code-card"><pre><code>tr := enterprise.NewTaskRunner()
+tr.Submit(&quot;sync&quot;, &quot;Sincronizar&quot;, func(ctx context.Context, report func(float64)) error {
+    report(0.5)
+    return nil
+})</code></pre></div>
+        </div>
+      </section>
+      <section id="enterprise_export" class="api-section" data-category="Paquete enterprise/ (Pure Go)">
+        <div class="api-section-header">
+          <h2>enterprise.LoadCSV / SaveCSV / ExportPDF / ExportXLSX</h2>
+          <span class="api-badge">enterprise · Export</span>
+        </div>
+        <p>Importación/exportación tabular 100% Pure Go con biblioteca estándar: CSV nativo, generador real de reportes PDF 1.4 y generador OOXML Excel (.xlsx) válido sin dependencias externas.</p>
+        <div class="api-guide-box">
+          <div class="api-guide-label">Guía práctica y concepto</div>
+          <div class="api-guide-text"><p>Genera archivos <code>.pdf</code> y <code>.xlsx</code> directamente desde los mismos <code>headers</code> y <code>rows</code> de tu <code>ui.DataGrid</code> para abrir en Adobe Reader, Microsoft Excel o LibreOffice.</p></div>
+          <div class="api-guide-panel" style="margin-top:10px;">
+            <h4>Sectores y sistemas donde se aplica</h4>
+            <div class="api-sector-chips">
+              <span class="api-sector-chip">Reportes</span>
+              <span class="api-sector-chip">Contabilidad</span>
+              <span class="api-sector-chip">Exportación</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-sig">enterprise.ExportXLSX(path, sheetName string, headers []string, rows [][]string) error</div>
+        <table class="param-table">
+          <thead><tr><th>Parámetro</th><th>Tipo Go</th><th>Por defecto</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>path</code></td><td><code>string</code></td><td class="param-default">Requerido</td><td>Ruta destino del archivo .xlsx o .pdf.</td></tr>
+            <tr><td><code>sheetName / title</code></td><td><code>string</code></td><td class="param-default">&quot;Datos&quot;</td><td>Nombre de la hoja Excel o título del reporte PDF.</td></tr>
+            <tr><td><code>headers / rows</code></td><td><code>[]string / [][]string</code></td><td class="param-default">Requerido</td><td>Encabezados y filas tabulares.</td></tr>
+          </tbody>
+        </table>
+        <div class="code-wrap">
+          <button class="code-copy-btn" data-copy="enterprise.ExportPDF(&quot;ventas.pdf&quot;, &quot;Reporte Ventas&quot;, headers, rows)
+enterprise.ExportXLSX(&quot;ventas.xlsx&quot;, &quot;Ventas&quot;, headers, rows)">Copiar</button>
+          <div class="code-card"><pre><code>enterprise.ExportPDF(&quot;ventas.pdf&quot;, &quot;Reporte Ventas&quot;, headers, rows)
+enterprise.ExportXLSX(&quot;ventas.xlsx&quot;, &quot;Ventas&quot;, headers, rows)</code></pre></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    QuantumGUI Fluent 2 para Go · Próximamente · Pure Go + Windows 11 Mica · Apache-2.0 ·
+    <a href="fluent-go.html">Resumen Go</a> ·
+    <a href="fluent.html">Fluent 2 (Python)</a> ·
+    <a href="docs.html">Material 3</a>
+  </footer>
+</body>
+</html>

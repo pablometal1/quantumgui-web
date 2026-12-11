@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paletas de Colores e Íconos (Multicolor + 4,304 Symbols) — QuantumGUI</title>
+  <meta name="description" content="Explorador oficial de paletas Material Design 3 y Microsoft Fluent 2 (Light & Dark), 34 íconos multicolor Fluent 2 para Python y Go, y catálogo de 4,304 Material Symbols." />
+  <link rel="canonical" href="https://quantumgui.dev/resources.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <style>
+    .res-hero { padding: 44px 0 24px; border-bottom: 1px solid var(--md-outline-variant); }
+    .res-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-bottom: 10px; }
+    .res-hero p { color: var(--md-on-surface-variant); max-width: 780px; font-size: 1.02rem; }
+    .res-main-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; padding: 6px; border-radius: 10px; background: var(--md-surface-container-low); border: 1px solid var(--md-outline-variant); }
+    .res-main-tab { flex: 1; min-width: 200px; padding: 11px 16px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--md-on-surface-variant); font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.16s; }
+    .res-main-tab:hover { color: var(--md-on-surface); background: var(--md-surface); }
+    .res-main-tab.active { background: var(--md-primary); color: var(--md-on-primary); box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+    .res-badge-new { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.22); color: inherit; letter-spacing: 0.03em; }
+    .res-main-tab:not(.active) .res-badge-new { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .res-panel { display: none; padding-top: 18px; }
+    .res-panel.active { display: block; }
+    .res-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 16px; align-items: center; justify-content: space-between; }
+    .res-tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .res-tab { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-low); color: var(--md-on-surface-variant); font-weight: 600; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s; }
+    .res-tab:hover { border-color: var(--md-primary); color: var(--md-on-surface); }
+    .res-tab.active { background: var(--md-primary); color: var(--md-on-primary); border-color: var(--md-primary); }
+    .seed-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .seed-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--md-outline-variant); background: var(--md-surface); color: var(--md-on-surface); font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: all 0.14s; }
+    .seed-chip:hover { border-color: var(--md-primary); }
+    .seed-chip.active { border-color: var(--md-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 24%, transparent); font-weight: 600; }
+    .seed-dot { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+    .swatch-card { border: 1px solid var(--md-outline-variant); border-radius: 8px; overflow: hidden; background: var(--md-surface); cursor: pointer; transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s; }
+    .swatch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--md-primary); }
+    .swatch-color { height: 64px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px 8px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; }
+    .swatch-meta { padding: 9px 11px; }
+    .swatch-role { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--md-on-surface); word-break: break-word; }
+    .swatch-desc { font-size: 0.76rem; color: var(--md-on-surface-variant); margin-top: 2px; }
+    .icon-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 14px; }
+    .icon-search { flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 5px; border: 1px solid var(--md-outline); background: var(--md-surface); color: var(--md-on-surface); font-size: 0.92rem; outline: none; }
+    .icon-search:focus { border-color: var(--md-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 22%, transparent); }
+    .icon-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .icon-cat-btn { padding: 5px 11px; border-radius: 5px; border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-low); color: var(--md-on-surface-variant); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .icon-cat-btn:hover { color: var(--md-on-surface); border-color: var(--md-primary); }
+    .icon-cat-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+    .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px; }
+    .color-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 12px; }
+    .icon-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 8px 11px; border-radius: 8px; border: 1px solid var(--md-outline-variant); background: var(--md-surface); cursor: pointer; text-align: center; transition: border-color 0.14s, background 0.14s, transform 0.14s, box-shadow 0.14s; }
+    .icon-card:hover { border-color: var(--md-primary); background: var(--md-surface-container-low); transform: translateY(-2px); box-shadow: var(--shadow-1); }
+    .color-icon-svg { width: 38px; height: 38px; display: block; }
+    .icon-glyph { font-family: "Material Symbols Rounded"; font-size: 28px; line-height: 1; color: var(--md-on-surface); font-variation-settings: 'FILL' var(--icon-fill, 0), 'wght' 400, 'GRAD' 0, 'opsz' 24; user-select: none; }
+    .icon-name { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--md-on-surface); word-break: break-word; line-height: 1.25; }
+    .icon-alias { font-size: 0.68rem; color: var(--md-on-surface-variant); }
+    .icon-more-wrap { text-align: center; margin-top: 22px; }
+    .copy-toast { position: fixed; bottom: 24px; right: 24px; padding: 10px 16px; border-radius: 6px; background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); font-size: 0.86rem; font-weight: 600; box-shadow: var(--shadow-2); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.16s, transform 0.16s; z-index: 9999; font-family: var(--font-mono); }
+    .copy-toast.show { opacity: 1; transform: translateY(0); }
+    .res-count-meta { font-size: 0.85rem; color: var(--md-on-surface-variant); font-weight: 600; }
+  </style>
+  <script src="app.js?v=9" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot m3"></span> Material 3 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+            <span data-i18n="nav.m3_docs_sub">122 controles · 100% M3 Expressive</span>
+          </a>
+          <a href="tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot fl"></span> Fluent 2 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub">116 controles · 100% WinUI 3 + Enterprise</span>
+          </a>
+          <a href="fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub">40 capítulos paso a paso Win11</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot go"></span> Fluent 2 (Go) ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent-go.html" class="nav-drop-item">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Próximamente · Pure Go · Cero CGO</span>
+          </a>
+          <a href="fluent-go-docs.html" class="nav-drop-item">
+            <strong>Documentación API (Go)</strong>
+            <span>90+ controles + Enterprise Pure Go</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot sdk"></span> Quantum-SDK ▾</button>
+        <div class="nav-drop-menu">
+          <a href="sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub">22 módulos + funciones de 1 línea</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="resources.html" class="nav-link active" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="res-hero">
+      <div class="eyebrow" data-i18n="res.eyebrow">Recursos de Diseño · Material 3 &amp; Fluent 2 (Python &amp; Go)</div>
+      <h1 data-i18n="res.h1">Paletas de Colores e Íconos</h1>
+      <p data-i18n="res.lead">
+        Explorá las paletas oficiales de <strong>Material Design 3</strong> y <strong>Microsoft Fluent 2</strong>,
+        los <strong>890 íconos oficiales Microsoft Fluent Color</strong> (199 diseños únicos en todos sus tamaños, licencia MIT) y los
+        <strong>4,304 Material Symbols</strong>. Hacé clic en cualquier elemento para copiar su código.
+      </p>
+
+      <div class="res-main-nav" role="tablist">
+        <button type="button" class="res-main-tab active" data-panel="palettes" role="tab">
+          🎨 Paletas de Colores (M3 &amp; Fluent 2)
+        </button>
+        <button type="button" class="res-main-tab" data-panel="color-icons" role="tab">
+          🌈 Fluent Color Icons (890) <span class="res-badge-new">MIT · OFICIAL</span>
+        </button>
+        <button type="button" class="res-main-tab" data-panel="icons" role="tab">
+          ✦ Material Symbols (4,304)
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 1: COLOR PALETTES -->
+    <section class="res-panel active" id="panel-palettes">
+      <h2 class="section-title" data-i18n="res.pal_h">Paletas de Colores por Librería</h2>
+      <p class="section-sub" data-i18n="res.pal_sub">Seleccioná la librería, el color semilla/acento y el modo Claro u Oscuro. Hacé clic en cualquier tarjeta para copiar su código hexadecimal.</p>
+
+      <div class="res-tabs">
+        <div class="res-tab-group">
+          <button type="button" class="res-tab active" data-lib="m3"><span class="prod-dot m3"></span> Material Design 3 (<code>quantumgui</code>)</button>
+          <button type="button" class="res-tab" data-lib="fluent"><span class="prod-dot fl"></span> Microsoft Fluent 2 (<code>quantumgui-fluent</code>)</button>
+        </div>
+        <div class="res-tab-group">
+          <button type="button" class="res-tab active" data-pmode="light" data-i18n="res.mode_light">☀ Claro (Light)</button>
+          <button type="button" class="res-tab" data-pmode="dark" data-i18n="res.mode_dark">☾ Oscuro (Dark)</button>
+        </div>
+      </div>
+
+      <div id="seedStrip" class="seed-strip"></div>
+
+      <div class="code-wrap">
+        <button type="button" id="copyPaletteCode" class="code-copy-btn" data-i18n="btn.copy">Copiar</button>
+        <div class="code-card"><pre><code id="paletteCode"></code></pre></div>
+      </div>
+
+      <div id="swatchGrid" class="swatch-grid"></div>
+    </section>
+
+    <!-- TAB 2: 890 OFFICIAL MICROSOFT FLUENT COLOR ICONS -->
+    <section class="res-panel" id="panel-color-icons">
+      <h2 class="section-title">Microsoft Fluent UI System Color Icons (890 Íconos · MIT)</h2>
+      <p class="section-sub">
+        Catálogo completo de los <strong>890 íconos oficiales multicolor de Microsoft Fluent 2</strong> (199 diseños únicos en tamaños 16–48px) integrados en <code>quantumgui-fluent</code> con renderizado Skia GPU (<code>ui.color_icon</code>).
+      </p>
+
+      <div class="icon-toolbar">
+        <input id="colorIconSearch" class="icon-search" type="search" placeholder="Buscar entre 890 íconos Fluent Color (ej. home, folder, calendar, chart, shield, mail, cloud, money)..." />
+        <div class="res-tab-group">
+          <button type="button" class="icon-cat-btn active" data-color-fmt="py">Python: ui.color_icon("...")</button>
+          <button type="button" class="icon-cat-btn" data-color-fmt="go">Go: ui.ColorIcon("...", 24)</button>
+          <button type="button" class="icon-cat-btn" data-color-fmt="name">Solo nombre</button>
+        </div>
+      </div>
+
+      <div class="icon-cats" id="colorIconCats">
+        <button type="button" class="icon-cat-btn active" data-ccat="unique">Únicos (199)</button>
+        <button type="button" class="icon-cat-btn" data-ccat="all">Todos los tamaños (890)</button>
+        <button type="button" class="icon-cat-btn" data-ccat="nav">UI y Navegación</button>
+        <button type="button" class="icon-cat-btn" data-ccat="erp">Negocio, Datos y Finanzas</button>
+        <button type="button" class="icon-cat-btn" data-ccat="files">Archivos, Nube y Documentos</button>
+        <button type="button" class="icon-cat-btn" data-ccat="comm">Personas, Chat y Alertas</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span id="colorIconMeta" class="res-count-meta">Cargando catálogo Fluent Color (890)...</span>
+      </div>
+
+      <div id="colorIconGrid" class="color-icon-grid"></div>
+
+      <div class="icon-more-wrap">
+        <button type="button" id="loadMoreColorIcons" class="btn btn-tonal" style="display:none;">Cargar más íconos Fluent Color</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: 4,304 MATERIAL SYMBOLS -->
+    <section class="res-panel" id="panel-icons">
+      <h2 class="section-title" data-i18n="res.ico_h">Catálogo de Íconos (4,304 Material Symbols)</h2>
+      <p class="section-sub" data-i18n="res.ico_sub">Todos estos íconos monocromáticos vienen embebidos en <code>quantumgui</code> y <code>quantumgui-fluent</code> sin descargas externas. Hacé clic en cualquiera para copiar su nombre exacto.</p>
+
+      <div class="icon-toolbar">
+        <input id="iconSearch" class="icon-search" type="search" placeholder="Buscar ícono por nombre (ej. save, home, chart, receipt, user, lock)..." />
+        <div class="res-tab-group">
+          <button type="button" class="icon-cat-btn active" data-copy-fmt="name" data-i18n="res.fmt_name">Copiar: "nombre"</button>
+          <button type="button" class="icon-cat-btn" data-copy-fmt="arg">icon="nombre"</button>
+          <button type="button" class="icon-cat-btn" data-copy-fmt="widget">ui.icon("nombre")</button>
+          <button type="button" class="icon-cat-btn" id="toggleFillBtn" data-i18n="res.ico_fill">Relleno (Fill)</button>
+        </div>
+      </div>
+
+      <div class="icon-cats" id="iconCats">
+        <button type="button" class="icon-cat-btn active" data-cat="popular" data-i18n="res.cat_popular">Populares</button>
+        <button type="button" class="icon-cat-btn" data-cat="actions" data-i18n="res.cat_actions">Acciones</button>
+        <button type="button" class="icon-cat-btn" data-cat="nav" data-i18n="res.cat_nav">Navegación</button>
+        <button type="button" class="icon-cat-btn" data-cat="erp" data-i18n="res.cat_erp">ERP y Negocios</button>
+        <button type="button" class="icon-cat-btn" data-cat="charts" data-i18n="res.cat_charts">Gráficos y Datos</button>
+        <button type="button" class="icon-cat-btn" data-cat="files" data-i18n="res.cat_files">Archivos y PDF</button>
+        <button type="button" class="icon-cat-btn" data-cat="comm" data-i18n="res.cat_comm">Usuarios y Chat</button>
+        <button type="button" class="icon-cat-btn" data-cat="all" data-i18n="res.cat_all">Todos (4,304)</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span id="iconCountMeta" class="res-count-meta"></span>
+      </div>
+
+      <div id="iconGrid" class="icon-grid"></div>
+
+      <div class="icon-more-wrap">
+        <button type="button" id="loadMoreIcons" class="btn btn-tonal" style="display:none;" data-i18n="res.load_more">Cargar más íconos</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    QuantumGUI · Paletas e Íconos · Apache-2.0 · <a href="index.html">Inicio</a> · <a href="docs.html">API Material 3</a> · <a href="fluent-docs.html">API Fluent 2</a> · <a href="fluent-go-docs.html">API Fluent 2 (Go)</a>
+  </footer>
+
+  <script>
+  (function () {
+    let DATA = null;
+    let currentLib = "m3";
+    let currentPMode = "light";
+    let currentSeedIdx = 0;
+    let currentCat = "popular";
+    let currentFmt = "name";
+    let currentLimit = 120;
+    let fillOn = false;
+    let colorCat = "unique";
+    let colorFmt = "py";
+    let colorLimit = 120;
+    let COLOR_DATA = null;
+
+    /* ---- Top-level 3-tab organizer ---- */
+    function switchPanel(name) {
+      document.querySelectorAll(".res-main-tab").forEach(b => b.classList.toggle("active", b.dataset.panel === name));
+      document.querySelectorAll(".res-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+      if (name === "color-icons" && !COLOR_DATA) {
+        loadColorIcons();
+      }
+    }
+    document.querySelectorAll(".res-main-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchPanel(btn.dataset.panel);
+        history.replaceState(null, "", "#" + btn.dataset.panel);
+      });
+    });
+
+    /* ---- 890 Official Microsoft Fluent UI System Color Icons ---- */
+    const COLOR_KWS = {
+      nav: ["home","app","menu","arrow","search","settings","gear","compass","globe","window","board","grid","layer","list","options","pin","star","bookmark","heart","trophy","sparkle","lightbulb","wrench","code"],
+      erp: ["chart","data","database","money","coin","currency","receipt","building","briefcase","calendar","clock","timer","clipboard","checkmark","approval","shield","lock","key","cart","shopping","store","tag","target","gauge","poll","table"],
+      files: ["folder","document","book","notebook","news","note","cloud","image","photo","video","camera","archive","box","library","link","slide","text","edit","pen","design","paint"],
+      comm: ["person","people","contact","mail","chat","comment","call","phone","alert","bell","megaphone","send","share","guest","headset","mic","smile","emoji","hand","bot","agent"]
+    };
+
+    function formatColorCopy(id) {
+      if (colorFmt === "go") return `ui.ColorIcon("${id}", 24)`;
+      if (colorFmt === "name") return id;
+      return `ui.color_icon("${id}", size=24)`;
+    }
+
+    function loadColorIcons() {
+      if (loadColorIcons._loading) return;
+      loadColorIcons._loading = true;
+      fetch("fluent-color-icons.json?v=1")
+        .then(r => r.json())
+        .then(d => {
+          COLOR_DATA = d;
+          renderColorIcons();
+        });
+    }
+
+    function getFilteredColorIcons() {
+      if (!COLOR_DATA) return [];
+      const q = (document.getElementById("colorIconSearch").value || "").trim().toLowerCase();
+      if (colorCat === "all") {
+        const allKeys = Object.keys(COLOR_DATA.icons).sort();
+        const list = q ? allKeys.filter(k => k.includes(q)) : allKeys;
+        return list.map(k => [k, k]);
+      }
+      let list = COLOR_DATA.canonical; // [base, bestVariantKey]
+      if (colorCat !== "unique") {
+        const kws = COLOR_KWS[colorCat] || [];
+        list = list.filter(([base]) => kws.some(kw => base.includes(kw)));
+      }
+      if (q) {
+        list = list.filter(([base, key]) => base.includes(q) || key.includes(q));
+      }
+      return list;
+    }
+
+    function renderColorIcons() {
+      if (!COLOR_DATA) return;
+      const filtered = getFilteredColorIcons();
+      const slice = filtered.slice(0, colorLimit);
+      const grid = document.getElementById("colorIconGrid");
+      grid.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      slice.forEach(([displayName, key]) => {
+        const [w, h, body] = COLOR_DATA.icons[key];
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "icon-card";
+        card.title = formatColorCopy(displayName);
+        card.innerHTML = `<svg class="color-icon-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg><span class="icon-name">${displayName}</span>${displayName !== key ? `<span class="icon-alias">${key}</span>` : ""}`;
+        card.addEventListener("click", () => copyText(formatColorCopy(displayName)));
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+      document.getElementById("colorIconMeta").textContent = `Mostrando ${slice.length} de ${filtered.length} íconos Fluent Color (${COLOR_DATA.total} variantes oficiales MIT)`;
+      document.getElementById("loadMoreColorIcons").style.display = filtered.length > colorLimit ? "inline-flex" : "none";
+    }
+
+    document.querySelectorAll("#colorIconCats [data-ccat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#colorIconCats [data-ccat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        colorCat = btn.dataset.ccat;
+        colorLimit = 120;
+        renderColorIcons();
+      });
+    });
+
+    document.querySelectorAll("[data-color-fmt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-color-fmt]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        colorFmt = btn.dataset.colorFmt;
+      });
+    });
+
+    let colorTimer = null;
+    document.getElementById("colorIconSearch").addEventListener("input", () => {
+      clearTimeout(colorTimer);
+      colorTimer = setTimeout(() => { colorLimit = 120; renderColorIcons(); }, 60);
+    });
+
+    document.getElementById("loadMoreColorIcons").addEventListener("click", () => {
+      colorLimit += 180;
+      renderColorIcons();
+    });
+
+    const initHash = (location.hash || "").replace("#", "");
+    if (["palettes", "color-icons", "icons"].includes(initHash)) {
+      switchPanel(initHash);
+    }
+
+    /* ---- Palettes & 4,304 Material Symbols ---- */
+    const POPULAR_ICONS = [
+      "home","search","settings","save","add","edit","delete","close","check","check_circle","cancel",
+      "arrow_back","arrow_forward","expand_more","chevron_right","menu","more_vert","more_horiz","refresh",
+      "download","upload","print","share","content_copy","visibility","visibility_off","lock","lock_open",
+      "person","group","account_circle","notifications","mail","chat","phone","calendar_today","schedule",
+      "dashboard","bar_chart","show_chart","pie_chart","table_view","receipt_long","payments","shopping_cart",
+      "inventory_2","store","business","folder","folder_open","description","picture_as_pdf","attach_file",
+      "star","favorite","thumb_up","bolt","rocket_launch","tune","filter_list","sort","info","warning","error",
+      "help","dark_mode","light_mode","palette","code","terminal","widgets","dashboard_customize","layers",
+      "cloud_upload","cloud_download","sync","verified","security","admin_panel_settings","key","logout","login"
+    ];
+
+    const CAT_KEYWORDS = {
+      actions: ["add","edit","delete","save","copy","paste","cut","undo","redo","refresh","sync","check","close","done","send","share","print","download","upload","search","filter","sort","zoom","open","launch","build","tune"],
+      nav: ["home","menu","arrow","chevron","expand","collapse","back","forward","tab","drawer","panel","window","fullscreen","dock","side","navigation","breadcrumb","first_page","last_page","apps"],
+      erp: ["receipt","invoice","payment","account_balance","money","attach_money","currency","point_of_sale","shopping","store","inventory","warehouse","local_shipping","business","work","badge","sell","calculate","percent","request_quote","credit_card"],
+      charts: ["chart","analytics","trending","monitoring","query_stats","insights","leaderboard","timeline","stacked","area_chart","bar_chart","pie_chart","donut","candlestick","waterfall","scatter","table","grid","dataset","database"],
+      files: ["folder","file","description","article","pdf","document","draft","note","book","archive","zip","backup","cloud","attachment","drive","text_snippet","snippet"],
+      comm: ["person","people","group","account","mail","email","chat","forum","message","call","phone","contact","notifications","campaign","support","headset","send","inbox"]
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("copyToast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copiado ✓  " + text));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Copiado ✓  " + text);
+      }
+    }
+
+    function contrastText(hex) {
+      if (!hex || !hex.startsWith("#") || hex.length < 7) return "#000000";
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return lum > 0.56 ? "#111827" : "#FFFFFF";
+    }
+
+    function renderPalettes() {
+      if (!DATA) return;
+      const isEn = document.documentElement.lang === "en";
+      const list = currentLib === "m3" ? DATA.m3_palettes : DATA.fluent_palettes;
+      const roles = currentLib === "m3" ? DATA.m3_roles : DATA.fluent_roles;
+      if (currentSeedIdx >= list.length) currentSeedIdx = 0;
+
+      const strip = document.getElementById("seedStrip");
+      strip.innerHTML = "";
+      list.forEach((p, idx) => {
+        const color = p.seed || p.accent;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "seed-chip" + (idx === currentSeedIdx ? " active" : "");
+        btn.innerHTML = `<span class="seed-dot" style="background:${color}"></span><span>${isEn ? p.name_en : p.name_es}</span><code style="font-size:0.75rem;opacity:0.75">${color}</code>`;
+        btn.addEventListener("click", () => { currentSeedIdx = idx; renderPalettes(); });
+        strip.appendChild(btn);
+      });
+
+      const active = list[currentSeedIdx];
+      const hex = active.seed || active.accent;
+      const code = currentLib === "m3"
+        ? `from quantumgui import Theme, ui\n\ntheme = Theme(seed="${hex}", mode="${currentPMode}")\nwin = ui.window("Mi App M3", theme=theme)`
+        : `from quantumgui_fluent import FluentTheme, ui\n\ntheme = FluentTheme(accent="${hex}", mode="${currentPMode}", backdrop="mica")\nwin = ui.window("Mi App Fluent 2", theme=theme)`;
+      document.getElementById("paletteCode").textContent = code;
+      document.getElementById("copyPaletteCode").onclick = () => copyText(code);
+
+      const grid = document.getElementById("swatchGrid");
+      grid.innerHTML = "";
+      const colors = active[currentPMode] || {};
+      roles.forEach(([role, desc]) => {
+        const val = colors[role];
+        if (!val) return;
+        const card = document.createElement("div");
+        card.className = "swatch-card";
+        card.title = isEn ? `Click to copy ${val}` : `Clic para copiar ${val}`;
+        card.innerHTML = `
+          <div class="swatch-color" style="background:${val};color:${contrastText(val)}">${val}</div>
+          <div class="swatch-meta">
+            <div class="swatch-role">${role}</div>
+            <div class="swatch-desc">${desc}</div>
+          </div>`;
+        card.addEventListener("click", () => copyText(val));
+        grid.appendChild(card);
+      });
+    }
+
+    function getFilteredIcons() {
+      if (!DATA) return [];
+      const q = (document.getElementById("iconSearch").value || "").trim().toLowerCase();
+      if (q) return DATA.icons.filter(name => name.includes(q));
+      if (currentCat === "popular") {
+        const set = new Set(DATA.icons);
+        return POPULAR_ICONS.filter(n => set.has(n));
+      }
+      if (currentCat === "all") return DATA.icons;
+      const kws = CAT_KEYWORDS[currentCat] || [];
+      return DATA.icons.filter(name => kws.some(kw => name.includes(kw)));
+    }
+
+    function formatIconCopy(name) {
+      if (currentFmt === "arg") return `icon="${name}"`;
+      if (currentFmt === "widget") return `ui.icon("${name}")`;
+      return name;
+    }
+
+    function renderIcons() {
+      if (!DATA) return;
+      const isEn = document.documentElement.lang === "en";
+      const filtered = getFilteredIcons();
+      const slice = filtered.slice(0, currentLimit);
+      const grid = document.getElementById("iconGrid");
+      grid.style.setProperty("--icon-fill", fillOn ? "1" : "0");
+      grid.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      slice.forEach(name => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "icon-card";
+        card.title = formatIconCopy(name);
+        card.innerHTML = `<span class="icon-glyph" aria-hidden="true">${name}</span><span class="icon-name">${name}</span>`;
+        card.addEventListener("click", () => copyText(formatIconCopy(name)));
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+
+      const meta = document.getElementById("iconCountMeta");
+      meta.textContent = isEn
+        ? `Showing ${slice.length.toLocaleString()} of ${filtered.length.toLocaleString()} icons`
+        : `Mostrando ${slice.length.toLocaleString()} de ${filtered.length.toLocaleString()} íconos`;
+
+      const moreBtn = document.getElementById("loadMoreIcons");
+      moreBtn.style.display = filtered.length > currentLimit ? "inline-flex" : "none";
+    }
+
+    document.querySelectorAll("[data-lib]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-lib]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLib = btn.dataset.lib;
+        currentSeedIdx = 0;
+        renderPalettes();
+      });
+    });
+
+    document.querySelectorAll("[data-pmode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pmode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentPMode = btn.dataset.pmode;
+        renderPalettes();
+      });
+    });
+
+    document.querySelectorAll("#iconCats [data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#iconCats [data-cat]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        currentLimit = 120;
+        renderIcons();
+      });
+    });
+
+    document.querySelectorAll("[data-copy-fmt]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-copy-fmt]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFmt = btn.dataset.copyFmt;
+      });
+    });
+
+    document.getElementById("toggleFillBtn").addEventListener("click", function () {
+      fillOn = !fillOn;
+      this.classList.toggle("active", fillOn);
+      renderIcons();
+    });
+
+    let searchTimer = null;
+    document.getElementById("iconSearch").addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { currentLimit = 120; renderIcons(); }, 80);
+    });
+
+    document.getElementById("loadMoreIcons").addEventListener("click", () => {
+      currentLimit += 180;
+      renderIcons();
+    });
+
+    fetch("resources-data.json?v=1")
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        renderPalettes();
+        renderIcons();
+      });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="hub" data-title-key="hub.title">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="-7hLbWEKuKRCQP866OspMjpWBQRcIvX05HWMmdlr5bk" />
+  <meta name="google-site-verification" content="968Xw9a7jzFB9jtKG7MtqIJo7MfvllQdoAVxWErLmFM" />
+  <title>QuantumGUI — Ecosistema GUI GPU en Python: Material Design 3 &amp; Fluent 2</title>
+  <meta name="description" content="QuantumGUI es el ecosistema GUI nativo en Python acelerado por Skia GPU + GLFW (Apache-2.0, 100% gratis) con dos librerías oficiales: Material Design 3 Expressive (quantumgui) y Microsoft Fluent 2 / WinUI 3 (quantumgui-fluent)." />
+  <link rel="canonical" href="https://quantumgui.dev/" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <meta property="og:title" content="QuantumGUI — Material Design 3 & Fluent 2 Nativo en GPU para Python" />
+  <meta property="og:description" content="Un motor Skia GPU en Python, dos sistemas de diseño nativos: Material Design 3 Expressive y Microsoft Fluent 2 / Windows 11 Mica. Licencia Apache-2.0 (100% gratis)." />
+  <meta property="og:image" content="https://quantumgui.dev/assets/logo.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quantumgui.dev/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuantumGUI",
+    "image": "https://quantumgui.dev/assets/logo.svg",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "1.3.0",
+    "url": "https://quantumgui.dev/",
+    "downloadUrl": "https://pypi.org/project/quantumgui/",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Native GPU-accelerated Python GUI ecosystem (Skia + GLFW, Apache-2.0) offering 100% Material Design 3 Expressive (quantumgui) and Microsoft Fluent 2 / WinUI 3 (quantumgui-fluent)."
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script src="app.js?v=9" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link active" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot m3"></span> Material 3 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+            <span data-i18n="nav.m3_docs_sub">122 controles · 100% M3 Expressive</span>
+          </a>
+          <a href="tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot fl"></span> Fluent 2 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub">116 controles · 100% WinUI 3 + Enterprise</span>
+          </a>
+          <a href="fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub">40 capítulos paso a paso Win11</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot go"></span> Fluent 2 (Go) ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent-go.html" class="nav-drop-item">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Próximamente · Pure Go · Cero CGO</span>
+          </a>
+          <a href="fluent-go-docs.html" class="nav-drop-item">
+            <strong>Documentación API (Go)</strong>
+            <span>90+ controles + Enterprise Pure Go</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot sdk"></span> Quantum-SDK ▾</button>
+        <div class="nav-drop-menu">
+          <a href="sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub">22 módulos + funciones de 1 línea</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+      <a href="#donate" class="nav-link" data-i18n="nav.donate">Donar</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hub-hero">
+      <span class="hub-eyebrow" data-i18n="hub.eyebrow">Ecosistema QuantumGUI · Skia GPU + GLFW · Apache-2.0 (100% Gratis)</span>
+      <h1 data-i18n-html="hub.h1">Un motor GPU en Python.<br /><span class="grad-text">Dos sistemas de diseño nativos.</span></h1>
+      <p data-i18n="hub.lead">
+        Construye aplicaciones de escritorio ultrarrápidas en Python puro sin Qt, sin Tkinter y sin Electron.
+        Elige <strong>Material Design 3 Expressive</strong> o <strong>Microsoft Fluent 2 / Windows 11</strong> sobre el mismo motor empresarial.
+      </p>
+      <div class="hub-metrics">
+        <span><strong>60–120 FPS</strong> Skia GPU</span>
+        <span><strong>0%</strong> Qt / Tkinter / Electron</span>
+        <span><strong>Apache-2.0</strong> Gratis comercialmente</span>
+        <span><strong>Windows · macOS · Linux</strong></span>
+      </div>
+    </section>
+
+    <section class="products-grid">
+      <!-- Product 1: Material Design 3 -->
+      <article class="product-card m3">
+        <div class="product-card-top">
+          <span class="product-tag m3"><span class="prod-dot m3"></span> Material Design 3 · v1.3.0</span>
+          <h2>QuantumGUI Material 3</h2>
+          <p data-i18n="hub.m3_desc">
+            El catálogo <strong>100% oficial de Material Design 3 + M3 Expressive</strong>: color dinámico HCT, 4,304 íconos variables,
+            botones Expressive, <code>DockManager</code> estilo IDE, 18 gráficos GPU y <code>DataGrid</code> de 100,000 filas.
+          </p>
+          <div class="product-install">
+            <span>pip install quantumgui</span>
+            <button class="copy-btn" data-copy="pip install quantumgui" data-i18n="idx.copy">Copiar</button>
+          </div>
+          <div class="product-links">
+            <a href="docs.html" class="btn btn-filled" style="background:#6d28d9;color:#fff;" data-i18n="hub.m3_api">Documentación API (122)</a>
+            <a href="tutorials.html" class="btn btn-outlined" style="border-color:#6d28d9;color:#6d28d9;" data-i18n="hub.m3_tut">Tutoriales (40)</a>
+          </div>
+        </div>
+        <div class="product-shot">
+          <img class="preview-img-light" src="assets/previews/light/m3_showcase.png" alt="QuantumGUI Material Design 3 Light Mode" loading="lazy" />
+          <img class="preview-img-dark" src="assets/previews/dark/m3_showcase.png" alt="QuantumGUI Material Design 3 Dark Mode" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Product 2: Fluent 2 -->
+      <article class="product-card fluent">
+        <div class="product-card-top">
+          <span class="product-tag fluent"><span class="prod-dot fl"></span> Microsoft Fluent 2 · v0.1.0</span>
+          <h2>QuantumGUI Fluent 2</h2>
+          <p data-i18n="hub.fl_desc">
+            Diseñado <strong>100% sobre Microsoft Fluent 2 / WinUI 3</strong>: densidad de escritorio <code>32px</code>,
+            <strong>Mica y Acrylic nativos de Windows 11</strong>, borde iluminado de <code>1px</code>, <code>NavigationView</code>,
+            <code>CommandBar</code>, <code>TabView</code> y <code>ContentDialog</code>.
+          </p>
+          <div class="product-install">
+            <span>pip install quantumgui-fluent</span>
+            <button class="copy-btn" data-copy="pip install quantumgui-fluent" data-i18n="idx.copy">Copiar</button>
+          </div>
+          <div class="product-links">
+            <a href="fluent.html" class="btn btn-filled" style="background:#0078d4;color:#fff;" data-i18n="hub.fl_view">Explorar Fluent 2</a>
+            <a href="fluent-docs.html" class="btn btn-outlined" style="border-color:#0078d4;color:#0078d4;" data-i18n="hub.fl_api">Documentación API</a>
+            <a href="fluent-tutorials.html" class="btn btn-outlined" style="border-color:#0078d4;color:#0078d4;" data-i18n="hub.fl_tut">Tutoriales (40)</a>
+          </div>
+        </div>
+        <div class="product-shot">
+          <img class="preview-img-light" src="assets/previews/light/fluent2_showcase.png" alt="QuantumGUI Fluent 2 Light Mode" loading="lazy" />
+          <img class="preview-img-dark" src="assets/previews/dark/fluent2_showcase.png" alt="QuantumGUI Fluent 2 Dark Mode" loading="lazy" />
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="hub.cmp_h">¿Cuál elegir para tu aplicación?</h2>
+      <p class="section-sub" data-i18n="hub.cmp_sub">Ambos productos comparten el mismo motor Skia GPU, sintaxis Python declarativa y suite Enterprise.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th data-i18n="hub.cmp_col1">Criterio</th>
+            <th>QuantumGUI Material 3</th>
+            <th>QuantumGUI Fluent 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="hub.cmp_r1">Filosofía visual</td>
+            <td data-i18n="hub.cmp_r1_m3">Expresivo, color dinámico HCT, píldoras y morphing</td>
+            <td data-i18n="hub.cmp_r1_fl">Productividad de escritorio Windows 11, Mica, Acrylic y bordes de 1px</td>
+          </tr>
+          <tr>
+            <td data-i18n="hub.cmp_r2">Densidad de controles</td>
+            <td data-i18n="hub.cmp_r2_m3">Aireada (40dp estándar + escala xs–xl)</td>
+            <td data-i18n="hub.cmp_r2_fl">Alta densidad Desktop (32px estándar WinUI 3)</td>
+          </tr>
+          <tr>
+            <td data-i18n="hub.cmp_r3">Ideal para</td>
+            <td data-i18n="hub.cmp_r3_m3">Apps multiplataforma modernas, dashboards BI, SaaS desktop</td>
+            <td data-i18n="hub.cmp_r3_fl">ERPs, software contable/médico/industrial y utilidades Windows 11</td>
+          </tr>
+          <tr>
+            <td data-i18n="hub.cmp_r4">Motor Enterprise compartido</td>
+            <td colspan="2" data-i18n="hub.cmp_r4_both">DataGrid 100k filas · Docking IDE · SQL/CSV · PDF Vectorial · Excel XLSX · 18 Gráficos GPU · RBAC · i18n · Apache-2.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="hub.eng_h">Motor Empresarial Compartido</h2>
+      <p class="section-sub" data-i18n="hub.eng_sub">Todas las herramientas de producción disponibles en ambos paquetes sin dependencias pesadas.</p>
+      <div class="grid-4">
+        <div class="m3-card">
+          <h3>Skia GPU + GLFW</h3>
+          <p data-i18n="hub.f1">Renderizado nativo acelerado por hardware a 60–120 FPS, DPI scaling automático y sin navegador embebido.</p>
+        </div>
+        <div class="m3-card">
+          <h3>DataGrid 100k + SQL</h3>
+          <p data-i18n="hub.f2">Virtualización O(1), edición inline, filtros combinados, totales y conexión directa a SQLite, CSV y DataFrames.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Docking IDE + 18 Gráficos</h3>
+          <p data-i18n="hub.f3">Paneles desacoplables con pestañas y ventanas nativas pop-out + 18 gráficos BI vectoriales en GPU.</p>
+        </div>
+        <div class="m3-card">
+          <h3>PDF Vectorial + Excel + RBAC</h3>
+          <p data-i18n="hub.f4">Exportación nativa a PDF multipágina y XLSX sin librerías externas, más roles, permisos, auditoría e i18n.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="section">
+      <h2 class="section-title" data-i18n="idx.don_h">100% Open Source (Apache-2.0) · Apoya el Ecosistema</h2>
+      <p class="section-sub" data-i18n="idx.don_sub">
+        Tanto QuantumGUI Material 3 como QuantumGUI Fluent 2 son completamente gratis para uso personal y comercial.
+        Si aceleran tus proyectos, puedes apoyar el desarrollo con una donación voluntaria.
+      </p>
+      <div class="hero-actions">
+        <a href="https://www.paypal.com/donate/?hosted_button_id=QUANTUMGUI" target="_blank" rel="noopener noreferrer" class="btn btn-filled" data-i18n="idx.don_paypal">Donar con PayPal</a>
+        <a href="https://github.com/sponsors/pablometal1" target="_blank" rel="noopener noreferrer" class="btn btn-outlined" data-i18n="idx.don_gh">GitHub Sponsors</a>
+        <a href="https://www.facebook.com/Quantum.CORP.1788" target="_blank" rel="noopener noreferrer" class="btn btn-outlined" data-i18n="idx.don_contact">Contacto</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    QuantumGUI Ecosystem · Material Design 3 + Microsoft Fluent 2 · Apache-2.0 (100% Gratis) ·
+    <a href="docs.html">API Material 3</a> ·
+    <a href="fluent-docs.html">API Fluent 2</a> ·
+    <a href="roadmap.html">Roadmap</a> ·
+    <a href="https://pypi.org/project/quantumgui/" target="_blank" rel="noopener noreferrer">PyPI</a>
+  </footer>
+</body>
+</html>

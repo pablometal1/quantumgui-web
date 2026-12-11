@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="fluent2" data-title-key="fl.title">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumGUI Fluent 2 — Microsoft Fluent 2 / WinUI 3 Nativo en GPU para Python</title>
+  <meta name="description" content="QuantumGUI Fluent (quantumgui-fluent): librería GUI nativa en Python acelerada por GPU (Skia + GLFW) basada 100% en Microsoft Fluent 2 / WinUI 3 con Mica Windows 11, densidad 32px y licencia Apache-2.0." />
+  <link rel="canonical" href="https://quantumgui.dev/fluent.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="styles.css?v=16" />
+  <script src="app.js?v=9" defer></script>
+  <script src="i18n.js?v=14" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot m3"></span> Material 3 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+            <span data-i18n="nav.m3_docs_sub">122 controles · 100% M3 Expressive</span>
+          </a>
+          <a href="tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn active"><span class="prod-dot fl"></span> Fluent 2 ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub">116 controles · 100% WinUI 3 + Enterprise</span>
+          </a>
+          <a href="fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub">40 capítulos paso a paso Win11</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot go"></span> Fluent 2 (Go) ▾</button>
+        <div class="nav-drop-menu">
+          <a href="fluent-go.html" class="nav-drop-item">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Próximamente · Pure Go · Cero CGO</span>
+          </a>
+          <a href="fluent-go-docs.html" class="nav-drop-item">
+            <strong>Documentación API (Go)</strong>
+            <span>90+ controles + Enterprise Pure Go</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn"><span class="prod-dot sdk"></span> Quantum-SDK ▾</button>
+        <div class="nav-drop-menu">
+          <a href="sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub">22 módulos + funciones de 1 línea</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="product-tag fluent"><span class="prod-dot fl"></span> <span data-i18n="fl.pill">quantumgui-fluent · v0.1.0 · Microsoft Fluent 2 / WinUI 3 · Apache-2.0</span></span>
+        <h1 data-i18n-html="fl.h1">Apps <span>Fluent 2 / Windows 11</span> nativas en GPU con Python</h1>
+        <p data-i18n="fl.lead">
+          El paquete hermano oficial de QuantumGUI diseñado 100% sobre Microsoft Fluent 2: densidad de escritorio 32px,
+          Mica y Acrylic nativos de Windows 11, borde iluminado de 1px y tipografía Segoe UI Variable — compartiendo el mismo
+          motor Skia GPU, DataGrid 100k, Docking, SQL y PDF vectorial.
+        </p>
+
+        <div class="hero-actions">
+          <a href="fluent-docs.html" class="btn btn-filled" data-i18n="fl.cta_api">Documentación API Fluent 2</a>
+          <a href="fluent-tutorials.html" class="btn btn-outlined" data-i18n="fl.cta_tut">Ver 40 Tutoriales Fluent 2</a>
+        </div>
+
+        <div class="install-box">
+          <span>pip install quantumgui-fluent</span>
+          <button class="copy-btn" data-copy="pip install quantumgui-fluent" data-i18n="idx.copy">Copiar</button>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span>app_fluent.py</span>
+          <span>Fluent 2 · Win11 Mica</span>
+        </div>
+        <pre><code>from quantumgui_fluent import FluentTheme, ui
+from quantumgui_fluent.widgets import NavItem
+
+win = ui.window(
+    "Quantum ERP — Fluent 2",
+    theme=FluentTheme(accent="#0078D4", backdrop="mica"),
+)
+
+with win:
+    with ui.navigation_view([
+        NavItem("Panel General", "home"),
+        NavItem("Clientes", "group", badge="12"),
+        NavItem("Facturación", "receipt_long"),
+    ], title="Quantum ERP"):
+        ui.command_bar([("Nuevo", "add"), ("Guardar", "save"), "|", ("Exportar PDF", "picture_as_pdf")])
+        ui.info_bar("Fluent 2 activo", "Densidad 32px + Mica Win11.", severity="success")
+        with ui.card():
+            ui.text_box(label="Razón Social", value="Quantum CORP S.A.")
+            ui.button("Publicar", variant="accent", icon="send")
+
+ui.run(win)</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-i18n="fl.preview_h">Render real Skia GPU · Fluent 2 (Light &amp; Dark)</h2>
+      <p class="section-sub" data-i18n="fl.preview_sub">Alterna el botón ☾ / ☀ arriba a la derecha para ver la captura real de quantumgui-fluent en modo claro y oscuro.</p>
+      <div class="preview-card">
+        <div class="preview-header">
+          <span class="preview-dot-tag">Vista previa real · Render Skia GPU (@2x)</span>
+          <span>Light / Dark automático</span>
+        </div>
+        <div class="preview-stage">
+          <img class="preview-img-light" src="assets/previews/light/fluent2_showcase.png" alt="QuantumGUI Fluent 2 Light Mode" />
+          <img class="preview-img-dark" src="assets/previews/dark/fluent2_showcase.png" alt="QuantumGUI Fluent 2 Dark Mode" />
+        </div>
+      </div>
+    </section>
+
+    <section id="fluent-catalog" class="section">
+      <h2 class="section-title" data-i18n="fl.cat_h">Controles Oficiales Microsoft Fluent 2 incluidos</h2>
+      <p class="section-sub" data-i18n="fl.cat_sub">Diseñados desde cero con tokens Fluent 2, esquinas 4px/8px, borde iluminado de 1px y micro-interacciones de Windows 11.</p>
+
+      <div class="grid-4">
+        <div class="m3-card">
+          <h3>Navegación Win11</h3>
+          <p><code>NavigationView</code> (panel Mica colapsable + indicador pill vertical 3px), <code>CommandBar</code>, <code>TabView</code> (con cierre y <code>+</code>), <code>Pivot</code> y <code>BreadcrumbBar</code>.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Botones (32px)</h3>
+          <p><code>Button</code> (<code>standard</code>, <code>accent</code>, <code>subtle</code>, <code>outline</code>, <code>transparent</code>, <code>toggle</code>), <code>CompoundButton</code>, <code>SplitButton</code> con flyout Acrylic y <code>HyperlinkButton</code>.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Entradas y Selección</h3>
+          <p><code>TextBox</code> / <code>PasswordBox</code> (línea inferior de acento 2px), <code>NumberBox</code>, <code>ComboBox</code>, <code>AutoSuggestBox</code>, <code>CalendarDatePicker</code>, <code>CheckBox</code>, <code>RadioGroup</code>, <code>ToggleSwitch</code>, <code>Slider</code> y <code>RatingControl</code>.</p>
+        </div>
+        <div class="m3-card">
+          <h3>Feedback y Enterprise</h3>
+          <p><code>InfoBar</code>, <code>ContentDialog</code>, <code>TeachingTip</code>, <code>Expander</code>, <code>Persona</code>, <code>ProgressBar</code>, <code>ProgressRing</code> + <strong>toda la suite Enterprise de QuantumGUI</strong> (<code>DataGrid 100k</code>, <code>DockManager</code>, SQL, PDF, Excel y RBAC).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    QuantumGUI Fluent 2 · Apache-2.0 (100% Gratis) · <a href="fluent-docs.html">API Fluent 2</a> · <a href="fluent-tutorials.html">Tutoriales Fluent 2</a> · <a href="index.html">Inicio</a>
+  </footer>
+</body>
+</html>
