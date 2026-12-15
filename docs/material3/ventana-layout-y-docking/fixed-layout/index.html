@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="material3" data-site-root="../../../../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ui.fixed (Posicionamiento Absoluto y Anclajes) — QuantumGUI Material 3 | QuantumGUI</title>
+  <meta name="description" content="ui.fixed (Posicionamiento Absoluto y Anclajes) (Ventana, Layout y Docking) en QuantumGUI Material 3: Contenedor de posicionamiento absoluto por coordenadas…" />
+  <link rel="canonical" href="https://quantumgui.dev/docs/material3/ventana-layout-y-docking/fixed-layout/" />
+  <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ui.fixed (Posicionamiento Absoluto y Anclajes) — QuantumGUI Material 3 | QuantumGUI" />
+  <meta property="og:description" content="ui.fixed (Posicionamiento Absoluto y Anclajes) (Ventana, Layout y Docking) en QuantumGUI Material 3: Contenedor de posicionamiento absoluto por coordenadas…" />
+  <meta property="og:url" content="https://quantumgui.dev/docs/material3/ventana-layout-y-docking/fixed-layout/" />
+  <meta property="og:image" content="https://quantumgui.dev/assets/logo.svg" />
+  <link rel="stylesheet" href="../../../../styles.css?v=19" />
+  <script src="../../../../app.js?v=11" defer></script>
+  <script src="../../../../i18n.js?v=15" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../../../index.html" class="brand">
+      <img class="brand-logo" src="../../../../assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../../../../index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn nav-drop-primary active">
+          <span class="prod-dot m3"></span>
+          <span>Material 3</span>
+          <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
+          <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-drop-menu">
+          <a href="../../../../docs.html" class="nav-drop-item">
+            <div class="nav-item-head">
+              <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+              <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
+            </div>
+            <span data-i18n="nav.m3_docs_sub" data-stat-tpl="{m3.components} controles · {m3.categories} categorías · 100% M3 Expressive">125 controles · 13 categorías · 100% M3 Expressive</span>
+          </a>
+          <a href="../../../../tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub" data-stat-tpl="{m3.tutorials} capítulos paso a paso">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn">
+          <span class="prod-dot fl"></span>
+          <span data-i18n="nav.labs">Ecosistema / Labs</span>
+          <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-drop-menu nav-drop-labs">
+          <div class="nav-group-label">
+            <span><span class="prod-dot fl"></span> Fluent 2 (Python)</span>
+            <span class="maturity-badge maturity-preview" data-stat="fl.badge">Preview · v0.1.5</span>
+          </div>
+          <a href="../../../../fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="../../../../fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub" data-stat-tpl="{fl.components} controles · WinUI 3 + Enterprise">120 controles · WinUI 3 + Enterprise</span>
+          </a>
+          <a href="../../../../fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub" data-stat-tpl="{fl.tutorials} capítulos paso a paso Win11">40 capítulos paso a paso Win11</span>
+          </a>
+
+          <div class="nav-group-divider"></div>
+          <div class="nav-group-label">
+            <span><span class="prod-dot sdk"></span> Quantum-SDK</span>
+            <span class="maturity-badge maturity-beta" data-stat="sdk.badge">Beta · v0.1.0</span>
+          </div>
+          <a href="../../../../sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="../../../../sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub" data-stat-tpl="{sdk.modules} módulos · {sdk.functions} funciones de 1 línea">22 módulos · 171 funciones de 1 línea</span>
+          </a>
+
+          <div class="nav-group-divider"></div>
+          <div class="nav-group-label">
+            <span><span class="prod-dot go"></span> Fluent 2 (Go)</span>
+            <span class="maturity-badge maturity-roadmap">Próximamente · Roadmap</span>
+          </div>
+          <a href="../../../../fluent-go.html" class="nav-drop-item nav-drop-roadmap">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Pure Go · Cero CGO · En diseño</span>
+          </a>
+          <a href="../../../../fluent-go-docs.html" class="nav-drop-item nav-drop-roadmap">
+            <strong>Especificación API (Go)</strong>
+            <span>Vista previa de arquitectura · No publicado aún</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="../../../../resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="../../../../roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+      <a href="../../../../index.html#donate" class="nav-link" data-i18n="nav.donate">Donar</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="globalSearchBtn" type="button" class="search-trigger-btn" aria-label="Buscar en la documentación (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-trigger-label">Buscar</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" data-pagefind-ignore="all">
+      <div class="sidebar-actions" style="margin-bottom:10px;">
+        <button type="button" class="sidebar-action-btn" data-open-search>⌕ Buscar (Ctrl+K)</button>
+      </div>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Fundamentos y Tema M3 <span class="sidebar-count">8</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/modifiers/" class="sidebar-link">Modificadores encadenables (Widget)</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/theme/" class="sidebar-link">Theme &amp; 100% Material Design 3 Styles (HCT + Expressive)</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/state/" class="sidebar-link">ui.state</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/icons-material-symbols/" class="sidebar-link">ui.icon — Material Symbols (4,304 íconos + 4 ejes variables)</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/motion-system/" class="sidebar-link">Motion System: Springs, Easing (cubic-bezier) &amp; 16 Durations</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/transitions/" class="sidebar-link">ui.window(..., transition=...) &amp; ui.animated_switcher — Transiciones Oficiales M3 GPU</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/widget-modifiers/" class="sidebar-link">Widget — Modificadores y Propiedades Comunes</a>
+          <a href="../../../../docs/material3/fundamentos-y-tema-m3/fonts-and-icons/" class="sidebar-link">ui.load_font / ui.register_font / ui.has_icon / ui.list_icons / ui.search_icons</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open>
+        <summary class="sidebar-group-title">Ventana, Layout y Docking <span class="sidebar-count">10</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/ventana-layout-y-docking/window/" class="sidebar-link">ui.window / ui.run</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/column/" class="sidebar-link">ui.column</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/row/" class="sidebar-link">ui.row</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/card/" class="sidebar-link">ui.card</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/grid/" class="sidebar-link">ui.grid</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/split-view/" class="sidebar-link">ui.split_view</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/scroll-view/" class="sidebar-link">ui.scroll_view</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/divider/" class="sidebar-link">ui.divider</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/dock-manager/" class="sidebar-link">ui.dock_manager / ui.dock_panel</a>
+          <a href="../../../../docs/material3/ventana-layout-y-docking/fixed-layout/" class="sidebar-link active">ui.fixed (Posicionamiento Absoluto y Anclajes)</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Botones y Acciones M3 <span class="sidebar-count">8</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/botones-y-acciones-m3/button/" class="sidebar-link">ui.button</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/icon-button/" class="sidebar-link">ui.icon_button</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/fab/" class="sidebar-link">ui.fab</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/segmented-button/" class="sidebar-link">ui.segmented_button</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/split-button/" class="sidebar-link">ui.split_button</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/button-group/" class="sidebar-link">ui.button_group</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/fab-menu/" class="sidebar-link">ui.fab_menu</a>
+          <a href="../../../../docs/material3/botones-y-acciones-m3/toolbar/" class="sidebar-link">ui.toolbar</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Navegación <span class="sidebar-count">8</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/navegacion/top-app-bar/" class="sidebar-link">ui.top_app_bar</a>
+          <a href="../../../../docs/material3/navegacion/navigation-rail/" class="sidebar-link">ui.navigation_rail</a>
+          <a href="../../../../docs/material3/navegacion/navigation-bar/" class="sidebar-link">ui.navigation_bar</a>
+          <a href="../../../../docs/material3/navegacion/navigation-drawer/" class="sidebar-link">ui.navigation_drawer</a>
+          <a href="../../../../docs/material3/navegacion/tabs/" class="sidebar-link">ui.tabs</a>
+          <a href="../../../../docs/material3/navegacion/enterprise-router/" class="sidebar-link">ui.router</a>
+          <a href="../../../../docs/material3/navegacion/breadcrumbs/" class="sidebar-link">ui.breadcrumbs</a>
+          <a href="../../../../docs/material3/navegacion/stepper/" class="sidebar-link">ui.stepper</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Campos de Texto y Formularios <span class="sidebar-count">11</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/text-field/" class="sidebar-link">ui.text_field</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/text-area/" class="sidebar-link">ui.text_area</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/number-input/" class="sidebar-link">ui.number_input</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/search-bar/" class="sidebar-link">ui.search_bar</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/autocomplete/" class="sidebar-link">ui.autocomplete</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/tag-input/" class="sidebar-link">ui.tag_input</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/otp-input/" class="sidebar-link">ui.otp_input</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/masked-input/" class="sidebar-link">ui.masked_input</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/enterprise-form/" class="sidebar-link">ui.form / ui.validators</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/currency-input/" class="sidebar-link">ui.currency_input (Campo Monetario Regional)</a>
+          <a href="../../../../docs/material3/campos-de-texto-y-formularios/wizard/" class="sidebar-link">ui.wizard (Asistente Multipaso con Validación)</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Selección y Pickers <span class="sidebar-count">13</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/seleccion-y-pickers/select/" class="sidebar-link">ui.select</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/date-picker/" class="sidebar-link">ui.date_picker</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/time-picker/" class="sidebar-link">ui.time_picker</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/color-picker/" class="sidebar-link">ui.color_picker</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/file-picker/" class="sidebar-link">ui.file_picker</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/switch/" class="sidebar-link">ui.switch</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/checkbox/" class="sidebar-link">ui.checkbox</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/radio-group/" class="sidebar-link">ui.radio_group</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/slider/" class="sidebar-link">ui.slider</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/range-slider/" class="sidebar-link">ui.range_slider</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/chip/" class="sidebar-link">ui.chip</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/rating/" class="sidebar-link">ui.rating</a>
+          <a href="../../../../docs/material3/seleccion-y-pickers/date-range-picker/" class="sidebar-link">ui.date_range_picker</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Media, Dibujo y Código <span class="sidebar-count">8</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/drop-zone/" class="sidebar-link">ui.drop_zone</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/signature-pad/" class="sidebar-link">ui.signature_pad</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/text/" class="sidebar-link">ui.text (30 roles Baseline + Emphasized)</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/image/" class="sidebar-link">ui.image</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/carousel/" class="sidebar-link">ui.carousel / ui.CarouselItem</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/code-block/" class="sidebar-link">ui.code_block</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/markdown-view/" class="sidebar-link">ui.markdown_view</a>
+          <a href="../../../../docs/material3/media-dibujo-y-codigo/vector-canvas/" class="sidebar-link">ui.vector_canvas</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Overlays, Diálogos y Menús <span class="sidebar-count">7</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/dialog/" class="sidebar-link">ui.dialog</a>
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/bottom-sheet/" class="sidebar-link">ui.bottom_sheet</a>
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/menu/" class="sidebar-link">ui.menu / ui.MenuItem</a>
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/snackbar/" class="sidebar-link">ui.snackbar</a>
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/detail-drawer/" class="sidebar-link">ui.detail_drawer (Panel Lateral de Edición)</a>
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/notification-center/" class="sidebar-link">ui.notification_center (Centro de Notificaciones)</a>
+          <a href="../../../../docs/material3/overlays-dialogos-y-menus/rich-tooltip/" class="sidebar-link">ui.rich_tooltip</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Display y Feedback <span class="sidebar-count">8</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/display-y-feedback/skeleton/" class="sidebar-link">ui.skeleton</a>
+          <a href="../../../../docs/material3/display-y-feedback/badge/" class="sidebar-link">ui.badge</a>
+          <a href="../../../../docs/material3/display-y-feedback/progress/" class="sidebar-link">ui.progress</a>
+          <a href="../../../../docs/material3/display-y-feedback/alert/" class="sidebar-link">ui.alert</a>
+          <a href="../../../../docs/material3/display-y-feedback/avatar/" class="sidebar-link">ui.avatar / ui.avatar_group</a>
+          <a href="../../../../docs/material3/display-y-feedback/empty-state/" class="sidebar-link">ui.empty_state</a>
+          <a href="../../../../docs/material3/display-y-feedback/status-bar/" class="sidebar-link">ui.status_bar</a>
+          <a href="../../../../docs/material3/display-y-feedback/loading-indicator/" class="sidebar-link">ui.loading_indicator</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Tablas, Listas y Datos <span class="sidebar-count">9</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/tablas-listas-y-datos/data-table/" class="sidebar-link">ui.data_table / ui.table_column</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/list-view/" class="sidebar-link">ui.list_view / ui.list_item</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/tree-view/" class="sidebar-link">ui.tree_view / ui.TreeNode</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/pagination/" class="sidebar-link">ui.pagination</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/expansion-panel/" class="sidebar-link">ui.expansion_panel</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/data-grid/" class="sidebar-link">ui.data_grid / ui.grid_column</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/data-source/" class="sidebar-link">ui.sql_source / ui.csv_source (DataSource)</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/master-detail/" class="sidebar-link">ui.master_detail (Maestro-Detalle ERP)</a>
+          <a href="../../../../docs/material3/tablas-listas-y-datos/filter-bar/" class="sidebar-link">ui.filter_bar (Filtros Combinados + Chips)</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Gráficos GPU y BI <span class="sidebar-count">18</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/kpi-card/" class="sidebar-link">ui.kpi_card</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/line-chart/" class="sidebar-link">ui.line_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/bar-chart/" class="sidebar-link">ui.bar_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/donut-chart/" class="sidebar-link">ui.donut_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/gauge-chart/" class="sidebar-link">ui.gauge_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/multi-line-chart/" class="sidebar-link">ui.multi_line_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/heatmap/" class="sidebar-link">ui.heatmap</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/radar-chart/" class="sidebar-link">ui.radar_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/scatter-chart/" class="sidebar-link">ui.scatter_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/horizontal-bar-chart/" class="sidebar-link">ui.horizontal_bar_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/funnel-chart/" class="sidebar-link">ui.funnel_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/candlestick-chart/" class="sidebar-link">ui.candlestick_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/gantt-chart/" class="sidebar-link">ui.gantt_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/treemap-chart/" class="sidebar-link">ui.treemap_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/sankey-chart/" class="sidebar-link">ui.sankey_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/waterfall-chart/" class="sidebar-link">ui.waterfall_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/box-plot-chart/" class="sidebar-link">ui.box_plot_chart</a>
+          <a href="../../../../docs/material3/graficos-gpu-y-bi/sparkline/" class="sidebar-link">ui.sparkline</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Productividad Desktop <span class="sidebar-count">5</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/productividad-desktop/timeline/" class="sidebar-link">ui.timeline / ui.TimelineItem</a>
+          <a href="../../../../docs/material3/productividad-desktop/command-palette/" class="sidebar-link">ui.command_palette / ui.CommandItem</a>
+          <a href="../../../../docs/material3/productividad-desktop/calendar-view/" class="sidebar-link">ui.calendar_view / ui.CalendarEvent</a>
+          <a href="../../../../docs/material3/productividad-desktop/kanban-board/" class="sidebar-link">ui.kanban_board / ui.KanbanCard</a>
+          <a href="../../../../docs/material3/productividad-desktop/property-grid/" class="sidebar-link">ui.property_grid / ui.PropertyItem</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">Arquitectura, Seguridad y Exportación <span class="sidebar-count">12</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/enterprise-background/" class="sidebar-link">ui.background / ui.call_later</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/enterprise-export-pdf/" class="sidebar-link">ui.export_pdf / win.export_pdf</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/enterprise-shortcuts-errors/" class="sidebar-link">win.shortcut / win.on_error</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/enterprise-rbac/" class="sidebar-link">ui.auth / .require_role / .require_permission</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/enterprise-i18n/" class="sidebar-link">ui.i18n</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/enterprise-preferences/" class="sidebar-link">ui.preferences</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/rule-engine/" class="sidebar-link">ui.rule_engine (Reglas de Negocio)</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/audit-log/" class="sidebar-link">ui.audit_log / ui.history (Auditoría y Undo/Redo)</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/pdf-report/" class="sidebar-link">ui.pdf_report (Reportes PDF Multipágina)</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/task-runner/" class="sidebar-link">ui.task_runner (Cola de Tareas con Progreso)</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/export-xlsx/" class="sidebar-link">ui.export_xlsx / grid.export_xlsx (Excel Nativo)</a>
+          <a href="../../../../docs/material3/arquitectura-seguridad-y-exportacion/cli/" class="sidebar-link">CLI quantumgui (run --watch, build, new, info)</a>
+        </div>
+      </details>
+    </aside>
+
+    <main class="docs-main" data-pagefind-body>
+      <span style="display:none" data-pagefind-meta="product">QuantumGUI Material 3</span>
+      <nav class="doc-breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore="all">
+        <a href="../../../../index.html">Inicio</a> ›
+        <a href="../../">QuantumGUI Material 3</a> ›
+        <a href="../">Ventana, Layout y Docking</a> ›
+        <span>ui.fixed (Posicionamiento Absoluto y Anclajes)</span>
+      </nav>
+
+      <article class="api-section">
+        <div class="api-section-header">
+          <h1 style="margin:0;" data-pagefind-meta="title">ui.fixed (Posicionamiento Absoluto y Anclajes)</h1>
+          <span class="api-badge">Layout · Absoluto</span>
+        </div>
+        <p>Contenedor de posicionamiento absoluto por coordenadas (x, y) estilo diseñador visual desktop, compatible con .pos(x, y), .anchor(top, left, right, bottom) y .dock(mode) en cualquier hijo.</p>
+        <div class="doc-quick-anchors" data-pagefind-ignore="all"><a href="#firma">Firma</a><a href="#instancia">Propiedades y métodos</a><a href="#ejemplo">Ejemplo Python</a></div>
+      <div id="firma" class="api-sig">ui.fixed()</div>
+
+
+
+      <div id="instancia" class="api-instance-box">
+        <div class="api-instance-head"><span>Propiedades y métodos de instancia</span><span class="api-instance-class">Fixed</span></div>
+        
+      </div>
+      <h2 id="ejemplo" style="margin-top:22px;">Ejemplo</h2>
+      <div class="code-wrap">
+        <button class="code-copy-btn" data-copy="with ui.fixed().fill_width().height(260):
+    ui.button(&quot;Guardar&quot;, variant=&quot;filled&quot;).pos(20, 20)
+    ui.text_field(&quot;Nombre&quot;).pos(20, 76).width(280).anchor(left=True, right=True)">Copiar</button>
+        <div class="code-card"><pre><code>with ui.fixed().fill_width().height(260):
+    ui.button(&quot;Guardar&quot;, variant=&quot;filled&quot;).pos(20, 20)
+    ui.text_field(&quot;Nombre&quot;).pos(20, 76).width(280).anchor(left=True, right=True)</code></pre></div>
+      </div>
+      </article>
+
+      <nav class="doc-pager" aria-label="Navegación entre componentes" data-pagefind-ignore="all">
+        <a class="doc-pager-link prev" href="../../../../docs/material3/ventana-layout-y-docking/dock-manager/"><span class="doc-pager-dir">← Anterior</span><strong>ui.dock_manager / ui.dock_panel</strong></a>
+        <a class="doc-pager-link next" href="../../../../docs/material3/botones-y-acciones-m3/button/"><span class="doc-pager-dir">Siguiente →</span><strong>ui.button</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="footer" data-pagefind-ignore="all">
+    QuantumGUI · Documentación API · <a href="../../../../docs.html">Material 3</a> · <a href="../../../../fluent-docs.html">Fluent 2</a> · <a href="../../../../sdk-docs.html">Quantum-SDK</a> · <a href="../../../../llms.txt">llms.txt</a>
+  </footer>
+</body>
+</html>

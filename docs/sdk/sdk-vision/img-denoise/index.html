@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light" data-product="sdk" data-site-root="../../../../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>img_denoise — Quantum-SDK | QuantumGUI</title>
+  <meta name="description" content="img_denoise (12. Imágenes y Visión (Pillow · OpenCV · NumPy · scikit-image)) en Quantum-SDK: Reducción de ruido científico Total Variation (scikit-image)." />
+  <link rel="canonical" href="https://quantumgui.dev/docs/sdk/sdk-vision/img-denoise/" />
+  <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="img_denoise — Quantum-SDK | QuantumGUI" />
+  <meta property="og:description" content="img_denoise (12. Imágenes y Visión (Pillow · OpenCV · NumPy · scikit-image)) en Quantum-SDK: Reducción de ruido científico Total Variation (scikit-image)." />
+  <meta property="og:url" content="https://quantumgui.dev/docs/sdk/sdk-vision/img-denoise/" />
+  <meta property="og:image" content="https://quantumgui.dev/assets/logo.svg" />
+  <link rel="stylesheet" href="../../../../styles.css?v=19" />
+  <script src="../../../../app.js?v=11" defer></script>
+  <script src="../../../../i18n.js?v=15" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../../../../index.html" class="brand">
+      <img class="brand-logo" src="../../../../assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
+      <span>QuantumGUI</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="../../../../index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn nav-drop-primary">
+          <span class="prod-dot m3"></span>
+          <span>Material 3</span>
+          <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
+          <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-drop-menu">
+          <a href="../../../../docs.html" class="nav-drop-item">
+            <div class="nav-item-head">
+              <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
+              <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
+            </div>
+            <span data-i18n="nav.m3_docs_sub" data-stat-tpl="{m3.components} controles · {m3.categories} categorías · 100% M3 Expressive">125 controles · 13 categorías · 100% M3 Expressive</span>
+          </a>
+          <a href="../../../../tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
+            <span data-i18n="nav.m3_tut_sub" data-stat-tpl="{m3.tutorials} capítulos paso a paso">40 capítulos paso a paso</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-drop-btn active">
+          <span class="prod-dot fl"></span>
+          <span data-i18n="nav.labs">Ecosistema / Labs</span>
+          <span class="nav-caret">▾</span>
+        </button>
+        <div class="nav-drop-menu nav-drop-labs">
+          <div class="nav-group-label">
+            <span><span class="prod-dot fl"></span> Fluent 2 (Python)</span>
+            <span class="maturity-badge maturity-preview" data-stat="fl.badge">Preview · v0.1.5</span>
+          </div>
+          <a href="../../../../fluent.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
+            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
+          </a>
+          <a href="../../../../fluent-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
+            <span data-i18n="nav.fl_docs_sub" data-stat-tpl="{fl.components} controles · WinUI 3 + Enterprise">120 controles · WinUI 3 + Enterprise</span>
+          </a>
+          <a href="../../../../fluent-tutorials.html" class="nav-drop-item">
+            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
+            <span data-i18n="nav.fl_tut_sub" data-stat-tpl="{fl.tutorials} capítulos paso a paso Win11">40 capítulos paso a paso Win11</span>
+          </a>
+
+          <div class="nav-group-divider"></div>
+          <div class="nav-group-label">
+            <span><span class="prod-dot sdk"></span> Quantum-SDK</span>
+            <span class="maturity-badge maturity-beta" data-stat="sdk.badge">Beta · v0.1.0</span>
+          </div>
+          <a href="../../../../sdk.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
+            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
+          </a>
+          <a href="../../../../sdk-docs.html" class="nav-drop-item">
+            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
+            <span data-i18n="nav.sdk_docs_sub" data-stat-tpl="{sdk.modules} módulos · {sdk.functions} funciones de 1 línea">22 módulos · 171 funciones de 1 línea</span>
+          </a>
+
+          <div class="nav-group-divider"></div>
+          <div class="nav-group-label">
+            <span><span class="prod-dot go"></span> Fluent 2 (Go)</span>
+            <span class="maturity-badge maturity-roadmap">Próximamente · Roadmap</span>
+          </div>
+          <a href="../../../../fluent-go.html" class="nav-drop-item nav-drop-roadmap">
+            <strong>Resumen Fluent 2 (Go)</strong>
+            <span>Pure Go · Cero CGO · En diseño</span>
+          </a>
+          <a href="../../../../fluent-go-docs.html" class="nav-drop-item nav-drop-roadmap">
+            <strong>Especificación API (Go)</strong>
+            <span>Vista previa de arquitectura · No publicado aún</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="../../../../resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
+      <a href="../../../../roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
+      <a href="../../../../index.html#donate" class="nav-link" data-i18n="nav.donate">Donar</a>
+    </nav>
+
+    <div class="theme-controls">
+      <button id="globalSearchBtn" type="button" class="search-trigger-btn" aria-label="Buscar en la documentación (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-trigger-label">Buscar</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
+      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" data-pagefind-ignore="all">
+      <div class="sidebar-actions" style="margin-bottom:10px;">
+        <button type="button" class="sidebar-action-btn" data-open-search>⌕ Buscar (Ctrl+K)</button>
+      </div>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">1. Base de Datos Multi-Motor (1 línea) <span class="sidebar-count">15</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-db/db-use/" class="sidebar-link">db_use</a>
+          <a href="../../../../docs/sdk/sdk-db/db-create/" class="sidebar-link">db_create</a>
+          <a href="../../../../docs/sdk/sdk-db/db-sync-schema/" class="sidebar-link">db_sync_schema</a>
+          <a href="../../../../docs/sdk/sdk-db/db-add/" class="sidebar-link">db_add</a>
+          <a href="../../../../docs/sdk/sdk-db/db-save/" class="sidebar-link">db_save</a>
+          <a href="../../../../docs/sdk/sdk-db/db-get/" class="sidebar-link">db_get</a>
+          <a href="../../../../docs/sdk/sdk-db/db-list/" class="sidebar-link">db_list</a>
+          <a href="../../../../docs/sdk/sdk-db/db-find/" class="sidebar-link">db_find</a>
+          <a href="../../../../docs/sdk/sdk-db/db-search/" class="sidebar-link">db_search</a>
+          <a href="../../../../docs/sdk/sdk-db/db-delete/" class="sidebar-link">db_delete</a>
+          <a href="../../../../docs/sdk/sdk-db/db-count/" class="sidebar-link">db_count</a>
+          <a href="../../../../docs/sdk/sdk-db/db-exists/" class="sidebar-link">db_exists</a>
+          <a href="../../../../docs/sdk/sdk-db/db-sql/" class="sidebar-link">db_sql</a>
+          <a href="../../../../docs/sdk/sdk-db/db-tables/" class="sidebar-link">db_tables</a>
+          <a href="../../../../docs/sdk/sdk-db/db-backup/" class="sidebar-link">db_backup</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">2. Mensajes, Diálogos y Controles (M3 &amp; Fluent 2) <span class="sidebar-count">28</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-ui/use-ui/" class="sidebar-link">use_ui</a>
+          <a href="../../../../docs/sdk/sdk-ui/ok/" class="sidebar-link">ok</a>
+          <a href="../../../../docs/sdk/sdk-ui/info/" class="sidebar-link">info</a>
+          <a href="../../../../docs/sdk/sdk-ui/warn/" class="sidebar-link">warn</a>
+          <a href="../../../../docs/sdk/sdk-ui/error/" class="sidebar-link">error</a>
+          <a href="../../../../docs/sdk/sdk-ui/alert/" class="sidebar-link">alert</a>
+          <a href="../../../../docs/sdk/sdk-ui/confirm/" class="sidebar-link">confirm</a>
+          <a href="../../../../docs/sdk/sdk-ui/prompt/" class="sidebar-link">prompt</a>
+          <a href="../../../../docs/sdk/sdk-ui/choose/" class="sidebar-link">choose</a>
+          <a href="../../../../docs/sdk/sdk-ui/get-val/" class="sidebar-link">get_val</a>
+          <a href="../../../../docs/sdk/sdk-ui/set-val/" class="sidebar-link">set_val</a>
+          <a href="../../../../docs/sdk/sdk-ui/clear-ctl/" class="sidebar-link">clear_ctl</a>
+          <a href="../../../../docs/sdk/sdk-ui/fill-select/" class="sidebar-link">fill_select</a>
+          <a href="../../../../docs/sdk/sdk-ui/fill-table/" class="sidebar-link">fill_table</a>
+          <a href="../../../../docs/sdk/sdk-ui/set-theme/" class="sidebar-link">set_theme</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-show/" class="sidebar-link">ctl.show</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-hide/" class="sidebar-link">ctl.hide</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-toggle/" class="sidebar-link">ctl.toggle</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-enable/" class="sidebar-link">ctl.enable</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-disable/" class="sidebar-link">ctl.disable</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-set-color/" class="sidebar-link">ctl.set_color</a>
+          <a href="../../../../docs/sdk/sdk-ui/ctl-set-bg/" class="sidebar-link">ctl.set_bg</a>
+          <a href="../../../../docs/sdk/sdk-ui/nav-open-window/" class="sidebar-link">nav.open_window</a>
+          <a href="../../../../docs/sdk/sdk-ui/nav-open-route/" class="sidebar-link">nav.open_route</a>
+          <a href="../../../../docs/sdk/sdk-ui/nav-close-window/" class="sidebar-link">nav.close_window</a>
+          <a href="../../../../docs/sdk/sdk-ui/nav-replace-window/" class="sidebar-link">nav.replace_window</a>
+          <a href="../../../../docs/sdk/sdk-ui/nav-user-set/" class="sidebar-link">nav.user_set</a>
+          <a href="../../../../docs/sdk/sdk-ui/nav-user-get/" class="sidebar-link">nav.user_get</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">3. Archivos, Excel, PDF, CSV y ZIP <span class="sidebar-count">18</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-files-export/read-text/" class="sidebar-link">read_text</a>
+          <a href="../../../../docs/sdk/sdk-files-export/write-text/" class="sidebar-link">write_text</a>
+          <a href="../../../../docs/sdk/sdk-files-export/read-json/" class="sidebar-link">read_json</a>
+          <a href="../../../../docs/sdk/sdk-files-export/write-json/" class="sidebar-link">write_json</a>
+          <a href="../../../../docs/sdk/sdk-files-export/exists/" class="sidebar-link">exists</a>
+          <a href="../../../../docs/sdk/sdk-files-export/copy-file/" class="sidebar-link">copy_file</a>
+          <a href="../../../../docs/sdk/sdk-files-export/delete-file/" class="sidebar-link">delete_file</a>
+          <a href="../../../../docs/sdk/sdk-files-export/pick-file/" class="sidebar-link">pick_file</a>
+          <a href="../../../../docs/sdk/sdk-files-export/save-file/" class="sidebar-link">save_file</a>
+          <a href="../../../../docs/sdk/sdk-files-export/pick-folder/" class="sidebar-link">pick_folder</a>
+          <a href="../../../../docs/sdk/sdk-files-export/to-csv/" class="sidebar-link">to_csv</a>
+          <a href="../../../../docs/sdk/sdk-files-export/from-csv/" class="sidebar-link">from_csv</a>
+          <a href="../../../../docs/sdk/sdk-files-export/to-excel/" class="sidebar-link">to_excel</a>
+          <a href="../../../../docs/sdk/sdk-files-export/from-excel/" class="sidebar-link">from_excel</a>
+          <a href="../../../../docs/sdk/sdk-files-export/docx-fill/" class="sidebar-link">docx_fill</a>
+          <a href="../../../../docs/sdk/sdk-files-export/to-pdf/" class="sidebar-link">to_pdf</a>
+          <a href="../../../../docs/sdk/sdk-files-export/zip-folder/" class="sidebar-link">zip_folder</a>
+          <a href="../../../../docs/sdk/sdk-files-export/unzip/" class="sidebar-link">unzip</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">4. Formato, Fechas y Cálculos Comerciales <span class="sidebar-count">13</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-fmt-calc/money/" class="sidebar-link">money</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/number/" class="sidebar-link">number</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/percent/" class="sidebar-link">percent</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/slug/" class="sidebar-link">slug</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/today/" class="sidebar-link">today</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/now/" class="sidebar-link">now</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/date-add/" class="sidebar-link">date_add</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/date-diff/" class="sidebar-link">date_diff</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/iva/" class="sidebar-link">iva</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/add-iva/" class="sidebar-link">add_iva</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/discount/" class="sidebar-link">discount</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/margin/" class="sidebar-link">margin</a>
+          <a href="../../../../docs/sdk/sdk-fmt-calc/round2/" class="sidebar-link">round2</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">5. HTTP, Seguridad, Config, Caché y Tareas <span class="sidebar-count">17</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-net-sec/http-get/" class="sidebar-link">http_get</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/http-post/" class="sidebar-link">http_post</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/is-email/" class="sidebar-link">is_email</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/hash-pass/" class="sidebar-link">hash_pass</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/check-pass/" class="sidebar-link">check_pass</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/token/" class="sidebar-link">token</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/uuid-str/" class="sidebar-link">uuid_str</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/copy/" class="sidebar-link">copy</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/paste/" class="sidebar-link">paste</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/cfg-get/" class="sidebar-link">cfg_get</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/cfg-set/" class="sidebar-link">cfg_set</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/cache-get/" class="sidebar-link">cache_get</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/cache-set/" class="sidebar-link">cache_set</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/run-async/" class="sidebar-link">run_async</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/every/" class="sidebar-link">every</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/log-info/" class="sidebar-link">log_info</a>
+          <a href="../../../../docs/sdk/sdk-net-sec/log-error/" class="sidebar-link">log_error</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">6. Texto, Listas y Datos para ERP <span class="sidebar-count">10</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-text-data/remove-accents/" class="sidebar-link">remove_accents</a>
+          <a href="../../../../docs/sdk/sdk-text-data/only-digits/" class="sidebar-link">only_digits</a>
+          <a href="../../../../docs/sdk/sdk-text-data/mask-text/" class="sidebar-link">mask_text</a>
+          <a href="../../../../docs/sdk/sdk-text-data/group-by/" class="sidebar-link">group_by</a>
+          <a href="../../../../docs/sdk/sdk-text-data/sort-by/" class="sidebar-link">sort_by</a>
+          <a href="../../../../docs/sdk/sdk-text-data/sum-by/" class="sidebar-link">sum_by</a>
+          <a href="../../../../docs/sdk/sdk-text-data/avg-by/" class="sidebar-link">avg_by</a>
+          <a href="../../../../docs/sdk/sdk-text-data/unique-by/" class="sidebar-link">unique_by</a>
+          <a href="../../../../docs/sdk/sdk-text-data/pluck/" class="sidebar-link">pluck</a>
+          <a href="../../../../docs/sdk/sdk-text-data/chunk/" class="sidebar-link">chunk</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">7. Validadores de Negocio y LATAM <span class="sidebar-count">8</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-validators/is-ci-uy/" class="sidebar-link">is_ci_uy</a>
+          <a href="../../../../docs/sdk/sdk-validators/is-rut-uy/" class="sidebar-link">is_rut_uy</a>
+          <a href="../../../../docs/sdk/sdk-validators/is-cuit/" class="sidebar-link">is_cuit</a>
+          <a href="../../../../docs/sdk/sdk-validators/is-phone/" class="sidebar-link">is_phone</a>
+          <a href="../../../../docs/sdk/sdk-validators/is-url/" class="sidebar-link">is_url</a>
+          <a href="../../../../docs/sdk/sdk-validators/is-date/" class="sidebar-link">is_date</a>
+          <a href="../../../../docs/sdk/sdk-validators/is-number/" class="sidebar-link">is_number</a>
+          <a href="../../../../docs/sdk/sdk-validators/require-fields/" class="sidebar-link">require_fields</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">8. Escritorio, Sistema e Impresión <span class="sidebar-count">23</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-os-desktop/open-file/" class="sidebar-link">open_file</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/open-folder/" class="sidebar-link">open_folder</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/open-url/" class="sidebar-link">open_url</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/print-file/" class="sidebar-link">print_file</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/is-online/" class="sidebar-link">is_online</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/local-ip/" class="sidebar-link">local_ip</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/desktop-dir/" class="sidebar-link">desktop_dir</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/downloads-dir/" class="sidebar-link">downloads_dir</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/app-data-dir/" class="sidebar-link">app_data_dir</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/list-files/" class="sidebar-link">list_files</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/find-files/" class="sidebar-link">find_files</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/file-size/" class="sidebar-link">file_size</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/is-dark-mode/" class="sidebar-link">is_dark_mode</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/single-instance/" class="sidebar-link">single_instance</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/notify-os/" class="sidebar-link">notify_os</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/run-cmd/" class="sidebar-link">run_cmd</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/move-to-trash/" class="sidebar-link">move_to_trash</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/list-printers/" class="sidebar-link">list_printers</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/default-printer/" class="sidebar-link">default_printer</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/disk-space/" class="sidebar-link">disk_space</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/ping/" class="sidebar-link">ping</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/port-open/" class="sidebar-link">port_open</a>
+          <a href="../../../../docs/sdk/sdk-os-desktop/free-port/" class="sidebar-link">free_port</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">9. Fechas Comerciales y Tiempo <span class="sidebar-count">7</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-business-dates/first-day-month/" class="sidebar-link">first_day_month</a>
+          <a href="../../../../docs/sdk/sdk-business-dates/last-day-month/" class="sidebar-link">last_day_month</a>
+          <a href="../../../../docs/sdk/sdk-business-dates/is-weekend/" class="sidebar-link">is_weekend</a>
+          <a href="../../../../docs/sdk/sdk-business-dates/add-business-days/" class="sidebar-link">add_business_days</a>
+          <a href="../../../../docs/sdk/sdk-business-dates/age/" class="sidebar-link">age</a>
+          <a href="../../../../docs/sdk/sdk-business-dates/time-ago/" class="sidebar-link">time_ago</a>
+          <a href="../../../../docs/sdk/sdk-business-dates/stopwatch/" class="sidebar-link">stopwatch</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">10. Hashes, Base64, Descargas y Correo <span class="sidebar-count">9</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-crypto-web/b64-encode/" class="sidebar-link">b64_encode</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/b64-decode/" class="sidebar-link">b64_decode</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/sha256/" class="sidebar-link">sha256</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/md5/" class="sidebar-link">md5</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/hmac-sign/" class="sidebar-link">hmac_sign</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/jwt-encode/" class="sidebar-link">jwt_encode</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/jwt-decode/" class="sidebar-link">jwt_decode</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/download-file/" class="sidebar-link">download_file</a>
+          <a href="../../../../docs/sdk/sdk-crypto-web/send-email/" class="sidebar-link">send_email</a>
+        </div>
+      </details>
+      <details class="sidebar-group">
+        <summary class="sidebar-group-title">11. Códigos de Barras y QR (SVG Vectorial) <span class="sidebar-count">2</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-barcodes-qr/barcode-svg/" class="sidebar-link">barcode_svg</a>
+          <a href="../../../../docs/sdk/sdk-barcodes-qr/qr-svg/" class="sidebar-link">qr_svg</a>
+        </div>
+      </details>
+      <details class="sidebar-group" open>
+        <summary class="sidebar-group-title">12. Imágenes y Visión (Pillow · OpenCV · NumPy · scikit-image) <span class="sidebar-count">21</span></summary>
+        <div class="sidebar-group-links">
+          <a href="../../../../docs/sdk/sdk-vision/img-info/" class="sidebar-link">img_info</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-resize/" class="sidebar-link">img_resize</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-crop/" class="sidebar-link">img_crop</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-rotate/" class="sidebar-link">img_rotate</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-convert/" class="sidebar-link">img_convert</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-compress/" class="sidebar-link">img_compress</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-thumbnail/" class="sidebar-link">img_thumbnail</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-watermark/" class="sidebar-link">img_watermark</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-grayscale/" class="sidebar-link">img_grayscale</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-blur/" class="sidebar-link">img_blur</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-edges/" class="sidebar-link">img_edges</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-threshold/" class="sidebar-link">img_threshold</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-detect-faces/" class="sidebar-link">img_detect_faces</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-scan-qr/" class="sidebar-link">img_scan_qr</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-to-array/" class="sidebar-link">img_to_array</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-from-array/" class="sidebar-link">img_from_array</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-brightness/" class="sidebar-link">img_brightness</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-histogram/" class="sidebar-link">img_histogram</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-denoise/" class="sidebar-link active">img_denoise</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-segment/" class="sidebar-link">img_segment</a>
+          <a href="../../../../docs/sdk/sdk-vision/img-compare/" class="sidebar-link">img_compare</a>
+        </div>
+      </details>
+    </aside>
+
+    <main class="docs-main" data-pagefind-body>
+      <span style="display:none" data-pagefind-meta="product">Quantum-SDK</span>
+      <nav class="doc-breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore="all">
+        <a href="../../../../index.html">Inicio</a> ›
+        <a href="../../">Quantum-SDK</a> ›
+        <a href="../">12. Imágenes y Visión (Pillow · OpenCV · NumPy · scikit-image)</a> ›
+        <span>img_denoise</span>
+      </nav>
+
+      <article class="api-section">
+        <div class="api-section-header">
+          <h1 style="margin:0;" data-pagefind-meta="title">img_denoise</h1>
+          <span class="api-badge">Quantum-SDK · 12. Imágenes y Visión (Pillow · OpenCV · NumPy · scikit-image)</span>
+        </div>
+        <p>Reducción de ruido científico Total Variation (scikit-image).</p>
+        <div class="doc-quick-anchors" data-pagefind-ignore="all"><a href="#firma">Firma</a><a href="#ejemplo">Ejemplo Python</a></div>
+      <div id="firma" class="api-sig">img_denoise(src, dst, weight=0.1)</div>
+
+
+
+
+      <h2 id="ejemplo" style="margin-top:22px;">Ejemplo</h2>
+      <div class="code-wrap">
+        <button class="code-copy-btn" data-copy="from quantum_sdk import *
+
+img_compress(&quot;foto_4k.png&quot;, &quot;foto_web.webp&quot;, quality=80, max_width=1280)
+img_edges(&quot;pieza.jpg&quot;, &quot;bordes.png&quot;)
+qr_texto = img_scan_qr(&quot;factura_escaneada.png&quot;)
+matriz = img_to_array(&quot;foto_web.webp&quot;)
+print(&quot;Histograma RGB:&quot;, img_histogram(matriz))
+print(&quot;Similitud SSIM:&quot;, img_compare(&quot;antes.png&quot;, &quot;despues.png&quot;))">Copiar</button>
+        <div class="code-card"><pre><code>from quantum_sdk import *
+
+img_compress(&quot;foto_4k.png&quot;, &quot;foto_web.webp&quot;, quality=80, max_width=1280)
+img_edges(&quot;pieza.jpg&quot;, &quot;bordes.png&quot;)
+qr_texto = img_scan_qr(&quot;factura_escaneada.png&quot;)
+matriz = img_to_array(&quot;foto_web.webp&quot;)
+print(&quot;Histograma RGB:&quot;, img_histogram(matriz))
+print(&quot;Similitud SSIM:&quot;, img_compare(&quot;antes.png&quot;, &quot;despues.png&quot;))</code></pre></div>
+      </div>
+      </article>
+
+      <nav class="doc-pager" aria-label="Navegación entre componentes" data-pagefind-ignore="all">
+        <a class="doc-pager-link prev" href="../../../../docs/sdk/sdk-vision/img-histogram/"><span class="doc-pager-dir">← Anterior</span><strong>img_histogram</strong></a>
+        <a class="doc-pager-link next" href="../../../../docs/sdk/sdk-vision/img-segment/"><span class="doc-pager-dir">Siguiente →</span><strong>img_segment</strong></a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="footer" data-pagefind-ignore="all">
+    QuantumGUI · Documentación API · <a href="../../../../docs.html">Material 3</a> · <a href="../../../../fluent-docs.html">Fluent 2</a> · <a href="../../../../sdk-docs.html">Quantum-SDK</a> · <a href="../../../../llms.txt">llms.txt</a>
+  </footer>
+</body>
+</html>

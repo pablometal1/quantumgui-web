@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-15T22:54:36Z",
+  "products": {
+    "material3": {
+      "name": "QuantumGUI Material 3",
+      "package": "quantumgui",
+      "version": "1.3.1",
+      "maturity": "stable",
+      "badge_es": "Estable · v1.3.1",
+      "badge_en": "Stable · v1.3.1",
+      "production_ready_es": "Sí (recomendado)",
+      "production_ready_en": "Yes (recommended)",
+      "stability_policy_es": "SemVer estricto; sin cambios disruptivos en 1.x",
+      "stability_policy_en": "Strict SemVer; no breaking changes in 1.x",
+      "components": 125,
+      "categories": 13,
+      "params": 666,
+      "tutorials": 40,
+      "previews_light": 89,
+      "previews_dark": 89,
+      "previews_total": 178,
+      "docs_url": "docs.html"
+    },
+    "fluent2": {
+      "name": "QuantumGUI Fluent 2 (Python)",
+      "package": "quantumgui-fluent",
+      "version": "0.1.5",
+      "maturity": "preview",
+      "badge_es": "Preview · v0.1.5",
+      "badge_en": "Preview · v0.1.5",
+      "production_ready_es": "Evaluación / pilotos internos",
+      "production_ready_en": "Evaluation / internal pilots",
+      "stability_policy_es": "API en evolución controlada durante 0.x",
+      "stability_policy_en": "Controlled API evolution during 0.x",
+      "components": 120,
+      "native_components": 45,
+      "shared_components": 75,
+      "categories": 13,
+      "params": 507,
+      "tutorials": 40,
+      "previews_light": 76,
+      "previews_dark": 76,
+      "previews_total": 152,
+      "docs_url": "fluent-docs.html"
+    },
+    "sdk": {
+      "name": "Quantum-SDK",
+      "package": "quantumgui-sdk",
+      "version": "0.1.0",
+      "maturity": "beta",
+      "badge_es": "Beta · v0.1.0",
+      "badge_en": "Beta · v0.1.0",
+      "production_ready_es": "Apto para proyectos internos y prototipos RAD",
+      "production_ready_en": "Suitable for internal apps & RAD prototypes",
+      "stability_policy_es": "Helpers consolidándose; avisos previos ante cambios",
+      "stability_policy_en": "Helpers stabilizing; advance notice before changes",
+      "modules": 22,
+      "functions": 171,
+      "docs_url": "sdk-docs.html"
+    },
+    "fluent2_go": {
+      "name": "QuantumGUI Fluent 2 (Go)",
+      "package": "quantumgui-fluent-go",
+      "version": "roadmap",
+      "maturity": "roadmap",
+      "badge_es": "Próximamente · Roadmap",
+      "badge_en": "Coming Soon · Roadmap",
+      "production_ready_es": "No disponible aún (en diseño)",
+      "production_ready_en": "Not available yet (in design)",
+      "stability_policy_es": "Especificación previa sujeta a cambios antes de v0.1",
+      "stability_policy_en": "Pre-release spec subject to change before v0.1",
+      "components": 20,
+      "docs_url": "fluent-go-docs.html"
+    }
+  },
+  "totals": {
+    "previews_png": 330,
+    "material3_components": 125,
+    "fluent2_components": 120,
+    "sdk_functions": 171
+  }
+}
