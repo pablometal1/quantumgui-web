@@ -14,10 +14,11 @@
     const modeBtn = document.getElementById("modeToggle");
     if (modeBtn) {
       const isEn = (window.__qguiLang || localStorage.getItem("qgui_lang")) === "en";
-      modeBtn.textContent = mode === "dark" ? "☀" : "☾";
+
       modeBtn.title = isEn
         ? (mode === "dark" ? "Switch to light mode" : "Switch to dark mode")
         : (mode === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+      modeBtn.setAttribute("aria-label", modeBtn.title);
     }
 
     document.querySelectorAll(".seed-dot").forEach((dot) => {
@@ -65,31 +66,53 @@
         const text = btn.getAttribute("data-copy");
         try {
           await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
+          if (btn.disabled) return;
+          const prev = Array.from(btn.childNodes);
+          btn.disabled = true;
           btn.textContent = window.__qguiLang === "en" ? "Copied ✓" : "Copiado ✓";
-          setTimeout(() => (btn.textContent = prev), 1500);
+          setTimeout(() => { btn.replaceChildren(...prev); btn.disabled = false; }, 1500);
         } catch {
           btn.textContent = "Error";
         }
       });
     });
 
-    // Multi-product navbar dropdowns (click toggle for touch/mobile + click-outside close)
-    const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
-    dropdowns.forEach((dd) => {
-      const trigger = dd.querySelector(".nav-drop-btn");
-      if (trigger) {
-        trigger.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const wasOpen = dd.classList.contains("open");
-          dropdowns.forEach((other) => other.classList.remove("open"));
-          if (!wasOpen) dd.classList.add("open");
-        });
-      }
+    const menu = document.querySelector("#siteNav");
+    const toggle = document.querySelector("#navToggle");
+    const more = document.querySelector(".nav-drop-btn");
+    const sidebar = document.querySelector(".docs-sidebar");
+    const index = document.createElement("button");
+    index.id = "docToggle";
+    index.innerHTML = '<span aria-hidden="true">☰</span><span data-en="Documentation index">Índice de documentación</span>';
+    if (sidebar) {
+      sidebar.before(index);
+      sidebar.id ||= "docsIndex";
+      index.setAttribute("aria-controls", sidebar.id);
+    }
+    const controls = [[toggle, menu], [more, more?.parentElement], [index, sidebar]];
+    function expand(btn, panel, open) {
+      btn?.setAttribute("aria-expanded", String(open));
+      panel?.classList.toggle("open", open);
+    }
+    function collapse() {
+      controls.forEach(([btn,panel]) => expand(btn, panel, false));
+    }
+    collapse();
+    controls.forEach(([btn,panel]) => btn?.addEventListener("click", () => {
+      const next = !panel.classList.contains("open");
+      if (btn !== more) collapse();
+      expand(btn, panel, next);
+    }));
+    document.addEventListener("click", e => {
+      if (e.target.closest("a") || !e.target.closest("#siteNav,#navToggle,#docToggle,.docs-sidebar")) collapse();
+    }, true);
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const active = controls.find(([btn]) => btn?.getAttribute("aria-expanded") === "true");
+      collapse();
+      active?.[0].focus();
     });
-    document.addEventListener("click", () => {
-      dropdowns.forEach((dd) => dd.classList.remove("open"));
-    });
+    if (document.querySelector("#studio")) setupStudio();
 
     // Syntax highlighting (Python + CLI/Shell) for all <pre><code> blocks without manual spans
     const PY_KEYWORDS = new Set([
@@ -411,27 +434,32 @@
     let statusBox = null;
     let activeIdx = -1;
     let debounceTimer = null;
+    let aliases, previousFocus;
+    const normalized = value => value.toLowerCase().replace(/^ui\./, "").replace(/[\s_-]+/g, "");
 
     function ensureModal() {
-      if (modal) return;
+      if (modal && modal.lang === root.lang) return;
+      modal?.remove();
+      const en = root.lang === "en";
       modal = document.createElement("div");
+      modal.lang = root.lang;
       modal.className = "qsearch-backdrop";
       modal.setAttribute("role", "dialog");
       modal.setAttribute("aria-modal", "true");
-      modal.setAttribute("aria-label", "Buscar en la documentación de QuantumGUI");
+      modal.setAttribute("aria-label", en ? "Search QuantumGUI documentation" : "Buscar en la documentación de QuantumGUI");
       modal.innerHTML = `
         <div class="qsearch-dialog">
           <div class="qsearch-header">
             <span class="qsearch-icon" aria-hidden="true">⌕</span>
-            <input type="search" class="qsearch-input" placeholder="Buscar controles, parámetros, propiedades o métodos..." autocomplete="off" spellcheck="false" />
+            <input type="search" class="qsearch-input" placeholder="${en ? "Search components, parameters, properties or methods..." : "Buscar controles, parámetros, propiedades o métodos..."}" autocomplete="off" spellcheck="false" />
             <kbd class="qsearch-kbd">Esc</kbd>
           </div>
           <div class="qsearch-status">Escribe para buscar en toda la documentación (Material 3, Fluent 2, Quantum-SDK)</div>
           <div class="qsearch-results" role="listbox"></div>
           <div class="qsearch-footer">
-            <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
-            <span><kbd>Enter</kbd> abrir</span>
-            <span><kbd>Ctrl</kbd>+<kbd>K</kbd> buscar</span>
+            <span><kbd>↑</kbd><kbd>↓</kbd> ${en ? "navigate" : "navegar"}</span>
+            <span><kbd>Enter</kbd> ${en ? "open" : "abrir"}</span>
+            <span><kbd>Ctrl</kbd>+<kbd>K</kbd> ${en ? "search" : "buscar"}</span>
           </div>
         </div>
       `;
@@ -440,6 +468,15 @@
       resultsBox = modal.querySelector(".qsearch-results");
       statusBox = modal.querySelector(".qsearch-status");
 
+      modal.addEventListener("keydown", e => {
+        if (e.key === "Tab") {
+          const last = [...resultsBox.querySelectorAll("a")].at(-1) || input;
+          if (e.shiftKey && e.target === input || !e.shiftKey && e.target === last) {
+            e.preventDefault();
+            (e.shiftKey ? last : input).focus();
+          }
+        }
+      });
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closeModal();
       });
@@ -492,10 +529,11 @@
     }
 
     async function runQuery(q) {
+      const en = root.lang === "en";
       activeIdx = -1;
       if (!q) {
         resultsBox.innerHTML = "";
-        statusBox.textContent = "Escribe para buscar en toda la documentación (Material 3, Fluent 2, Quantum-SDK)";
+        statusBox.textContent = en ? "Search Material 3, Fluent 2 and Quantum SDK documentation" : "Escribe para buscar en toda la documentación (Material 3, Fluent 2, Quantum-SDK)";
         return;
       }
       const pf = await loadPagefind();
@@ -504,15 +542,24 @@
         resultsBox.innerHTML = "";
         return;
       }
-      const search = await pf.search(q);
+      const key = normalized(q);
+      const names = await aliases;
+      const search = await pf.search(Object.hasOwn(names, key) ? names[key] : q);
       const slice = search.results.slice(0, 14);
       const data = await Promise.all(slice.map((r) => r.data()));
+      if (input.value.trim() !== q) return;
+      function score(item) {
+        const title = normalized((item.meta.title || "").split(" ")[0]);
+        return (title === key ? 10 : title.startsWith(key) ? 5 : 0) +
+          (item.meta.product?.includes(root.dataset.product === "fluent2" ? "Fluent 2" : "Material 3") ? 1 : 0);
+      }
+      data.sort((a,b) => score(b) - score(a));
       if (!data.length) {
-        statusBox.textContent = `Sin resultados para "${q}"`;
+        statusBox.textContent = en ? `No results for "${q}"` : `Sin resultados para "${q}"`;
         resultsBox.innerHTML = "";
         return;
       }
-      statusBox.textContent = `${search.results.length} resultado${search.results.length === 1 ? "" : "s"} encontrados`;
+      statusBox.textContent = en ? search.results.length + (search.results.length === 1 ? " result" : " results") : `${search.results.length} resultado${search.results.length === 1 ? "" : "s"} encontrados`;
       resultsBox.innerHTML = data
         .map((item) => {
           const title = (item.meta && item.meta.title) || item.url;
@@ -536,8 +583,11 @@
     }
 
     function openModal() {
+      previousFocus = document.activeElement;
+      aliases ??= fetch(siteRoot + "data/component-aliases.json").then(r => r.json()).catch(() => ({}));
       ensureModal();
       modal.classList.add("open");
+      if (!input.value) runQuery("");
       loadPagefind();
       setTimeout(() => {
         input.focus();
@@ -547,6 +597,7 @@
 
     function closeModal() {
       if (modal) modal.classList.remove("open");
+      previousFocus?.focus();
     }
 
     document.addEventListener("keydown", (e) => {
@@ -567,3 +618,55 @@
     });
   }
 })();
+
+function setupStudio() {
+  const studio = document.querySelector("#studio");
+  const colors = [...studio.querySelectorAll(".colors button")];
+  const themes = [...studio.querySelectorAll(".themes button")];
+  const range = studio.querySelector("#strength");
+  const auto = studio.querySelector("#systemTheme");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const apply = studio.querySelector("#applyDemo");
+  const saved = JSON.parse(localStorage.getItem("qgui_studio") || "{}") || {};
+  let selected = colors[saved.color] || colors[0];
+  let dark = saved.dark ?? (document.documentElement.dataset.mode === "dark");
+  auto.checked = saved.auto ?? false;
+  range.value = saved.strength ?? 75;
+
+  function update() {
+    const night = auto.checked ? system.matches : dark;
+    studio.classList.toggle("night", night);
+    themes.forEach((button, i) => button.setAttribute("aria-pressed", night === !!i));
+    colors.forEach(button => button.setAttribute("aria-pressed", button === selected));
+    const tint = 55 + range.valueAsNumber * .5;
+    const swatch = selected.style.getPropertyValue("--pot");
+    studio.style.setProperty("--accent", "color-mix(in srgb," + swatch + " " + Math.min(100,tint) + "%, white)");
+    studio.style.setProperty("--fill", range.value + "%");
+    studio.querySelector("output").value = range.value + " %";
+    studio.style.setProperty("--contrast", tint < 86 || [2,3,4].includes(colors.indexOf(selected)) ? "#101016" : "#fff");
+  }
+  colors.forEach(button => button.onclick = () => { selected = button; update(); });
+  themes.forEach((button, i) => button.onclick = () => {
+    auto.checked = false;
+    dark = !!i;
+    update();
+  });
+  auto.onchange = range.oninput = update;
+  system.addEventListener("change", update);
+  update();
+  apply.onclick = () => {
+    localStorage.setItem("qgui_studio", JSON.stringify({
+      color: colors.indexOf(selected), dark, auto: auto.checked, strength: range.value
+    }));
+    const label = apply.firstElementChild;
+    apply.disabled = true;
+    apply.textContent = document.documentElement.lang === "en" ? "Saved ✓" : "Guardado ✓";
+    setTimeout(() => { apply.replaceChildren(label); apply.disabled = false; }, 1300);
+  };
+
+  const filters = [...document.querySelectorAll(".filters button")];
+  filters.forEach((button, i) => button.onclick = () => {
+    filters.forEach(item => item.setAttribute("aria-pressed", item === button));
+    document.querySelectorAll(".gallery a").forEach(card => card.hidden = Number(card.dataset.group) !== i);
+  });
+}

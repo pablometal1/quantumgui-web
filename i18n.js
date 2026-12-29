@@ -120,10 +120,10 @@
     "hub.eyebrow": "QuantumGUI Ecosystem · Skia GPU + GLFW · Apache-2.0 (100% Free)",
     "hub.h1": "One Python GPU Engine.<br /><span class=\"grad-text\">Two Native Design Systems.</span>",
     "hub.lead": "Build ultra-fast desktop apps in pure Python with zero Qt, Tkinter, or Electron. Pick Material Design 3 Expressive or Microsoft Fluent 2 / Windows 11 on the same enterprise engine.",
-    "hub.m3_desc": "The 100% official Material Design 3 + M3 Expressive catalog: dynamic HCT color, 4,304 variable icons, Expressive buttons, IDE DockManager, 18 GPU charts, and 100k-row DataGrid.",
+    "hub.m3_desc": "Dynamic colors, expressive buttons and charts for cross-platform apps. The stable choice for getting started.",
     "hub.m3_api": "API Docs (122)",
     "hub.m3_tut": "Tutorials (40)",
-    "hub.fl_desc": "Built 100% on Microsoft Fluent 2 / WinUI 3: 32px desktop density, native Windows 11 Mica & Acrylic, 1px elevation strokes, NavigationView, CommandBar, TabView, and ContentDialog.",
+    "hub.fl_desc": "Compact controls, panels and tabs inspired by Windows 11. A preview release for prototypes.",
     "hub.fl_view": "Explore Fluent 2",
     "hub.fl_api": "API Docs (116)",
     "hub.fl_tut": "Tutorials (40)",
@@ -545,7 +545,6 @@
 
     // Exact text elements across navbar, tables, sidebar titles, banners, badges, preview headers, copy buttons
     const selectors = [
-      ".nav-link:not([data-i18n])",
       ".sidebar-group-label",
       ".api-category-banner h2",
       ".docs-main > h1",
@@ -780,7 +779,7 @@
 
     const btn = document.getElementById("langToggle");
     if (btn) {
-      btn.textContent = normalized === "en" ? "🌐 ES" : "🌐 EN";
+      btn.textContent = normalized === "en" ? "ES" : "EN";
       btn.title = normalized === "en" ? "Cambiar a Español" : "Switch to English";
       btn.setAttribute("aria-label", btn.title);
     }
@@ -839,6 +838,18 @@
           : document.documentElement.dataset.origTitle;
     }
 
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.dataset.es ??= el.textContent;
+      el.textContent = el.dataset[normalized];
+    });
+    const labels = {"Menú":"Menu","Buscar (Ctrl+K)":"Search (Ctrl+K)","Inicio":"Home","Componentes":"Components","Versiones":"Versions","Azul":"Blue","Violeta":"Violet","Naranja":"Orange","Rosa":"Pink","Turquesa":"Turquoise"};
+    document.querySelectorAll(".topbar [aria-label], .studio [aria-label]").forEach(el => {
+      const es = el.dataset.originalLabel || el.getAttribute("aria-label");
+      if (!labels[es]) return;
+      el.dataset.originalLabel = es;
+      el.setAttribute("aria-label", normalized === "en" ? labels[es] : es);
+    });
+    if (modeBtn) modeBtn.setAttribute("aria-label", modeBtn.title);
     translateDocsChrome(normalized);
     applyFullContentTranslation(normalized);
   }

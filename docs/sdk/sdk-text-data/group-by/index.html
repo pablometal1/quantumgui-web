@@ -12,109 +12,39 @@
   <meta property="og:description" content="group_by (6. Texto, Listas y Datos para ERP) en Quantum-SDK: Agrupa una lista de dicts por una columna." />
   <meta property="og:url" content="https://quantumgui.dev/docs/sdk/sdk-text-data/group-by/" />
   <meta property="og:image" content="https://quantumgui.dev/assets/logo.svg" />
-  <link rel="stylesheet" href="../../../../styles.css?v=19" />
-  <script src="../../../../app.js?v=11" defer></script>
-  <script src="../../../../i18n.js?v=15" defer></script>
+  <link rel="stylesheet" href="../../../../styles.css?v=20" />
+  <script src="../../../../app.js?v=12" defer></script>
+  <script src="../../../../i18n.js?v=16" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="../../../../index.html" class="brand">
-      <img class="brand-logo" src="../../../../assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
-      <span>QuantumGUI</span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="../../../../index.html" class="nav-link" data-i18n="nav.home">Inicio</a>
-
+    <a href="../../../../index.html" class="brand"><img class="brand-logo" src="../../../../assets/logo.svg" alt="" width="34" height="34">QuantumGUI</a>
+    <nav id="siteNav" class="nav-links">
+      <a href="../../../../docs.html" class="nav-link"><span data-en="Documentation">Documentación</span></a>
+      <a href="../../../../index.html#components" class="nav-link"><span data-en="Components">Componentes</span></a>
+      <a href="../../../../tutorials.html" class="nav-link"><span data-en="Tutorials">Tutoriales</span></a>
       <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn nav-drop-primary">
-          <span class="prod-dot m3"></span>
-          <span>Material 3</span>
-          <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
-          <span class="nav-caret">▾</span>
-        </button>
+        <button class="nav-link nav-drop-btn active" aria-expanded="false"><span data-en="Resources">Recursos</span> <svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#chevron-down"/></svg></button>
         <div class="nav-drop-menu">
-          <a href="../../../../docs.html" class="nav-drop-item">
-            <div class="nav-item-head">
-              <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
-              <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
-            </div>
-            <span data-i18n="nav.m3_docs_sub" data-stat-tpl="{m3.components} controles · {m3.categories} categorías · 100% M3 Expressive">125 controles · 13 categorías · 100% M3 Expressive</span>
-          </a>
-          <a href="../../../../tutorials.html" class="nav-drop-item">
-            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
-            <span data-i18n="nav.m3_tut_sub" data-stat-tpl="{m3.tutorials} capítulos paso a paso">40 capítulos paso a paso</span>
-          </a>
+          <a class="nav-drop-item" href="../../../../resources.html"><span data-en="Palettes and icons">Paletas e iconos</span></a>
+          <a class="nav-drop-item" href="../../../../fluent.html"><span data-en="Fluent 2 · Python">Fluent 2 · Python</span></a>
+          <a class="nav-drop-item" href="../../../../fluent-docs.html"><span data-en="Fluent 2 API">API de Fluent 2</span></a>
+          <a class="nav-drop-item" href="../../../../fluent-tutorials.html"><span data-en="Fluent 2 tutorials">Tutoriales de Fluent 2</span></a>
+          <a class="nav-drop-item" href="../../../../sdk.html"><span data-en="Quantum SDK">Quantum SDK</span></a>
+          <a class="nav-drop-item" href="../../../../sdk-docs.html"><span data-en="SDK API">API del SDK</span></a>
+          <a class="nav-drop-item" href="../../../../fluent-go.html"><span data-en="Fluent 2 · Go">Fluent 2 · Go</span></a>
+          <a class="nav-drop-item" href="../../../../fluent-go-docs.html"><span data-en="Go specification">Especificación Go</span></a>
+          <a class="nav-drop-item" href="../../../../roadmap.html"><span data-en="Roadmap">Hoja de ruta</span></a>
+          <a class="nav-drop-item" href="../../../../index.html#donate"><span data-en="Support the project">Apoyar el proyecto</span></a>
         </div>
       </div>
-
-      <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn active">
-          <span class="prod-dot fl"></span>
-          <span data-i18n="nav.labs">Ecosistema / Labs</span>
-          <span class="nav-caret">▾</span>
-        </button>
-        <div class="nav-drop-menu nav-drop-labs">
-          <div class="nav-group-label">
-            <span><span class="prod-dot fl"></span> Fluent 2 (Python)</span>
-            <span class="maturity-badge maturity-preview" data-stat="fl.badge">Preview · v0.1.5</span>
-          </div>
-          <a href="../../../../fluent.html" class="nav-drop-item">
-            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
-            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
-          </a>
-          <a href="../../../../fluent-docs.html" class="nav-drop-item">
-            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
-            <span data-i18n="nav.fl_docs_sub" data-stat-tpl="{fl.components} controles · WinUI 3 + Enterprise">120 controles · WinUI 3 + Enterprise</span>
-          </a>
-          <a href="../../../../fluent-tutorials.html" class="nav-drop-item">
-            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
-            <span data-i18n="nav.fl_tut_sub" data-stat-tpl="{fl.tutorials} capítulos paso a paso Win11">40 capítulos paso a paso Win11</span>
-          </a>
-
-          <div class="nav-group-divider"></div>
-          <div class="nav-group-label">
-            <span><span class="prod-dot sdk"></span> Quantum-SDK</span>
-            <span class="maturity-badge maturity-beta" data-stat="sdk.badge">Beta · v0.1.0</span>
-          </div>
-          <a href="../../../../sdk.html" class="nav-drop-item">
-            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
-            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
-          </a>
-          <a href="../../../../sdk-docs.html" class="nav-drop-item">
-            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
-            <span data-i18n="nav.sdk_docs_sub" data-stat-tpl="{sdk.modules} módulos · {sdk.functions} funciones de 1 línea">22 módulos · 171 funciones de 1 línea</span>
-          </a>
-
-          <div class="nav-group-divider"></div>
-          <div class="nav-group-label">
-            <span><span class="prod-dot go"></span> Fluent 2 (Go)</span>
-            <span class="maturity-badge maturity-roadmap">Próximamente · Roadmap</span>
-          </div>
-          <a href="../../../../fluent-go.html" class="nav-drop-item nav-drop-roadmap">
-            <strong>Resumen Fluent 2 (Go)</strong>
-            <span>Pure Go · Cero CGO · En diseño</span>
-          </a>
-          <a href="../../../../fluent-go-docs.html" class="nav-drop-item nav-drop-roadmap">
-            <strong>Especificación API (Go)</strong>
-            <span>Vista previa de arquitectura · No publicado aún</span>
-          </a>
-        </div>
-      </div>
-
-      <a href="../../../../resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
-      <a href="../../../../roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
-      <a href="../../../../index.html#donate" class="nav-link" data-i18n="nav.donate">Donar</a>
     </nav>
-
-    <div class="theme-controls">
-      <button id="globalSearchBtn" type="button" class="search-trigger-btn" aria-label="Buscar en la documentación (Ctrl+K)" title="Buscar (Ctrl+K)">
-        <span aria-hidden="true">⌕</span>
-        <span class="search-trigger-label">Buscar</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
-      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    <div class="qtools">
+      <button id="globalSearchBtn" aria-label="Buscar (Ctrl+K)"><svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#search"/></svg><span data-en="Search documentation">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <a href="https://github.com/pablometal1/QuantumGUI" aria-label="GitHub"><svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#github"/></svg></a>
+      <button id="modeToggle" aria-label="Tema"><svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#moon"/></svg><svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#sun"/></svg></button>
+      <button id="langToggle" aria-label="Switch to English">EN</button>
+      <button id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menú"><svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#menu"/></svg><svg class="qi" aria-hidden="true"><use href="../../../../assets/ui.svg#x"/></svg></button>
     </div>
   </header>
 

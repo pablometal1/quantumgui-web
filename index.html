@@ -6,7 +6,7 @@
   <meta name="google-site-verification" content="-7hLbWEKuKRCQP866OspMjpWBQRcIvX05HWMmdlr5bk" />
   <meta name="google-site-verification" content="968Xw9a7jzFB9jtKG7MtqIJo7MfvllQdoAVxWErLmFM" />
   <title>QuantumGUI — Ecosistema GUI GPU en Python: Material Design 3 &amp; Fluent 2</title>
-  <meta name="description" content="QuantumGUI es el ecosistema GUI nativo en Python acelerado por Skia GPU + GLFW (Apache-2.0, 100% gratis) con dos librerías oficiales: Material Design 3 Expressive (quantumgui) y Microsoft Fluent 2 / WinUI 3 (quantumgui-fluent)." />
+  <meta name="description" content="QuantumGUI es el ecosistema GUI nativo en Python acelerado por Skia GPU + GLFW (Apache-2.0, 100% gratis) con dos librerías: Material Design 3 Expressive (quantumgui) y Microsoft Fluent 2 / WinUI 3 (quantumgui-fluent)." />
   <link rel="canonical" href="https://quantumgui.dev/" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <meta property="og:title" content="QuantumGUI — Material Design 3 & Fluent 2 Nativo en GPU para Python" />
@@ -28,141 +28,112 @@
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Native GPU-accelerated Python GUI ecosystem (Skia + GLFW, Apache-2.0) offering 100% Material Design 3 Expressive (quantumgui) and Microsoft Fluent 2 / WinUI 3 (quantumgui-fluent)."
+    "description": "Native GPU-accelerated Python GUI ecosystem (Skia + GLFW, Apache-2.0) offering Material Design 3 Expressive (quantumgui) and Microsoft Fluent 2 / WinUI 3 (quantumgui-fluent)."
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=19" />
-  <script src="app.js?v=11" defer></script>
-  <script src="i18n.js?v=15" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20" />
+  <script src="app.js?v=12" defer></script>
+  <script src="i18n.js?v=16" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="index.html" class="brand">
-      <img class="brand-logo" src="assets/logo.svg" alt="QuantumGUI" width="34" height="34" />
-      <span>QuantumGUI</span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="index.html" class="nav-link active" data-i18n="nav.home">Inicio</a>
-
+    <a href="index.html" class="brand"><img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34">QuantumGUI</a>
+    <nav id="siteNav" class="nav-links">
+      <a href="docs.html" class="nav-link"><span data-en="Documentation">Documentación</span></a>
+      <a href="index.html#components" class="nav-link"><span data-en="Components">Componentes</span></a>
+      <a href="tutorials.html" class="nav-link"><span data-en="Tutorials">Tutoriales</span></a>
       <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn nav-drop-primary">
-          <span class="prod-dot m3"></span>
-          <span>Material 3</span>
-          <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
-          <span class="nav-caret">▾</span>
-        </button>
+        <button class="nav-link nav-drop-btn" aria-expanded="false"><span data-en="Resources">Recursos</span> <svg class="qi" aria-hidden="true"><use href="assets/ui.svg#chevron-down"/></svg></button>
         <div class="nav-drop-menu">
-          <a href="docs.html" class="nav-drop-item">
-            <div class="nav-item-head">
-              <strong data-i18n="nav.m3_docs">Documentación API (M3)</strong>
-              <span class="maturity-badge maturity-stable" data-stat="m3.badge">Estable · v1.3.1</span>
-            </div>
-            <span data-i18n="nav.m3_docs_sub" data-stat-tpl="{m3.components} controles · {m3.categories} categorías · 100% M3 Expressive">125 controles · 13 categorías · 100% M3 Expressive</span>
-          </a>
-          <a href="tutorials.html" class="nav-drop-item">
-            <strong data-i18n="nav.m3_tut">Tutoriales (M3)</strong>
-            <span data-i18n="nav.m3_tut_sub" data-stat-tpl="{m3.tutorials} capítulos paso a paso">40 capítulos paso a paso</span>
-          </a>
+          <a class="nav-drop-item" href="resources.html"><span data-en="Palettes and icons">Paletas e iconos</span></a>
+          <a class="nav-drop-item" href="fluent.html"><span data-en="Fluent 2 · Python">Fluent 2 · Python</span></a>
+          <a class="nav-drop-item" href="fluent-docs.html"><span data-en="Fluent 2 API">API de Fluent 2</span></a>
+          <a class="nav-drop-item" href="fluent-tutorials.html"><span data-en="Fluent 2 tutorials">Tutoriales de Fluent 2</span></a>
+          <a class="nav-drop-item" href="sdk.html"><span data-en="Quantum SDK">Quantum SDK</span></a>
+          <a class="nav-drop-item" href="sdk-docs.html"><span data-en="SDK API">API del SDK</span></a>
+          <a class="nav-drop-item" href="fluent-go.html"><span data-en="Fluent 2 · Go">Fluent 2 · Go</span></a>
+          <a class="nav-drop-item" href="fluent-go-docs.html"><span data-en="Go specification">Especificación Go</span></a>
+          <a class="nav-drop-item" href="roadmap.html"><span data-en="Roadmap">Hoja de ruta</span></a>
+          <a class="nav-drop-item" href="index.html#donate"><span data-en="Support the project">Apoyar el proyecto</span></a>
         </div>
       </div>
-
-      <div class="nav-dropdown">
-        <button type="button" class="nav-drop-btn">
-          <span class="prod-dot fl"></span>
-          <span data-i18n="nav.labs">Ecosistema / Labs</span>
-          <span class="nav-caret">▾</span>
-        </button>
-        <div class="nav-drop-menu nav-drop-labs">
-          <div class="nav-group-label">
-            <span><span class="prod-dot fl"></span> Fluent 2 (Python)</span>
-            <span class="maturity-badge maturity-preview" data-stat="fl.badge">Preview · v0.1.5</span>
-          </div>
-          <a href="fluent.html" class="nav-drop-item">
-            <strong data-i18n="nav.fl_home">Resumen Fluent 2</strong>
-            <span data-i18n="nav.fl_home_sub">Windows 11 Mica · Densidad 32px</span>
-          </a>
-          <a href="fluent-docs.html" class="nav-drop-item">
-            <strong data-i18n="nav.fl_docs">Documentación API (Fluent 2)</strong>
-            <span data-i18n="nav.fl_docs_sub" data-stat-tpl="{fl.components} controles · WinUI 3 + Enterprise">120 controles · WinUI 3 + Enterprise</span>
-          </a>
-          <a href="fluent-tutorials.html" class="nav-drop-item">
-            <strong data-i18n="nav.fl_tut">Tutoriales (Fluent 2)</strong>
-            <span data-i18n="nav.fl_tut_sub" data-stat-tpl="{fl.tutorials} capítulos paso a paso Win11">40 capítulos paso a paso Win11</span>
-          </a>
-
-          <div class="nav-group-divider"></div>
-          <div class="nav-group-label">
-            <span><span class="prod-dot sdk"></span> Quantum-SDK</span>
-            <span class="maturity-badge maturity-beta" data-stat="sdk.badge">Beta · v0.1.0</span>
-          </div>
-          <a href="sdk.html" class="nav-drop-item">
-            <strong data-i18n="nav.sdk_home">Resumen Quantum-SDK</strong>
-            <span data-i18n="nav.sdk_home_sub">RAD de 1 línea · pip install quantumgui-sdk</span>
-          </a>
-          <a href="sdk-docs.html" class="nav-drop-item">
-            <strong data-i18n="nav.sdk_docs">Documentación API (SDK)</strong>
-            <span data-i18n="nav.sdk_docs_sub" data-stat-tpl="{sdk.modules} módulos · {sdk.functions} funciones de 1 línea">22 módulos · 171 funciones de 1 línea</span>
-          </a>
-
-          <div class="nav-group-divider"></div>
-          <div class="nav-group-label">
-            <span><span class="prod-dot go"></span> Fluent 2 (Go)</span>
-            <span class="maturity-badge maturity-roadmap">Próximamente · Roadmap</span>
-          </div>
-          <a href="fluent-go.html" class="nav-drop-item nav-drop-roadmap">
-            <strong>Resumen Fluent 2 (Go)</strong>
-            <span>Pure Go · Cero CGO · En diseño</span>
-          </a>
-          <a href="fluent-go-docs.html" class="nav-drop-item nav-drop-roadmap">
-            <strong>Especificación API (Go)</strong>
-            <span>Vista previa de arquitectura · No publicado aún</span>
-          </a>
-        </div>
-      </div>
-
-      <a href="resources.html" class="nav-link" data-i18n="nav.resources">Paletas e Íconos</a>
-      <a href="roadmap.html" class="nav-link" data-i18n="nav.roadmap">Roadmap</a>
-      <a href="index.html#donate" class="nav-link" data-i18n="nav.donate">Donar</a>
     </nav>
-
-    <div class="theme-controls">
-      <button id="globalSearchBtn" type="button" class="search-trigger-btn" aria-label="Buscar en la documentación (Ctrl+K)" title="Buscar (Ctrl+K)">
-        <span aria-hidden="true">⌕</span>
-        <span class="search-trigger-label">Buscar</span>
-        <kbd>Ctrl K</kbd>
-      </button>
-      <button id="langToggle" class="lang-btn" aria-label="Switch to English">🌐 EN</button>
-      <button id="modeToggle" class="icon-btn" aria-label="Alternar modo oscuro">☾</button>
+    <div class="qtools">
+      <button id="globalSearchBtn" aria-label="Buscar (Ctrl+K)"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#search"/></svg><span data-en="Search documentation">Buscar en la documentación</span><kbd>Ctrl K</kbd></button>
+      <a href="https://github.com/pablometal1/QuantumGUI" aria-label="GitHub"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#github"/></svg></a>
+      <button id="modeToggle" aria-label="Tema"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#moon"/></svg><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#sun"/></svg></button>
+      <button id="langToggle" aria-label="Switch to English">EN</button>
+      <button id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menú"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#menu"/></svg><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#x"/></svg></button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hub-hero">
-      <span class="hub-eyebrow" data-i18n="hub.eyebrow">Ecosistema QuantumGUI · Skia GPU + GLFW · Apache-2.0 (100% Gratis)</span>
-      <h1 data-i18n-html="hub.h1">Un motor GPU en Python.<br /><span class="grad-text">Dos sistemas de diseño nativos.</span></h1>
-      <p data-i18n="hub.lead">
-        Construye aplicaciones de escritorio ultrarrápidas en Python puro sin Qt, sin Tkinter y sin Electron.
-        Elige <strong>Material Design 3 Expressive</strong> o <strong>Microsoft Fluent 2 / Windows 11</strong> sobre el mismo motor empresarial.
-      </p>
-      <div class="hub-metrics">
-        <span><strong>60–120 FPS</strong> Skia GPU</span>
-        <span><strong>0%</strong> Qt / Tkinter / Electron</span>
-        <span><strong>Apache-2.0</strong> Gratis comercialmente</span>
-        <span><strong>Windows · macOS · Linux</strong></span>
+  <main class="container qhome">
+    <section class="intro">
+      <div class="pitch">
+        <a class="release" href="#stability-matrix"><span id="release">v1.3.1</span> <span data-en="available">disponible</span></a>
+        <h1><span data-en="Desktop interfaces">Interfaces de escritorio</span> <em><span data-en="with Python.">con Python.</span></em></h1>
+        <p><span data-en="Build desktop apps with QuantumGUI, Material 3 and Fluent 2 components, and GPU-accelerated rendering.">Crea aplicaciones de escritorio con QuantumGUI, componentes de Material 3 y Fluent 2, y renderizado acelerado por GPU.</span></p>
+        <div class="qactions"><a class="start" href="tutorials.html#t01-primera-ventana"><span data-en="Get started">Comenzar</span> <svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-right"/></svg></a><a href="https://github.com/pablometal1/QuantumGUI"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#github"/></svg> GitHub</a></div>
+        <button title="Copiar / Copy" class="install" data-copy="pip install quantumgui"><code>pip install quantumgui</code><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#copy"/></svg></button>
+      </div>
+      <div class="stage">
+        <div id="studio" class="studio">
+          <div class="titlebar"><i></i><i></i><i></i><img src="assets/logo.svg" alt="" width="19" height="19">Quantum Studio <small><span data-en="Web demo">Demo web</span></small></div>
+          <div class="rail">
+            <a href="index.html" aria-label="Inicio"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#house"/></svg></a>
+            <span><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#settings"/></svg></span>
+            <a href="#components" aria-label="Componentes"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#layout-grid"/></svg></a>
+            <a href="#products" aria-label="Material 3 / Fluent 2"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#layers"/></svg></a>
+            <a href="#stability-matrix" aria-label="Versiones"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#info"/></svg></a>
+          </div>
+          <div class="settings">
+            <h2><span data-en="Appearance">Apariencia</span></h2>
+            <p><span data-en="Customize the look of your app.">Personaliza el aspecto de tu aplicación.</span></p>
+            <strong><span data-en="Accent color">Color de acento</span></strong>
+            <div class="colors"><button style="--pot:#720aee" aria-label="Violeta" aria-pressed="true"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#check"/></svg></button><button style="--pot:#236bff" aria-label="Azul" aria-pressed="false"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#check"/></svg></button><button style="--pot:#079c99" aria-label="Turquesa" aria-pressed="false"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#check"/></svg></button><button style="--pot:#fa8615" aria-label="Naranja" aria-pressed="false"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#check"/></svg></button><button style="--pot:#ec3185" aria-label="Rosa" aria-pressed="false"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#check"/></svg></button></div>
+            <label for="strength"><span data-en="Accent intensity">Intensidad del acento</span></label>
+            <div class="meter"><input id="strength" type="range" value="75"><output for="strength">75 %</output></div>
+            <label class="auto"><span><span data-en="Use system theme">Usar tema del sistema</span><small><span data-en="Automatically switch between light and dark.">Cambia automáticamente entre claro y oscuro.</span></small></span><input type="checkbox" role="switch" id="systemTheme"></label>
+            <div class="themes"><span data-en="Theme">Tema</span><div><button aria-pressed="true"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#sun"/></svg><span data-en="Light">Claro</span></button><button aria-pressed="false"><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#moon"/></svg><span data-en="Dark">Oscuro</span></button></div></div>
+            <div class="apply"><button id="applyDemo"><span data-en="Apply changes">Aplicar cambios</span></button></div>
+          </div>
+        </div>
       </div>
     </section>
-
+    <div class="platforms"><span><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#windows"/></svg>Windows</span><span><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#apple"/></svg>macOS</span><span><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#linux"/></svg>Linux</span><span><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#cpu"/></svg>Skia (GPU)</span><span><svg class="qi" aria-hidden="true"><use href="assets/ui.svg#apache"/></svg>Apache 2.0</span></div>
+    <section id="components">
+      <h2><span data-en="Explore components">Explora los componentes</span></h2>
+      <p><span data-en="Select a Material 3 component to see its API and Python examples.">Selecciona un componente de Material 3 para ver su API y ejemplos en Python.</span></p>
+      <div class="filters"><button aria-pressed="true"><span data-en="Basics">Básicos</span></button><button aria-pressed="false"><span data-en="Inputs">Entradas</span></button><button aria-pressed="false"><span data-en="Navigation">Navegación</span></button><button aria-pressed="false"><span data-en="Data">Datos</span></button><button aria-pressed="false"><span data-en="Dialogs">Diálogos</span></button><button aria-pressed="false"><span data-en="Charts">Gráficos</span></button></div>
+      <div class="gallery">
+        <a href="docs/material3/botones-y-acciones-m3/button/index.html" data-group="0"><img loading="lazy" alt="" src="assets/previews/light/button.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/button.webp" class="preview-img-dark"><strong>ui.button<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/seleccion-y-pickers/checkbox/index.html" data-group="0"><img loading="lazy" alt="" src="assets/previews/light/checkbox.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/checkbox.webp" class="preview-img-dark"><strong>ui.checkbox<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/campos-de-texto-y-formularios/text-field/index.html" data-group="0"><img loading="lazy" alt="" src="assets/previews/light/text_field.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/text_field.webp" class="preview-img-dark"><strong>ui.text_field<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/seleccion-y-pickers/slider/index.html" data-group="1" hidden><img loading="lazy" alt="" src="assets/previews/light/slider.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/slider.webp" class="preview-img-dark"><strong>ui.slider<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/seleccion-y-pickers/switch/index.html" data-group="1" hidden><img loading="lazy" alt="" src="assets/previews/light/switch.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/switch.webp" class="preview-img-dark"><strong>ui.switch<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/seleccion-y-pickers/date-picker/index.html" data-group="1" hidden><img loading="lazy" alt="" src="assets/previews/light/date_picker.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/date_picker.webp" class="preview-img-dark"><strong>ui.date_picker<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/navegacion/tabs/index.html" data-group="2" hidden><img loading="lazy" alt="" src="assets/previews/light/tabs.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/tabs.webp" class="preview-img-dark"><strong>ui.tabs<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/navegacion/navigation-bar/index.html" data-group="2" hidden><img loading="lazy" alt="" src="assets/previews/light/navigation_bar.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/navigation_bar.webp" class="preview-img-dark"><strong>ui.navigation_bar<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/navegacion/navigation-drawer/index.html" data-group="2" hidden><img loading="lazy" alt="" src="assets/previews/light/navigation_drawer.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/navigation_drawer.webp" class="preview-img-dark"><strong>ui.navigation_drawer<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/tablas-listas-y-datos/data-grid/index.html" data-group="3" hidden><img loading="lazy" alt="" src="assets/previews/light/data_grid.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/data_grid.webp" class="preview-img-dark"><strong>ui.data_grid<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/tablas-listas-y-datos/tree-view/index.html" data-group="3" hidden><img loading="lazy" alt="" src="assets/previews/light/tree_view.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/tree_view.webp" class="preview-img-dark"><strong>ui.tree_view<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/tablas-listas-y-datos/data-table/index.html" data-group="3" hidden><img loading="lazy" alt="" src="assets/previews/light/data_table.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/data_table.webp" class="preview-img-dark"><strong>ui.data_table<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/overlays-dialogos-y-menus/dialog/index.html" data-group="4" hidden><img loading="lazy" alt="" src="assets/previews/light/dialog.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/dialog.webp" class="preview-img-dark"><strong>ui.dialog<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/overlays-dialogos-y-menus/menu/index.html" data-group="4" hidden><img loading="lazy" alt="" src="assets/previews/light/menu.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/menu.webp" class="preview-img-dark"><strong>ui.menu<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/overlays-dialogos-y-menus/snackbar/index.html" data-group="4" hidden><img loading="lazy" alt="" src="assets/previews/light/snackbar.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/snackbar.webp" class="preview-img-dark"><strong>ui.snackbar<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/graficos-gpu-y-bi/bar-chart/index.html" data-group="5" hidden><img loading="lazy" alt="" src="assets/previews/light/bar_chart.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/bar_chart.webp" class="preview-img-dark"><strong>ui.bar_chart<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/graficos-gpu-y-bi/line-chart/index.html" data-group="5" hidden><img loading="lazy" alt="" src="assets/previews/light/line_chart.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/line_chart.webp" class="preview-img-dark"><strong>ui.line_chart<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+        <a href="docs/material3/graficos-gpu-y-bi/donut-chart/index.html" data-group="5" hidden><img loading="lazy" alt="" src="assets/previews/light/donut_chart.webp" class="preview-img-light"><img loading="lazy" alt="" data-src="assets/previews/dark/donut_chart.webp" class="preview-img-dark"><strong>ui.donut_chart<svg class="qi" aria-hidden="true"><use href="assets/ui.svg#arrow-up-right"/></svg></strong></a>
+      </div>
+    </section>
+    <h2 id="products"><span data-en="Choose your design system">Elige tu sistema de diseño</span></h2>
     <section class="products-grid">
       <!-- Product 1: Material Design 3 -->
       <article class="product-card m3">
         <div class="product-card-top">
-          <span class="product-tag m3"><span class="prod-dot m3"></span> Material Design 3 · <span class="maturity-badge maturity-stable">Estable · v1.3.1</span></span> Material Design 3 · <span class="maturity-badge maturity-stable">Estable · v1.3.1</span></span> Material Design 3 · <span class="maturity-badge maturity-stable">Estable · v1.3.1</span></span> Material Design 3 · <span class="maturity-badge maturity-stable">Estable · v1.3.1</span></span> Material Design 3 · v1.3.0</span>
+          <span class="product-tag m3"><span class="prod-dot m3"></span> Material Design 3 · <span class="maturity-badge maturity-stable">Estable · v1.3.1</span></span>
           <h2>QuantumGUI Material 3</h2>
-          <p data-i18n="hub.m3_desc">
-            El catálogo <strong>100% oficial de Material Design 3 + M3 Expressive</strong>: color dinámico HCT, 4,304 íconos variables,
-            botones Expressive, <code>DockManager</code> estilo IDE, 18 gráficos GPU y <code>DataGrid</code> de 100,000 filas.
-          </p>
+          <p data-i18n="hub.m3_desc">Color dinámico, botones expresivos y gráficos para aplicaciones multiplataforma. La opción estable para empezar.</p>
           <div class="product-install">
             <span>pip install quantumgui</span>
             <button class="copy-btn" data-copy="pip install quantumgui" data-i18n="idx.copy">Copiar</button>
@@ -181,13 +152,9 @@
       <!-- Product 2: Fluent 2 -->
       <article class="product-card fluent">
         <div class="product-card-top">
-          <span class="product-tag fluent"><span class="prod-dot fl"></span> Microsoft Fluent 2 · <span class="maturity-badge maturity-preview">Preview · v0.1.5</span></span> Microsoft Fluent 2 · <span class="maturity-badge maturity-preview">Preview · v0.1.5</span></span> Microsoft Fluent 2 · <span class="maturity-badge maturity-preview">Preview · v0.1.5</span></span> Microsoft Fluent 2 · <span class="maturity-badge maturity-preview">Preview · v0.1.5</span></span> Microsoft Fluent 2 · v0.1.0</span>
+          <span class="product-tag fluent"><span class="prod-dot fl"></span> Microsoft Fluent 2 · <span class="maturity-badge maturity-preview">Preview · v0.1.5</span></span>
           <h2>QuantumGUI Fluent 2</h2>
-          <p data-i18n="hub.fl_desc">
-            Diseñado <strong>100% sobre Microsoft Fluent 2 / WinUI 3</strong>: densidad de escritorio <code>32px</code>,
-            <strong>Mica y Acrylic nativos de Windows 11</strong>, borde iluminado de <code>1px</code>, <code>NavigationView</code>,
-            <code>CommandBar</code>, <code>TabView</code> y <code>ContentDialog</code>.
-          </p>
+          <p data-i18n="hub.fl_desc">Controles compactos, paneles y pestañas inspirados en Windows 11. Versión preliminar para prototipos.</p>
           <div class="product-install">
             <span>pip install quantumgui-fluent</span>
             <button class="copy-btn" data-copy="pip install quantumgui-fluent" data-i18n="idx.copy">Copiar</button>
@@ -203,64 +170,6 @@
           <img class="preview-img-dark" data-src="assets/previews/dark/fluent2_showcase.webp" decoding="async" alt="QuantumGUI Fluent 2 Dark Mode" loading="lazy" />
         </div>
       </article>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title" data-i18n="hub.cmp_h">¿Cuál elegir para tu aplicación?</h2>
-      <p class="section-sub" data-i18n="hub.cmp_sub">Ambos productos comparten el mismo motor Skia GPU, sintaxis Python declarativa y suite Enterprise.</p>
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th data-i18n="hub.cmp_col1">Criterio</th>
-            <th>QuantumGUI Material 3</th>
-            <th>QuantumGUI Fluent 2</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-i18n="hub.cmp_r1">Filosofía visual</td>
-            <td data-i18n="hub.cmp_r1_m3">Expresivo, color dinámico HCT, píldoras y morphing</td>
-            <td data-i18n="hub.cmp_r1_fl">Productividad de escritorio Windows 11, Mica, Acrylic y bordes de 1px</td>
-          </tr>
-          <tr>
-            <td data-i18n="hub.cmp_r2">Densidad de controles</td>
-            <td data-i18n="hub.cmp_r2_m3">Aireada (40dp estándar + escala xs–xl)</td>
-            <td data-i18n="hub.cmp_r2_fl">Alta densidad Desktop (32px estándar WinUI 3)</td>
-          </tr>
-          <tr>
-            <td data-i18n="hub.cmp_r3">Ideal para</td>
-            <td data-i18n="hub.cmp_r3_m3">Apps multiplataforma modernas, dashboards BI, SaaS desktop</td>
-            <td data-i18n="hub.cmp_r3_fl">ERPs, software contable/médico/industrial y utilidades Windows 11</td>
-          </tr>
-          <tr>
-            <td data-i18n="hub.cmp_r4">Motor Enterprise compartido</td>
-            <td colspan="2" data-i18n="hub.cmp_r4_both">DataGrid 100k filas · Docking IDE · SQL/CSV · PDF Vectorial · Excel XLSX · 18 Gráficos GPU · RBAC · i18n · Apache-2.0</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title" data-i18n="hub.eng_h">Motor Empresarial Compartido</h2>
-      <p class="section-sub" data-i18n="hub.eng_sub">Todas las herramientas de producción disponibles en ambos paquetes sin dependencias pesadas.</p>
-      <div class="grid-4">
-        <div class="m3-card">
-          <h3>Skia GPU + GLFW</h3>
-          <p data-i18n="hub.f1">Renderizado nativo acelerado por hardware a 60–120 FPS, DPI scaling automático y sin navegador embebido.</p>
-        </div>
-        <div class="m3-card">
-          <h3>DataGrid 100k + SQL</h3>
-          <p data-i18n="hub.f2">Virtualización O(1), edición inline, filtros combinados, totales y conexión directa a SQLite, CSV y DataFrames.</p>
-        </div>
-        <div class="m3-card">
-          <h3>Docking IDE + 18 Gráficos</h3>
-          <p data-i18n="hub.f3">Paneles desacoplables con pestañas y ventanas nativas pop-out + 18 gráficos BI vectoriales en GPU.</p>
-        </div>
-        <div class="m3-card">
-          <h3>PDF Vectorial + Excel + RBAC</h3>
-          <p data-i18n="hub.f4">Exportación nativa a PDF multipágina y XLSX sin librerías externas, más roles, permisos, auditoría e i18n.</p>
-        </div>
-      </div>
     </section>
 
     <section id="stability-matrix" class="section stability-section">
