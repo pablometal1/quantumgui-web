@@ -4,14 +4,16 @@
   const prefix = root.dataset.siteRoot || "";
   const fluent = root.dataset.product === "fluent2";
   const product = fluent ? "Fluent 2" : "Material 3";
-  const home = prefix + (fluent ? "fluent-docs.html" : "docs.html");
+  const tutorials = !!document.querySelector(".tut-steps");
+  const page = tutorials ? "tutorials.html" : "docs.html";
+  const home = prefix + (fluent ? "fluent-" : "") + page;
   const sidebar = document.querySelector(".docs-sidebar");
   const main = document.querySelector(".docs-main");
   const filters = main.querySelector(".api-cat-filters");
   const search = sidebar.querySelector("#apiSearch");
-  const icon = name => `<svg class="qi" aria-hidden="true"><use href="${prefix}assets/ui.svg?v=2#${name}"/></svg>`;
+  const icon = name => `<svg class="qi" aria-hidden="true"><use href="${prefix}assets/ui.svg?v=3#${name}"/></svg>`;
   const label = (es, en) => `<span data-en="${en}">${es}</span>`;
-  const categories = [
+  const categories = tutorials ? tutorialModules(fluent) : [
     ["palette", "Fundamentos y tema", "Foundations and theme"],
     ["panels-top-left", "Ventanas y diseño", "Windows and layout"],
     ["rectangle-horizontal", "Botones", "Buttons"],
@@ -40,21 +42,21 @@
   });
 
   root.classList.add("reference");
-  const docLink = document.querySelector("#siteNav a");
+  const docLink = document.querySelector(`#siteNav a[href="${prefix}${page}"]`);
   docLink.classList.add("active");
   document.querySelector(".nav-drop-btn").classList.remove("active");
   if (filters) docLink.setAttribute("aria-current", "page");
   sidebar.insertAdjacentHTML("afterbegin", `
-    <nav class="ref-switch" aria-label="API">
-      <a href="${prefix}docs.html" ${fluent ? "" : 'aria-current="true"'}>Material 3</a>
-      <a href="${prefix}fluent-docs.html" ${fluent ? 'aria-current="true"' : ""}>Fluent 2</a>
+    <nav class="ref-switch" aria-label="${tutorials ? 'Tutoriales' : 'API'}">
+      <a href="${prefix}${page}" ${fluent ? "" : 'aria-current="true"'}>Material 3</a>
+      <a href="${prefix}fluent-${page}" ${fluent ? 'aria-current="true"' : ""}>Fluent 2</a>
     </nav>`);
   const actions = sidebar.querySelector(".sidebar-actions");
   actions.insertAdjacentHTML("beforebegin", `<a class="ref-home" href="${home}">${icon("house")}${label("Inicio","Overview")}</a>`);
   sidebar.append(actions);
   if (search) {
-    search.placeholder = "Filtrar componentes…";
-    search.setAttribute("aria-label","Filtrar componentes / Filter components");
+    search.placeholder = tutorials ? "Filtrar tutoriales…" : "Filtrar componentes…";
+    search.setAttribute("aria-label", tutorials ? "Filtrar tutoriales / Filter tutorials" : "Filtrar componentes / Filter components");
     const box = document.createElement("div");
     box.className = "ref-search";
     box.innerHTML = icon("search");
@@ -96,6 +98,11 @@
     table.before(frame);
     frame.append(table);
   });
+  if (tutorials) {
+    setupTutorials({main, sidebar, groups, search, filters, product, fluent, icon, label});
+    return;
+  }
+
   // Keep jumps local so the current component URL can still be shared.
   if (filters) main.querySelectorAll(".api-section").forEach(section => {
     const nav = document.createElement("div");

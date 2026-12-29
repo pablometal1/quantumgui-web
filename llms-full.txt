@@ -1,6 +1,6 @@
 # QuantumGUI Complete API Reference (llms-full.txt)
 
-Generated: 2026-12-29T15:17:44Z | Material 3 v1.3.1 (125 components) | Fluent 2 v0.1.5 (120 components) | Quantum-SDK v0.1.0 (171 functions)
+Generated: 2026-12-29T15:44:21Z | Material 3 v1.3.1 (125 components) | Fluent 2 v0.1.5 (120 components) | Quantum-SDK v0.1.0 (171 functions)
 
 ---
 
