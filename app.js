@@ -343,7 +343,7 @@
           activeScrollLock = null;
         }
 
-        const topOffset = 84;
+        const topOffset = 84 + (getComputedStyle(index).position === "sticky" ? index.offsetHeight : 0);
         const alignNow = () => {
           const rect = target.getBoundingClientRect();
           const desiredTop = window.scrollY + rect.top - topOffset;
@@ -351,12 +351,14 @@
         };
 
         // Highlight target section briefly so it is unmistakable
-        target.style.outline = "2px solid var(--md-primary)";
-        target.style.outlineOffset = "3px";
-        setTimeout(() => {
-          target.style.outline = "";
-          target.style.outlineOffset = "";
-        }, 1800);
+        if (!root.classList.contains("reference")) {
+          target.style.outline = "2px solid var(--md-primary)";
+          target.style.outlineOffset = "3px";
+          setTimeout(() => {
+            target.style.outline = "";
+            target.style.outlineOffset = "";
+          }, 1800);
+        }
 
         alignNow();
         requestAnimationFrame(alignNow);
